@@ -277,28 +277,28 @@ exts_list = [
         'modulename': 'gflags',
         'checksums': ['40ae131e899ef68e9e14aa53ca063839c34f6a168afe622217b5b875492a1ee2'],
     }),
-    ('click', '8.0.0rc1', {
+    ('click', '7.1.2', {
         'modulename': 'click',
-        'checksums': ['7340a8666a3e2eff5f2ee778c2d06b606ce9891a61b2ee315e0a3994ffd2226a'],
+        'checksums': ['d2b5255c7c6349bc1bd1e59e08cd12acbbd63ce649f2588755783aa94dfb6b1a'],
     }),
-    ('itsdangerous', '2.0.0rc2', {
-        'checksums': ['aea4b5c1c81179e92d04142ed2dc6a44642da3909fdb5c7b64e7ea946d4b3bd6'],
+    ('itsdangerous', '1.1.0', {
+        'checksums': ['321b033d07f2a4136d3ec762eac9f16a10ccd60f53c0c91af90217ace7ba1f19'],
     }),
-    ('Werkzeug', '2.0.0rc4', {
+    ('Werkzeug', '1.0.1', {
         'modulename': 'werkzeug',
-        'checksums': ['4158aad4fdfe14d0ffe9f8ae832323e0ed90615b0354c13875f59e8a08e6a6fa'],
+        'checksums': ['6c80b1e5ad3665290ea39320b91e1be1e0d5f60652b964a3070216de83d2e47c'],
     }),
     ('MarkupSafe', '2.0.1', {
         'modulename': 'markupsafe',
         'checksums': ['594c67807fb16238b30c44bdf74f36c02cdf22d1c8cda91ef8a0ed8dabf5620a'],
     }),
-    ('Jinja2', '3.0.3', {
+    ('Jinja2', '2.11.3', {
         'modulename': 'jinja2',
-        'checksums': ['611bb273cd68f3b993fabdc4064fc858c5b47a973cb5aa7999ec1ba405c87cd7'],
+        'checksums': ['a6d58433de0ae800347cab1fa3043cebbabe8baa9d29e668f1c768cb87a333c6'],
     }),
-    ('Flask', '2.0.0rc1', {
+    ('Flask', '1.1.4', {
         'modulename': 'flask',
-        'checksums': ['2353e7afbd0525d52ae8de3e259d89c2c951eae6f935126e20c7fd94c36e4255'],
+        'checksums': ['0fbeb6180d383a9186d0d6ed954e0042ad9f18e0e8de088b2b419d526927d196'],
     }),
     ('Mako', '1.2.0', {
         'modulename': 'mako',
@@ -752,7 +752,6 @@ import platform as local_platform
 
 postinstallcmds = [
     'chmod o+r %%(installdir)s/lib/python%s/site-packages/grako-%s.dist-info/entry_points.txt' % (local_vermajmin,local_grakover),
-    'ln -s %(installdir)s/bin/python3-config %(installdir)s/bin/python-config'
 ]
 
 moduleclass = 'lang'

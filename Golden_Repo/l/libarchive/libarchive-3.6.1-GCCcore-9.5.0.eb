@@ -21,6 +21,11 @@ builddependencies = [
     ('binutils', '2.38'),
 ]
 
+dependencies = [
+    ('XZ', '5.2.5'),
+    ('bzip2', '1.0.8'),
+]
+
 sanity_check_paths = {
     'files': ['include/archive.h', 'lib/libarchive.%s' % SHLIB_EXT],
     'dirs': ['bin', 'share/man/man3'],
