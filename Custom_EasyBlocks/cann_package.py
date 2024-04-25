@@ -44,10 +44,17 @@ class cann_package(Binary):
     def fix_scripts(self, package_dir):
         # get all shell scripts in package directory
         scripts = []
+        hiai_group = os.getenv("HIAIGROUP","InvalidGroup")
+        if "InvalidGroup" == hiai_group:
+            raise EasyBuildError("Please specify the group for using Ascend devices in the HIAIGROUP environment variable")
+        hiai_gid = grp.getgrnam(hiai_group).gr_gid
         for root,dirs,files in os.walk(package_dir, topdown=False):
             for name in files:
                 if name.endswith('.sh'):
-                    scripts.append(os.path.join(root,name))
+                    scriptpath = os.path.join(root,name)
+                    scripts.append(scriptpath)
+                    adjust_permissions(scriptpath, stat.S_IRUSR | stat.S_IWUSR | stat.S_IXUSR | stat.S_IRGRP | stat.S_IXGRP, add=True, recursive=True, relative=True, onlydirs=True, group_id=hiai_gid)
+                    adjust_permissions(scriptpath, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP, add=True, recursive=True, relative=True, onlyfiles=True, group_id=hiai_gid)
 
         subs = [
                 (r'`cat /etc/passwd \| cut -f1 -d\':\' \| grep -w "(\$[^"]+)" -c`',r'$(getent passwd \1 | grep -w "\1" -c)'),
@@ -153,7 +160,7 @@ class cann_package(Binary):
         os.chdir(installdir_toolkit)
         subdir_symlinks = self.cfg['subdir_symlinks']
         for sl in subdir_symlinks:
-            src = os.path.join(alt_suf+'-linux',sl[0])
+            src = os.path.join(alt_suf+'-linux',self.version,sl[0])
             dst = sl[1].replace('alt_suf',alt_suf)
             if os.path.islink(dst):
                 remove_file(dst)
