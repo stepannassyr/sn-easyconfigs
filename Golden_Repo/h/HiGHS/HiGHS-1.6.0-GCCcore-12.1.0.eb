@@ -1,0 +1,56 @@
+# EasyConfig for HiGHS linear optimization software
+
+easyblock = 'CMakeNinja'
+
+name = 'HiGHS'
+version = '1.6.0'
+#versionsuffix = '-Python-%(pyver)s'
+
+homepage = 'https://highs.dev/'
+description = "HiGHS - high performance software for linear optimization"
+
+toolchain = {'name': 'GCCcore', 'version': '12.1.0'}
+toolchainopts = {'optarch': True}
+
+builddependencies = [
+    ('git', '2.36.1'),
+    ('CMake', '3.25.0'),
+    ('Ninja', '1.10.2'),
+#    ('pybind11', '2.9.2', versionsuffix),
+]
+dependencies = [
+#    ('Python', '3.10.4'),
+    ('zlib', '1.2.12' ),
+]
+
+
+github_account = 'ERGO-Code'
+source_urls = [GITHUB_SOURCE]
+sources = [{'download_filename': 'v%(version)s.tar.gz', 'filename': SOURCELOWER_TAR_GZ}]
+
+#local_commit = "pypackage"
+#sources = [{
+#    'filename': '%%(name)s-%%(version)s-%s.tar.gz' % local_commit,
+#    'git_config': {
+#        'url': 'https://github.com/ERGO-Code',
+#        'repo_name': '%(name)s',
+#        'commit': local_commit,
+#    },
+#}]
+
+
+checksums = [
+#    ('sha512','787192729acdc736936bc030d9bf0253acec48e96282ed11f30afea746f6993815697109eeed9fa998d52f79736dfac99cabd9e8becdea9058c5f9096c15af93'),
+    ('sha512','9229d2e960354b8b8fd45588cd4eec7e54826ee6f3939ac691d7b2b6eb0580a66a3a2649c940a3869f58dbbcf08fdd9641919fc92666948c62e70c4bce8ac130'),
+]
+
+configopts = "-DCMAKE_CXX_FLAGS=\"$CXXFLAGS\" -DCMAKE_C_FLAGS=\"$CFLAGS\" -DBUILD_CXX=ON -DPYTHON=OFF -DFORTRAN=ON -DBUILD_EXAMPLES=OFF -DBUILD_TESTING=OFF"
+
+#postinstallcmds = ["pip install --prefix=%(installdir)s %(start_dir)s"]
+
+sanity_check_paths = {
+    'files': ['bin/highs', 'include/highs/Highs.h', 'lib/libhighs.%s' % SHLIB_EXT],
+    'dirs': ['lib/cmake','lib/pkgconfig'],
+}
+
+moduleclass = 'lib'
