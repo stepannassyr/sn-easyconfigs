@@ -21,7 +21,7 @@ checksums = ['5c3d672fcf1be81e9afb65ef3f860a7dfe0f1bd79360ac63848acfe4d44439c9']
 
 builddependencies = [
     ('Autotools', '20220509'),
-    ('pkgconf', '1.8.0'),
+    ('pkgconf', '2.2.0'),
 ]
 
 dependencies = [

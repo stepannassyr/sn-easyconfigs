@@ -18,7 +18,7 @@ source_urls = ['http://cairographics.org/snapshots/']
 sources = [SOURCE_TAR_XZ]
 
 builddependencies = [
-    ('binutils', '2.38'),
+    ('binutils', '2.42'),
     ('Coreutils', '9.1'),
     ('pkg-config', '0.29.2'),
 ]
@@ -27,7 +27,7 @@ dependencies = [
     ('X11', '20220509'),
     ('freetype', '2.12.1'),
     ('bzip2', '1.0.8'),
-    ('zlib', '1.2.12'),
+    ('zlib', '1.3.1'),
     ('libpng', '1.6.37'),
     ('expat', '2.4.8'),
     ('GLib', '2.72.1'),

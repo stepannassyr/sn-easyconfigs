@@ -13,7 +13,7 @@ source_urls = [GNU_SAVANNAH_SOURCE]
 sources = [SOURCE_TAR_GZ]
 checksums = ['39bf67452fa41d0948c2197601053f48b3d78a029389734332a6309a680c6c87']
 
-builddependencies = [('binutils', '2.38')]
+builddependencies = [('binutils', '2.42')]
 
 sanity_check_paths = {
     'files': ['bin/attr', 'bin/getfattr', 'bin/setfattr',

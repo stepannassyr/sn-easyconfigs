@@ -22,10 +22,10 @@ checksums = [
     '563e435d2275e681cb06688d7ee9cc0543869101717820dbf1e0d59e22e4568e',  # NSS-3.50-hack-putenv-in.patch
 ]
 
-builddependencies = [('binutils', '2.38')]
+builddependencies = [('binutils', '2.42')]
 dependencies = [
     ('NSPR', '4.34'),
-    ('zlib', '1.2.12'),
+    ('zlib', '1.3.1'),
 ]
 
 # building in parallel fails

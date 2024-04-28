@@ -22,13 +22,13 @@ checksums = ['eb8e90dfadae4073a7f8fc6384bacc0dda072400d82b9d25dabb5280a737ba22']
 
 builddependencies = [
     ('CMake', '3.23.1'),
-    ('binutils', '2.38'),
+    ('binutils', '2.42'),
     ('Python', '3.10.4'),
 ]
 
 dependencies = [
     ('ncurses', '6.3'),
-    ('zlib', '1.2.12'),
+    ('zlib', '1.3.1'),
 ]
 
 build_shared_libs = True

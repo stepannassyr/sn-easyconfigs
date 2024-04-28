@@ -15,7 +15,7 @@ patches = ['pybind11-2.9.2-dont-require-cmake-ninja.patch']
 checksums = ['6bd528c4dbe2276635dc787b6b1f2e5316cf6b49ee3e150264e455a0d68d19c1']
 
 builddependencies = [
-    ('binutils', '2.38'),
+    ('binutils', '2.42'),
     ('CMake', '3.23.1'),
     ('Ninja', '1.10.2'),
     ('Eigen', '3.4.0'),

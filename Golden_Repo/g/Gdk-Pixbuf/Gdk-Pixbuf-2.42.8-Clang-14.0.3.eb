@@ -22,7 +22,7 @@ checksums = ['84acea3acb2411b29134b32015a5b1aaa62844b19c4b1ef8b8971c6b0759f4c6']
 #patches = ['gdk-pixbuf_postinstall.patch']
 
 builddependencies = [
-    ('binutils', '2.38'),
+    ('binutils', '2.42'),
     ('GObject-Introspection', '1.72.0'),
     ('Meson', '0.62.1', '-Python-3.10.4'),
     ('Ninja', '1.10.2'),

@@ -31,8 +31,8 @@ checksums = [
 ]
 
 builddependencies = [
-    ('binutils', '2.38'),
-    ('pkgconf', '1.8.0'),
+    ('binutils', '2.42'),
+    ('pkgconf', '2.2.0'),
     # deps for QtWebEngine
     ('Bison', '3.8.2'),
     ('flex', '2.6.4'),

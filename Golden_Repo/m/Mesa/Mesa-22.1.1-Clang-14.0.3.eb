@@ -39,7 +39,7 @@ checksums = [
 local_pyver = '3.10.4'
 
 builddependencies = [
-    ('binutils', '2.38'),
+    ('binutils', '2.42'),
     ('flex', '2.6.4'),
     ('Bison', '3.8.2'),
     ('Autotools', '20220509'),
@@ -54,7 +54,7 @@ builddependencies = [
 ]
 
 dependencies = [
-    ('zlib', '1.2.12'),
+    ('zlib', '1.3.1'),
     ('nettle', '3.8'),
     ('libdrm', '2.4.111'),
     ('libglvnd', '1.4.0'),

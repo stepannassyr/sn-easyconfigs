@@ -20,14 +20,14 @@ checksums = ['5228a8187a7f70fa0791ef0f975270f068ba9557f57456f51eb02d9d4ea31282']
 #patches = ['Tk-8.6.8_different-prefix-with-tcl.patch']
 
 builddependencies = [
-    ('binutils', '2.38'),
+    ('binutils', '2.42'),
 ]
 
 dependencies = [
     ('Tcl', version),
     ('X11', '20220509'),
     # Wrong zlib getting linked without this
-    ('zlib', '1.2.12'),
+    ('zlib', '1.3.1'),
 ]
 
 configopts = '--disable-xss --enable-threads --with-tcl=$EBROOTTCL/lib CFLAGS="-I$EBROOTTCL/include"'

@@ -16,13 +16,13 @@ sources = [SOURCE_TAR_GZ]
 checksums = ['efe71fd4b8246f1b0b1b9bfca13cfff1c9ad85930340c27df469733bbb620938']
 
 builddependencies = [
-    ('binutils', '2.38'),
+    ('binutils', '2.42'),
 ]
 
 dependencies = [
     ('bzip2', '1.0.8'),
     ('libpng', '1.6.37'),
-    ('zlib', '1.2.12'),
+    ('zlib', '1.3.1'),
 ]
 
 configopts = '--enable-freetype-config --with-harfbuzz=no'

@@ -22,8 +22,8 @@ dependencies = [
 # use same binutils version that was used when building GCC toolchain
 builddependencies = [
     ('Bison', '3.8.2'),
-    ('help2man', '1.49.2'),
-    ('binutils', '2.38', '', True)
+    ('help2man', '1.49.3'),
+    ('binutils', '2.42', '', True)
 ]
 
 # glibc 2.26 requires _GNU_SOURCE defined to expose reallocarray in the correct

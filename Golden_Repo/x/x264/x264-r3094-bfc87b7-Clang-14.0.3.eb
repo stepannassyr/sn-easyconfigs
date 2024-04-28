@@ -24,7 +24,7 @@ sources = [{
 }]
 
 
-builddependencies = [('binutils', '2.38')]
+builddependencies = [('binutils', '2.42')]
 
 dependencies = [('NASM', '2.15.05')]
 

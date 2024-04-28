@@ -23,7 +23,7 @@ checksums = ['1fac5fad3aed9f0a83026c19f438a33f9807d69990284e452b646b44a95fe72b']
 
 builddependencies = [
     ('Autotools', '20220509'),
-    ('pkgconf', '1.8.0'),
+    ('pkgconf', '2.2.0'),
 ]
 
 preconfigopts = './autogen.sh && '

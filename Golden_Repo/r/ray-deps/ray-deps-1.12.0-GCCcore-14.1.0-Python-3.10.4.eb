@@ -15,7 +15,7 @@ toolchain = {'name': 'GCCcore', 'version': '14.1.0'}
 
 builddependencies = [
    ('CMake', '3.23.1'),
-   ('binutils', '2.38'),
+   ('binutils', '2.42'),
 ]
 
 dependencies = [

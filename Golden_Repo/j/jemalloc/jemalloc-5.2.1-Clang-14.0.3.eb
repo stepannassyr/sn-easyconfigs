@@ -16,7 +16,7 @@ sources = ['%(version)s.tar.gz']
 
 builddependencies = [
     ('Autotools', '20220509'),
-    ('binutils', '2.38'),
+    ('binutils', '2.42'),
 ]
 
 # should not run 'make install', since that includes installing documentation which requires XLS (docbook)

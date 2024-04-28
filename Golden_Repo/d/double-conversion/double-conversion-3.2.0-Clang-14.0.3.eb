@@ -14,7 +14,7 @@ sources = ['v%(version)s.tar.gz']
 checksums = ['3dbcdf186ad092a8b71228a5962009b5c96abde9a315257a3452eb988414ea3b']
 
 builddependencies = [
-    ('binutils', '2.38'),
+    ('binutils', '2.42'),
     ('CMake', '3.23.1'),
 ]
 

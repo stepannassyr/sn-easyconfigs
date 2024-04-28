@@ -15,7 +15,7 @@ sources = [SOURCELOWER_TAR_GZ]
 source_urls = [GITHUB_SOURCE]
 
 builddependencies = [
-    ('binutils', '2.38'),
+    ('binutils', '2.42'),
     ('Automake', '1.16.5'),
     ('Autoconf', '2.71'),
     ('libtool', '2.4.7'),

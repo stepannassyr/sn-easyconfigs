@@ -30,7 +30,7 @@ source_urls = ['https://github.com/git/git/archive']
 checksums = ['cbaac97b2bd4a5beb8b81b7bd009415eed4faec9f799d6bb1be61be907e39cf7']
 
 builddependencies = [
-    ('binutils', '2.38'),
+    ('binutils', '2.42'),
     ('Autotools', '20220509'),
 ]
 
@@ -38,7 +38,7 @@ dependencies = [
     ('cURL', '7.83.0'),
     ('expat', '2.4.8'),
     ('gettext', '0.21'),
-    ('Perl', '5.34.1'),
+    ('Perl', '5.38.2'),
 ]
 
 preconfigopts = 'make configure && '

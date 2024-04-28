@@ -17,7 +17,7 @@ sources = ['%(version)s.tar.gz']
 checksums = ['a7ced37f4102b745ac86d6a70a9da399cc139ff168ba6b8002b4d8d43c900c15']
 
 builddependencies = [
-    ('binutils', '2.38'),
+    ('binutils', '2.42'),
     ('pkg-config', '0.29.2'),
     ('Meson', '0.62.1', '-Python-3.10.4'),
     ('Ninja', '1.10.2'),

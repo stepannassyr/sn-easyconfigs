@@ -18,7 +18,7 @@ sources = [SOURCE_TAR_GZ]
 checksums = ['f27a97bc22ceb996e72502df47dc19f99f9a0f09181ae909f09f3c9eb17b67e2']
 
 builddependencies = [
-    ('binutils', '2.38'),
+    ('binutils', '2.42'),
     ('CMake', '3.25.0'),
     ('Ninja', '1.10.2'),
 ]

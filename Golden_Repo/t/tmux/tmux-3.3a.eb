@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 builddependencies = [
-    ('binutils', '2.38'),
+    ('binutils', '2.42'),
 ]
 
 sanity_check_paths = {

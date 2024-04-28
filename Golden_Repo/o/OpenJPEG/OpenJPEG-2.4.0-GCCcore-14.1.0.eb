@@ -20,13 +20,13 @@ checksums = ['8702ba68b442657f11aaeb2b338443ca8d5fb95b0d845757968a7be31ef7f16d']
 separate_build_dir = True
 
 builddependencies = [
-    ('binutils', '2.38'),
+    ('binutils', '2.42'),
     ('CMake', '3.23.1')
 ]
 
 # for running the binary of openjpeg like opj_compress you need the libraries like zlib etc.
 dependencies = [
-    ('zlib', '1.2.12'),
+    ('zlib', '1.3.1'),
     ('libpng', '1.6.37'),
     ('LibTIFF', '4.3.0')
 ]

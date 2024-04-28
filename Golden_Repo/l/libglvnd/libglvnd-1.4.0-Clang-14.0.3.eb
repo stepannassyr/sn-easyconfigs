@@ -13,7 +13,7 @@ sources = ['libglvnd-v%(version)s.tar.gz']
 checksums = ['33b8b993adf47a21bc1c46bcf970927edeb9884390d5b09b1aed051d600c0b2f']
 
 builddependencies = [
-    ('binutils', '2.38'),
+    ('binutils', '2.42'),
     ('pkg-config', '0.29.2'),
     ('Meson', '0.62.1', '-Python-3.10.4'),
     ('Ninja', '1.10.2'),

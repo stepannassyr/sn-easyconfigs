@@ -14,9 +14,9 @@ sources = ['Python-%(version)s.tgz']
 checksums = ['da3080e3b488f648a3d7a4560ddee895284c3380b11d6de75edb986526b9a814']
 
 dependencies = [
-    ('binutils', '2.38'),
+    ('binutils', '2.42'),
     ('bzip2', '1.0.8'),  # required for bz2 package in Python stdlib
-    ('zlib', '1.2.12'),
+    ('zlib', '1.3.1'),
     ('libreadline', '8.1'),
     ('ncurses', '6.3'),
     ('SQLite', '3.38.5'),

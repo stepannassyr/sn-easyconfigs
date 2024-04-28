@@ -16,7 +16,7 @@ checksums = ['1ad7164f77424de6f4ecba7c262bde196a214c6e19a6fbf497f0815f4d7ab2a9']
 toolchain = {'name': 'GCCcore', 'version': '14.1.0'}
 
 builddependencies = [
-    ('binutils', '2.38'),
+    ('binutils', '2.42'),
     ('Meson', '0.62.1', '-Python-3.10.4'),
     ('Ninja', '1.10.2')
 ]

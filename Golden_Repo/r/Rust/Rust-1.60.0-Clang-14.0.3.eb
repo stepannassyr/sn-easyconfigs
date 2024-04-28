@@ -17,7 +17,7 @@ sources = ['rustc-%(version)s-src.tar.gz']
 patches = ['Rust-1.52.1-lld-macho-include-dir.patch']
 
 builddependencies = [
-#    ('binutils', '2.38'),
+#    ('binutils', '2.42'),
     ('CMake', '3.23.1'),
 ]
 

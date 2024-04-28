@@ -18,7 +18,7 @@ checksums = [
 ]
 builddependencies = [
     ('Python', '3.10.4'),
-    ('Perl', '5.34.1'),
+    ('Perl', '5.38.2'),
 ]
 
 configopts = '--enable-cblas --enable-threading=openmp --enable-shared CC="$CC" auto'
