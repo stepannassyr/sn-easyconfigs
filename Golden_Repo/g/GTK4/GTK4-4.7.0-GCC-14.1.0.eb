@@ -15,7 +15,7 @@ toolchain = {'name': 'GCC', 'version': '14.1.0'}
 
 builddependencies = [
     ('binutils', '2.42'),
-    ('Autotools', '20220509'),
+    ('Autotools', '20240428'),
     ('GObject-Introspection', '1.72.0'),
     ('gettext', '0.21'),
     ('pkgconf', '2.2.0'),

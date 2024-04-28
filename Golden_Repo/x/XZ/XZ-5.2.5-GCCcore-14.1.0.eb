@@ -21,7 +21,7 @@ checksums = [
 ]
 
 builddependencies = [
-    ('Autotools', '20220509'),
+    ('Autotools', '20240428'),
     ('gettext', '0.21', '', True),
     ('binutils', '2.42'),
 ]

@@ -16,13 +16,13 @@ dependencies = [
 	('OpenBLAS', '0.3.20'),
 	('GLPK','5.0'),
 	('PAPI','6.0.0.1-70887df7'),
-	('hwloc', '2.7.1'),
+	('hwloc', '2.9.3'),
 	('HDF5', '1.12.2'),
 	('Valgrind', '3.19.0'),
 ]
 
 builddependencies = [
-	('Autotools', '20220509'),
+	('Autotools', '20240428'),
 	('libtool', '2.4.7'),
 	('Perl', '5.38.2'),
 ]

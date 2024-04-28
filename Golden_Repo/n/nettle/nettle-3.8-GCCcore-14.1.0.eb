@@ -17,7 +17,7 @@ checksums = ['7576c68481c198f644b08c160d1a4850ba9449e308069455b5213319f234e8e6']
 
 builddependencies = [
     ('binutils', '2.42'),
-    ('Autotools', '20220509'),
+    ('Autotools', '20240428'),
 ]
 
 dependencies = [

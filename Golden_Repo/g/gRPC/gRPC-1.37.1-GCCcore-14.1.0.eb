@@ -19,7 +19,7 @@ builddependencies = [
     ('CMake', '3.23.1'),
     ('Ninja', '1.10.2'),
     ('binutils', '2.42'),
-    ('Autotools', '20220509'),
+    ('Autotools', '20240428'),
     ('libtool', '2.4.7'),
     ('pkg-config', '0.29.2'),
 ]

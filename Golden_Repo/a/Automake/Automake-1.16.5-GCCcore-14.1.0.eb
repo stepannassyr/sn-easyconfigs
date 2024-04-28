@@ -29,7 +29,7 @@ sources = [SOURCELOWER_TAR_GZ]
 checksums = ['07bd24ad08a64bc17250ce09ec56e921d6343903943e99ccf63bbf0705e34605']
 
 builddependencies = [('binutils', '2.42')]
-dependencies = [('Autoconf', '2.71')]
+dependencies = [('Autoconf', '2.72')]
 
 sanity_check_paths = {
     'files': ['bin/automake', 'bin/aclocal'],

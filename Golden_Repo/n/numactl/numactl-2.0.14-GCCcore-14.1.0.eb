@@ -19,7 +19,7 @@ checksums = ['1ee27abd07ff6ba140aaf9bc6379b37825e54496e01d6f7343330cf1a4487035']
 
 builddependencies = [
     ('binutils', '2.42'),
-    ('Autotools', '20220509'),
+    ('Autotools', '20240428'),
 ]
 
 preconfigopts = './autogen.sh && '
