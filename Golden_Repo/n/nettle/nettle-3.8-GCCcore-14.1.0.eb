@@ -21,7 +21,7 @@ builddependencies = [
 ]
 
 dependencies = [
-    ('GMP', '6.2.1'),
+    ('GMP', '6.3.0'),
 ]
 
 configopts = '--disable-openssl '  # openssl is just used for the nettle-openssl example and requires openssl 1.1

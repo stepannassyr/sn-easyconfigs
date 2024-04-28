@@ -23,12 +23,12 @@ patches = [
 
 builddependencies = [
     ('binutils', '2.42'),
-    ('CMake', '3.23.1'),
+    ('CMake', '3.29.2'),
 # Why would this need Bazel?
 #    ('Bazel', '3.7.2'),
 ]
 dependencies = [
-    ('Python', '3.10.4'),
+    ('Python', '3.10.14'),
     ('abseil-cpp', '20210324.1'),
     ('absl-py', '1.0.0', versionsuffix),
 ]

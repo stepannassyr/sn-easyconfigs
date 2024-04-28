@@ -21,8 +21,8 @@ checksums = ['ac4de2a4ef4bd5665052952fe169657e65e895c5057dffb3c2a810f6191a0c36']
 builddependencies = [
     ('binutils', '2.42'),
     ('GObject-Introspection', '1.72.0'),
-    ('Meson', '0.62.1', '-Python-3.10.4'),
-    ('Ninja', '1.10.2')
+    ('Meson', '1.4.0', '-Python-3.10.14'),
+    ('Ninja', '1.12.0')
 ]
 
 dependencies = [

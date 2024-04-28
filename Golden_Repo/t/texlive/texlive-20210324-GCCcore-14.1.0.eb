@@ -26,14 +26,14 @@ sources = [
 checksums = ['74eac0855e1e40c8db4f28b24ef354bd7263c1f76031bdc02b52156b572b7a1d']
 
 dependencies = [
-    ('X11', '20220509'),
-    ('libpng', '1.6.37'),
+    ('X11', '20240428'),
+    ('libpng', '1.6.43'),
     ('libGLU', '9.0.2'),
     ('Perl', '5.38.2'),
     ('HarfBuzz', '4.2.1'),
     ('poppler', '22.01.0'),
     ('cairo', '1.17.4'),
-    ('fontconfig', '2.13.96'),
+    ('fontconfig', '2.14.2'),
     ('zlib', '1.3.1'),
     ('graphite2', '1.3.14'),
 ]

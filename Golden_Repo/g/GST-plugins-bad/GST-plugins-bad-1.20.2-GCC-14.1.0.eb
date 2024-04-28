@@ -16,10 +16,10 @@ sources = [SOURCELOWER_TAR_XZ]
 checksums = ['4adc4c05f41051f8136b80cda99b0d049a34e777832f9fea7c5a70347658745b']
 
 builddependencies = [
-    ('Meson', '0.62.1', '-Python-3.10.4'),
-    ('Ninja', '1.10.2'),
+    ('Meson', '1.4.0', '-Python-3.10.14'),
+    ('Ninja', '1.12.0'),
     ('GObject-Introspection', '1.72.0'),
-    ('gettext', '0.21'),
+    ('gettext', '0.22.5'),
     ('pkgconf', '2.2.0'),
     ('Bison', '3.8.2'),
 ]
@@ -29,7 +29,7 @@ dependencies = [
     ('GLib', '2.72.1'),
     ('GStreamer', '1.20.2'),
     ('Gdk-Pixbuf', '2.42.8'),
-    ('X11', '20220509'),
+    ('X11', '20240428'),
     ('libglvnd', '1.4.0'),
     ('graphene', '1.10.8'),
     ('GST-plugins-base', '1.20.2'),

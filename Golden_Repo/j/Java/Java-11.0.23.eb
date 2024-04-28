@@ -1,0 +1,28 @@
+name = 'Java'
+version = '11.0.23'
+
+homepage = 'http://openjdk.java.net'
+description = """Java Platform, Standard Edition (Java SE) lets you develop and deploy
+ Java applications on desktops and servers."""
+
+toolchain = SYSTEM
+
+import platform as local_platform
+
+local_arch_suf = local_platform.machine()
+if 'x86_64' == local_arch_suf:
+    local_arch_suf = 'x64'
+
+source_urls = ['https://github.com/adoptium/temurin11-binaries/releases/download/jdk-%(version)s%2B9/']
+sources = ['OpenJDK11U-jdk_%s_linux_hotspot_%%(version)s_9.tar.gz' % local_arch_suf]
+
+local_arch_sums = {
+    'x64'     : '5fdb4d5a1662f0cca73fec30f99e67662350b1fa61460fa72e91eb9f66b54d0b',
+    'aarch64' : 'e00476a7be3c4adfa9b3d55d30768967fd246a8352e518894e183fa444d4d3ce',
+}
+checksums = [
+{'OpenJDK11U-jdk_%s_linux_hotspot_%%(version)s_9.tar.gz' % local_arch_suf : local_arch_sums[local_arch_suf]}
+]
+
+
+moduleclass = 'lang'

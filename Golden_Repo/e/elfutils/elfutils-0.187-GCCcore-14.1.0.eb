@@ -20,7 +20,7 @@ dependencies = [
     ('libmicrohttpd', '0.9.75'),
     ('libarchive', '3.7.3'),
     ('pkg-config', '0.29.2'),
-    ('SQLite', '3.38.5'),
+    ('SQLite', '3.45.3'),
 ]
 
 sanity_check_paths = {

@@ -23,10 +23,10 @@ builddependencies = [
 ]
 
 dependencies = [
-    ('X11', '20220509'),
+    ('X11', '20240428'),
     ('GLib', '2.72.1'),
     ('cairo', '1.17.4'),
-    ('freetype', '2.12.1'),
+    ('freetype', '2.13.2'),
 ]
 
 configopts = "--enable-introspection=yes --with-gobject=yes --enable-static --enable-shared --with-cairo "

@@ -25,7 +25,7 @@ source_urls = ['http://download.osgeo.org/proj/']
 sources = [SOURCELOWER_TAR_GZ]
 
 dependencies = [
-    ('SQLite', '3.38.5'),
+    ('SQLite', '3.45.3'),
     ('LibTIFF', '4.3.0'),
     ('cURL', '7.83.0'),
 ]

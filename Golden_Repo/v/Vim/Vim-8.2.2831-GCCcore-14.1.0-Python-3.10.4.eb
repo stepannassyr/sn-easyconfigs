@@ -25,7 +25,7 @@ checksums = ['849ca081545fd1895613c7be01467d7562c427991e35e48721ade829379da183']
 builddependencies = [('binutils', '2.42')]
 
 dependencies = [
-    ('Python', '3.10.4'),
+    ('Python', '3.10.14'),
     ('Perl', '5.38.2'),
     ('PCRE', '8.45')
 ]

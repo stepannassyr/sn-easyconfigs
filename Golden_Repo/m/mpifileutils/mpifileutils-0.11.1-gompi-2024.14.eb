@@ -18,11 +18,11 @@ checksums = ['e2cba53309b5b3ee581b6ff82e4e66f54628370cce694c34224ed947fece32d4']
 
 builddependencies = [
     ('CMake', '3.25.0'),
-    ('XZ', '5.2.5'),
+    ('XZ', '5.4.6'),
 ]
 
 dependencies = [
-    ('XZ', '5.2.5'),
+    ('XZ', '5.4.6'),
     ('attr', '2.5.2'),
     ('bzip2', '1.0.8'),
     ('lwgrp', '1.0.5'),

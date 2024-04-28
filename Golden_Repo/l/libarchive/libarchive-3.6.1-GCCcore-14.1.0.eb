@@ -22,7 +22,7 @@ builddependencies = [
 ]
 
 dependencies = [
-    ('XZ', '5.2.5'),
+    ('XZ', '5.4.6'),
     ('bzip2', '1.0.8'),
 ]
 

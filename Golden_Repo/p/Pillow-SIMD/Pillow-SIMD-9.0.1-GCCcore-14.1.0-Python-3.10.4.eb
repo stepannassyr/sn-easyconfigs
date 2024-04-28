@@ -18,12 +18,12 @@ checksums = ['4f91ab5ede15bfc71075941b62a7db3eee337fe810588a57e3c0dc103ac1bb45']
 builddependencies = [('binutils', '2.42')]
 
 dependencies = [
-    ('Python', '3.10.4'),
+    ('Python', '3.10.14'),
     ('libjpeg-turbo', '2.1.3'),
-    ('libpng', '1.6.37'),
+    ('libpng', '1.6.43'),
     ('zlib', '1.3.1'),
     ('LibTIFF', '4.3.0'),
-    ('freetype', '2.12.1')
+    ('freetype', '2.13.2')
 ]
 
 use_pip = True

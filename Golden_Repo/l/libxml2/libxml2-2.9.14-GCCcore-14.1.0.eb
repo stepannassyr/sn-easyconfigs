@@ -24,6 +24,7 @@ sources = [
         },
     }
 ]
+checksums = ['652511022d15b5e48e3c506b4e6c2d9ddeee2782dc9bbb957ae1dfb479027de7']
 
 preconfigopts = "./autogen.sh && "
 configopts = 'CC="$CC" CXX="$CXX" --with-pic --without-python --with-zlib=$EBROOTZLIB'
@@ -31,13 +32,13 @@ configopts = 'CC="$CC" CXX="$CXX" --with-pic --without-python --with-zlib=$EBROO
 builddependencies = [
     ('binutils', '2.42'),
     ('Autotools', '20240428'),
-    ('pkg-config', '0.29.2'),
+    ('pkgconf', '2.2.0'),
     ('libtool', '2.4.7'),
 ]
 
 dependencies = [
     ('zlib', '1.3.1'),
-    ('XZ', '5.2.5'),
+    ('XZ', '5.4.6'),
 ]
 
 sanity_check_paths = {

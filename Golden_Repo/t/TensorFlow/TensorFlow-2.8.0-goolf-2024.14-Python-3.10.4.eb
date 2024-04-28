@@ -20,7 +20,7 @@ builddependencies = [
     ('unzip', '6.0'),
 ]
 dependencies = [
-    ('Python', '3.10.4'),
+    ('Python', '3.10.14'),
     ('SciPy-Stack', '2022a', versionsuffix),
     ('h5py', '3.6.0', versionsuffix),
     ('cURL', '7.83.0'),
@@ -34,12 +34,12 @@ dependencies = [
     ('LMDB', '0.9.29'),
     ('NASM', '2.15.05'),
     ('nsync', '1.24.0'),
-    ('SQLite', '3.38.5'),
+    ('SQLite', '3.45.3'),
     ('protobuf-python', '3.20.1', versionsuffix),
     ('flatbuffers-python', '2.0', versionsuffix),
     ('absl-py', '1.0.0', versionsuffix),
 #    ('typing-extensions', '3.10.0.0'),
-    ('libpng', '1.6.37'),
+    ('libpng', '1.6.43'),
     ('snappy', '1.1.9'),
     ('zlib', '1.3.1'),
 ]

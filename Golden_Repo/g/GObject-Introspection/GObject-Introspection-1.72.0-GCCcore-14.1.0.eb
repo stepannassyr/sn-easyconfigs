@@ -21,9 +21,9 @@ checksums = ['02fe8e590861d88f83060dd39cda5ccaa60b2da1d21d0f95499301b186beaabc']
 
 builddependencies = [
     ('binutils', '2.42'),
-    ('Python', '3.10.4'),
-    ('Meson', '0.62.1','-Python-3.10.4'),
-    ('Ninja', '1.10.2'),
+    ('Python', '3.10.14'),
+    ('Meson', '1.4.0','-Python-3.10.14'),
+    ('Ninja', '1.12.0'),
 ]
 
 dependencies = [
@@ -31,8 +31,8 @@ dependencies = [
     ('flex', '2.6.4'),
     ('Bison', '3.8.2'),
     ('cairo', '1.17.4'),
-    ('libffi', '3.4.2'),
-    ('Python', '3.10.4'),
+    ('libffi', '3.4.6'),
+    ('Python', '3.10.14'),
 ]
 
 preconfigopts = "GI_SCANNER_DISABLE_CACHE=true "

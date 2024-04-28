@@ -19,7 +19,7 @@ builddependencies = [
 ]
 
 dependencies = [
-    ('Python', '3.10.4'),
+    ('Python', '3.10.14'),
     ('GLib', '2.72.1'),
     ('GObject-Introspection', '1.72.0'),
     ('PyCairo', '1.21.0', versionsuffix),

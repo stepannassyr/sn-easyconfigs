@@ -17,18 +17,18 @@ checksums = ['c07e57147b254cef92ce80a0378dc0c02a4358e7de4702e9f403069781095fe2']
 
 builddependencies = [
     ('binutils', '2.42'),
-    ('Python', '3.10.4'),
-    ('Meson', '0.62.1', '-Python-%s' % '3.10.4'),
-    ('CMake', '3.23.1'),
-    ('Ninja', '1.10.2'),
+    ('Python', '3.10.14'),
+    ('Meson', '1.4.0', '-Python-%s' % '3.10.4'),
+    ('CMake', '3.29.2'),
+    ('Ninja', '1.12.0'),
 ]
 
 dependencies = [
-    ('libffi', '3.4.2'),
-    ('gettext', '0.21'),
+    ('libffi', '3.4.6'),
+    ('gettext', '0.22.5'),
     ('libxml2', '2.9.14'),
     ('PCRE', '8.45'),
-    ('util-linux', '2.38')
+    ('util-linux', '2.40')
 ]
 
 configopts = '-Ddefault_library=both -Dselinux=disabled'

@@ -21,8 +21,8 @@ checksums = ['a057381270857d01a1a8b2c2fcf176b1c3c6aea595d586649755c33a5843d52f']
 builddependencies = [('binutils', '2.42')]
 
 dependencies = [
-    ('CMake', '3.23.1'),
-    ('Ninja', '1.10.2'),
+    ('CMake', '3.29.2'),
+    ('Ninja', '1.12.0'),
 ]
 
 configopts = "-DPCRE2_BUILD_PCRE2_16=ON -DBUILD_SHARED_LIBS=ON"

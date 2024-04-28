@@ -16,8 +16,8 @@ sources = ['apache-arrow-%(version)s.tar.gz']
 checksums = ['e8f49b149a15ecef4e40fcfab1b87c113c6b1ee186005c169e5cdf95d31a99de']
 
 builddependencies = [
-    ('CMake', '3.23.1'),
-    ('Ninja', '1.10.2'),
+    ('CMake', '3.29.2'),
+    ('Ninja', '1.12.0'),
     ('Autotools', '20240428'),
     ('flex', '2.6.4'),
     ('Bison', '3.8.2'),
@@ -26,7 +26,7 @@ builddependencies = [
 
 # Arrow strongly prefers included jemalloc, so not including it as a dependency
 dependencies = [
-    ('Python', '3.10.4'),
+    ('Python', '3.10.14'),
     ('SciPy-Stack', '2022a', versionsuffix),
     ('Boost', '1.79.0', versionsuffix),
 ]

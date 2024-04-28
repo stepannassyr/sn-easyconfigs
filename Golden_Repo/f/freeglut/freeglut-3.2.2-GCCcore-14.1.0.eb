@@ -17,12 +17,12 @@ checksums = ['c5944a082df0bba96b5756dddb1f75d0cd72ce27b5395c6c1dde85c2ff297a50']
 
 builddependencies = [
     ('binutils', '2.42'),
-    ('CMake', '3.23.1'),
+    ('CMake', '3.29.2'),
 ]
 
 
 dependencies = [
-    ('X11', '20220509'),
+    ('X11', '20240428'),
     ('libGLU', '9.0.2'),
     ('libglvnd', '1.4.0'),
 ]

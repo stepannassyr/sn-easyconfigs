@@ -29,7 +29,7 @@ builddependencies = [
 ]
 
 dependencies = [
-    ('Python', '3.10.4'),
+    ('Python', '3.10.14'),
     ('Arrow', '7.0.0', versionsuffix),
     ('ray-deps', version, versionsuffix),
     ('SciPy-Stack', '2022a', versionsuffix),

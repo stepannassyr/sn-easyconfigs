@@ -1,0 +1,39 @@
+diff -urN XML-Bare-0.53-unpatched/parser.c XML-Bare-0.53/parser.c
+--- XML-Bare-0.53-unpatched/parser.c	2024-04-28 19:53:12.308396825 +0000
++++ XML-Bare-0.53/parser.c	2024-04-28 19:57:16.240049123 +0000
+@@ -421,7 +421,7 @@
+         case 0: last_state = ST_att_name; goto done;
+         case '/': // self closing     !! /> is assumed !!
+           curatt = nodec_addattr( curnode, attname, attname_len );
+-          if( !att_has_val ) { curatt->value = -1; curatt->vallen = 0; }
++          if( !att_has_val ) { curatt->value = (char *) -1; curatt->vallen = 0; }
+           attname_len            = 0;
+           
+           curnode->z = cpos+1-xmlin;
+@@ -440,7 +440,7 @@
+           goto att_space;
+         case '>':
+           curatt = nodec_addattr( curnode, attname, attname_len );
+-          if( !att_has_val ) { curatt->value = -1; curatt->vallen = 0; }
++          if( !att_has_val ) { curatt->value = (char *) -1; curatt->vallen = 0; }
+           attname_len = 0;
+           cpos++;
+           goto val_1;
+@@ -836,7 +836,7 @@
+       switch( let ) {
+         case '/': // self closing     !! /> is assumed !!
+           curatt = nodec_addattr( curnode, attname, attname_len );
+-          if( !att_has_val ) { curatt->value = -1; curatt->vallen = 0; }
++          if( !att_has_val ) { curatt->value = (char *) -1; curatt->vallen = 0; }
+           attname_len = 0;
+           
+           curnode = curnode->parent;
+@@ -854,7 +854,7 @@
+           goto u_att_space;
+         case '>':
+           curatt = nodec_addattr( curnode, attname, attname_len );
+-          if( !att_has_val ) { curatt->value = -1; curatt->vallen = 0; }
++          if( !att_has_val ) { curatt->value = (char *) -1; curatt->vallen = 0; }
+           attname_len = 0;
+           cpos++;
+           goto u_val_1;

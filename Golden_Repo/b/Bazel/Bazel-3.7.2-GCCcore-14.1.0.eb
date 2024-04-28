@@ -25,11 +25,11 @@ checksums = [
 
 builddependencies = [
     ('binutils', '2.42'),
-    ('Python', '3.10.4'),
+    ('Python', '3.10.14'),
     ('Zip', '3.0'),
 ]
 
-dependencies = [('Java', '11.0.15', '', True)]
+dependencies = [('Java', '11.0.23', '', True)]
 
 runtest = True
 testopts = "-- //examples/cpp:hello-success_test //examples/py/... //examples/py_native:test //examples/shell/..."

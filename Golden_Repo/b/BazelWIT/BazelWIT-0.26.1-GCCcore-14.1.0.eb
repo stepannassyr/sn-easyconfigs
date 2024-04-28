@@ -26,7 +26,7 @@ checksums = [
 
 builddependencies = [
     ('binutils', '2.42'),
-    ('Python', '3.10.4'),
+    ('Python', '3.10.14'),
     ('Zip', '3.0'),
 ]
 dependencies = [('Java', '8.292.10', '', True)]

@@ -17,7 +17,7 @@ toolchain = {'name': 'GCCcore', 'version': '14.1.0'}
 
 source_urls = [GNU_SOURCE]
 sources = [SOURCELOWER_TAR_GZ]
-checksums = ['431075ad0bf529ef13cb41e9042c542381103e80015686222b8a9d4abef42a1c']
+checksums = ['afb181a76e1ee72832f6581c0eddf8df032b83e2e0239ef79ebedc4467d92d6e']
 
 builddependencies = [
     ('binutils', '2.42')

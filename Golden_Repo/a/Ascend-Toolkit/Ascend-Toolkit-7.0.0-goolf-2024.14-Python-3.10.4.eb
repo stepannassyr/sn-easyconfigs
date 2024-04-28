@@ -38,7 +38,7 @@ checksums = [
 
 dependencies = [
     ('CMake', '3.25.0'),
-    ('Python', '3.10.4'),
+    ('Python', '3.10.14'),
     ('SciPy-Stack', '2022a', versionsuffix),
 ]
 

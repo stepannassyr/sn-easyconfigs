@@ -23,7 +23,7 @@ sources = [{
 
 # '--enable-max-arg-list-hack --enable-dynamic-build' requires 'file' function from GNU Make 4.x
 builddependencies = [
-    ('Python', '3.10.4'),
+    ('Python', '3.10.14'),
 ]
 
 dependencies = [('BLIS', '0.9.0')]

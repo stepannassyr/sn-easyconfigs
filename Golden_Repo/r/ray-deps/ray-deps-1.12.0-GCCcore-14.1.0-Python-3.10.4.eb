@@ -14,12 +14,12 @@ description = "Python packages needed by ray-project."
 toolchain = {'name': 'GCCcore', 'version': '14.1.0'}
 
 builddependencies = [
-   ('CMake', '3.23.1'),
+   ('CMake', '3.29.2'),
    ('binutils', '2.42'),
 ]
 
 dependencies = [
-    ('Python', '3.10.4'),
+    ('Python', '3.10.14'),
 #    ('SciPy-Stack', '2022a', versionsuffix),
     ('protobuf', '3.20.1'),
 ]

@@ -16,7 +16,7 @@ source_urls = [PYPI_SOURCE]
 sources = [SOURCE_TAR_GZ]
 
 dependencies = [
-                ('Python', '3.10.4'),
+                ('Python', '3.10.14'),
                 ('libyaml', '0.2.5')
                 ]
 

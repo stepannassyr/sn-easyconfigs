@@ -17,12 +17,12 @@ toolchain = {'name': 'GCCcore', 'version': '14.1.0'}
 
 builddependencies = [
     ('binutils', '2.42'),
-    ('Meson', '0.62.1', '-Python-3.10.4'),
-    ('Ninja', '1.10.2')
+    ('Meson', '1.4.0', '-Python-3.10.14'),
+    ('Ninja', '1.12.0')
 ]
 
 dependencies = [
-    ('X11', '20220509'),
+    ('X11', '20240428'),
 ]
 
 sanity_check_paths = {

@@ -17,12 +17,12 @@ builddependencies = [
     ('binutils', '2.42'),
     ('Autotools', '20240428'),
     ('GObject-Introspection', '1.72.0'),
-    ('gettext', '0.21'),
+    ('gettext', '0.22.5'),
     ('pkgconf', '2.2.0'),
     ('cairo', '1.17.4'),
     ('Perl', '5.38.2'),
-    ('Meson', '0.62.1', '-Python-3.10.4'),
-    ('Ninja', '1.10.2'),
+    ('Meson', '1.4.0', '-Python-3.10.14'),
+    ('Ninja', '1.12.0'),
 ]
 dependencies = [
     ('ATK', '2.38.0'),
@@ -30,11 +30,11 @@ dependencies = [
     ('Gdk-Pixbuf', '2.42.8'),
     ('Pango', '1.50.7'),
     ('libepoxy', '1.5.10'),
-    ('X11', '20220509'),
+    ('X11', '20240428'),
     ('FriBidi', '1.0.12'),
     ('GST-plugins-bad', '1.20.2'),
     ('Wayland', '1.20.0'),
-    ('PyGObject', '3.42.1', '-Python-3.10.4'),
+    ('PyGObject', '3.42.1', '-Python-3.10.14'),
 ]
 
 default_easyblock = 'ConfigureMake'

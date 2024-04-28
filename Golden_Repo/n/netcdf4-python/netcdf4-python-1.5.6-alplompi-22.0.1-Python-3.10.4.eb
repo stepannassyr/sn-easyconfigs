@@ -17,7 +17,7 @@ exts_defaultclass = 'PythonPackage'
 exts_filter = ('python -c "import %(ext_name)s"', '')
 
 dependencies = [
-    ('Python', '3.10.4'),
+    ('Python', '3.10.14'),
     ('SciPy-Stack', '2022a', versionsuffix),
     ('HDF5', '1.12.2'),
     ('netCDF', '4.7.4'),

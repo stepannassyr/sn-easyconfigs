@@ -17,12 +17,12 @@ checksums = ['7502539939b53d7565f3d11d87c78e7ec900d3c72945d4ee0e2f250d598309a0']
 builddependencies = [('binutils', '2.42')]
 
 dependencies = [
-    ('Python', '3.10.4'),
+    ('Python', '3.10.14'),
     ('libjpeg-turbo', '2.1.3'),
-    ('libpng', '1.6.37'),
+    ('libpng', '1.6.43'),
     ('zlib', '1.3.1'),
     ('LibTIFF', '4.3.0'),
-    ('freetype', '2.12.1')
+    ('freetype', '2.13.2')
 ]
 
 download_dep_fail = True

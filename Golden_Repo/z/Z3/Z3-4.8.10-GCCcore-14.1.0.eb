@@ -15,12 +15,12 @@ sources = [SOURCELOWER_TAR_GZ]
 checksums = ['12cce6392b613d3133909ce7f93985d2470f0d00138837de06cf7eb2992886b4']
 
 builddependencies = [
-    ('CMake', '3.23.1'),
+    ('CMake', '3.29.2'),
     ('binutils', '2.42'),
 ]
 
 dependencies = [
-    ('GMP', '6.2.1'),
+    ('GMP', '6.3.0'),
 ]
 
 configopts = '-DZ3_USE_LIB_GMP=ON -DZ3_LINK_TIME_OPTIMIZATION=ON '

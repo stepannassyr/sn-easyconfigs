@@ -25,16 +25,16 @@ toolchainopts = {'vectorize': False}
 
 source_urls = ['https://www.open-mpi.org/software/hwloc/v%(version_major_minor)s/downloads/']
 sources = [SOURCE_TAR_GZ]
-checksums = ['4cb0a781ed980b03ad8c48beb57407aa67c4b908e45722954b9730379bc7f6d5']
+checksums = ['5985db3a30bbe51234c2cd26ebe4ae9b4c3352ab788b1a464c40c0483bf4de59']
 
 builddependencies = [
     ('binutils', '2.42'),
 ]
 
 dependencies = [
-    ('numactl', '2.0.14'),
+    ('numactl', '2.0.18'),
     ('libxml2', '2.9.14'),
-    ('X11', '20220509'), # For libpciaccess
+    ('X11', '20240428'), # For libpciaccess
 ]
 
 configopts = "--enable-libnuma=$EBROOTNUMACTL "

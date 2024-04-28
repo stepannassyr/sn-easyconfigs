@@ -17,7 +17,7 @@ builddependencies = [
     ('binutils', '2.42'),
     ('Autotools', '20240428'),
     ('GObject-Introspection', '1.72.0'),
-    ('gettext', '0.21'),
+    ('gettext', '0.22.5'),
     ('pkgconf', '2.2.0'),
     ('cairo', '1.17.4'),
     ('Perl', '5.38.2'),
@@ -28,7 +28,7 @@ dependencies = [
     ('Gdk-Pixbuf', '2.42.8'),
     ('Pango', '1.50.7'),
     ('libepoxy', '1.5.10'),
-    ('X11', '20220509'),
+    ('X11', '20240428'),
     ('FriBidi', '1.0.12'),
 ]
 

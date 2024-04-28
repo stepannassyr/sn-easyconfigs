@@ -11,7 +11,7 @@ description = "Statistical and novel interactive HTML plots for Python"
 toolchain = {'name': 'goolf', 'version': '2024.14'}
 
 dependencies = [
-    ('Python', '3.10.4'),
+    ('Python', '3.10.14'),
     ('PyYAML', '6.0', versionsuffix),
     ('Pillow', '9.1.1', versionsuffix),
     ('SciPy-Stack', '2022a', versionsuffix),

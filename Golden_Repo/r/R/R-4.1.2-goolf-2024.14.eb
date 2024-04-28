@@ -17,25 +17,25 @@ builddependencies = [
 ]
 
 dependencies = [
-    ('X11', '20220509'),
+    ('X11', '20240428'),
     ('libglvnd', '1.4.0'),
     ('libGLU', '9.0.2'),
     ('cairo', '1.17.4'),
-    ('libreadline', '8.1'),
+    ('libreadline', '8.2'),
     ('elfutils', '0.187'), # something linked against /usr/lib/libdebuginfod.so.1
     ('ncurses', '6.4'),
     ('bzip2', '1.0.8'),
-    ('XZ', '5.2.5'),
+    ('XZ', '5.4.6'),
     ('zlib', '1.3.1'),
-    ('SQLite', '3.38.5'),
+    ('SQLite', '3.45.3'),
     ('PCRE2', '10.40'),
     ('texlive', '20210324'),
     ('libgit2', '1.1.0'),
-    ('libpng', '1.6.37'),  # for plotting in R
+    ('libpng', '1.6.43'),  # for plotting in R
     ('libjpeg-turbo', '2.1.3'),  # for plottting in R
     ('LibTIFF', '4.3.0'),
     ('ImageMagick', '7.0.11-11'),
-    ('Java', '11.0.15', '', True),  # Java bindings are built if Java is found, might as well provide it
+    ('Java', '11.0.23', '', True),  # Java bindings are built if Java is found, might as well provide it
     ('Tk', '8.6.12'),  # for tcltk
     ('cURL', '7.83.0'),  # for RCurl
     ('libxml2', '2.9.14'),  # for XML
@@ -44,7 +44,7 @@ dependencies = [
     ('Xerces-C++', '3.2.3'),  # for rgdal
     ('PROJ', '8.0.0'), # for rgdal
     ('GEOS', '3.9.1'),  # for sf
-    ('GMP', '6.2.1'),  # for igraph
+    ('GMP', '6.3.0'),  # for igraph
     ('GSL', '2.7'),  # for gsl
     ('NLopt', '2.6.2'),  # for nloptr
     ('FFTW', '3.3.10','',('gompi','2022a.11')),  # for fftw
