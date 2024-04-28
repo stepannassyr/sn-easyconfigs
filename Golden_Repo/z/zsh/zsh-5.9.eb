@@ -2,7 +2,7 @@
 easyblock = 'ConfigureMake'
 
 name = 'zsh'
-version = '5.8.1'
+version = '5.9'
 
 homepage = 'http://www.zsh.org/'
 description = """
@@ -12,15 +12,16 @@ Zsh is a shell designed for interactive use, although it is also a powerful scri
 
 toolchain = SYSTEM
 
-sources = [SOURCELOWER_TAR_XZ]
 source_urls = ['http://prdownloads.sourceforge.net/%(namelower)s']
+sources = [SOURCELOWER_TAR_XZ]
+checksums = ['9b8d1ecedd5b5e81fbf1918e876752a7dd948e05c1a0dba10ab863842d45acd5']
 
 builddependencies = [
     ('binutils', '2.42'),
 ]
 
 dependencies = [
-    ('ncurses', '6.3'),
+    ('ncurses', '6.4'),
 ]
 
 moduleclass = 'tools'
