@@ -1,15 +1,17 @@
 # Stepan Nassyr (JSC)
-#easyblock = 'Binary'
 easyblock = 'cann_package'
 
 name = 'Ascend-Toolkit'
 version = '7.0.0'
 homepage = 'https://e.huawei.com/en/products/cloud-computing-dc/atlas/cann'
 description = 'CANN (Compute Architecture for Neural Networks) is the development kit for Huaweis Atlas/Ascend AI/ML products'
-versionsuffix = '-Python-%(pyver)s'
 
 
-toolchain = {'name': 'goolf', 'version': '2024.14'}
+toolchain = {'name': 'GCCcore', 'version': '14.1.0'}
+
+dependencies = [
+    ('Python','3.10.14')
+]
 
 import platform as local_platform
 
@@ -34,12 +36,6 @@ sources = [{
 checksums = [
     local_arch_sums[local_arch_suf],
 #    '9c6e7cd4e543b0b23de1472a63c8a1b5b83f2ff60918a313ffe526c1131b71ff',
-]
-
-dependencies = [
-    ('CMake', '3.25.0'),
-    ('Python', '3.10.14'),
-    ('SciPy-Stack', '2022a', versionsuffix),
 ]
 
 cann_installers=[
