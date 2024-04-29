@@ -4,18 +4,18 @@
 easyblock = "Tarball"
 
 name = "BiSheng-compiler"
-version = "2.3.0"
+version = "3.2.0.1"
 
-homepage = 'https://support.huaweicloud.com/intl/en-us/ug-bisheng-kunpengdevps/kunpengbisheng_06_0001.html'
+homepage = 'https://www.hikunpeng.com/en/developer/devkit/compiler/bisheng'
 description = """BiSheng compiler is a high-performance, high-reliability, and easy-to-expand compiler toolchain developed by Huawei Compiler Laboratory for general-purpose processor architectures, such as Kunpeng"""
 
 
 toolchain = SYSTEM
-
+# https://mirrors.huaweicloud.com/kunpeng/archive/compiler/bisheng_compiler/BiShengCompiler-3.2.0.1-aarch64-linux.tar.gz
 source_urls = ["https://mirrors.huaweicloud.com/kunpeng/archive/compiler/bisheng_compiler/"]
-sources = ["%(namelower)s-%(version)s-%(arch)s-linux.tar.gz"]
+sources = ["BiShengCompiler-%(version)s-%(arch)s-linux.tar.gz"]
 
-checksums = ["4dc91bc58072c7c1aefd24e53e2208b57b7c4d12084dda0f2ab84e6c1ad8b75b"]
+checksums = ["14a71269725d871ae3e0fe4345953dcb0c090f8e37a832a59fd3c13d7d7ca236"]
 
 
 sanity_check_paths = {
