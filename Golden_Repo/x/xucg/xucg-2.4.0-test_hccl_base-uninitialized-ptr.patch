@@ -1,0 +1,27 @@
+diff -urN xucg-2.4.0-huawei-unpatched/tests/gtest/planc/hccl/test_hccl_base.cpp xucg-2.4.0-huawei/tests/gtest/planc/hccl/test_hccl_base.cpp
+--- xucg-2.4.0-huawei-unpatched/tests/gtest/planc/hccl/test_hccl_base.cpp	2024-05-01 12:27:47.761031409 +0000
++++ xucg-2.4.0-huawei/tests/gtest/planc/hccl/test_hccl_base.cpp	2024-05-01 12:31:06.641016121 +0000
+@@ -41,7 +41,7 @@
+ 
+ TEST_F(test_planc_hccl_base, query_invalid_args)
+ {
+-    ucg_mem_attr_t attr;
++    ucg_mem_attr_t attr{0};
+     attr.field_mask = 0;
+     ASSERT_NE(ucg_planc_hccl_mem_query(NULL, &attr), UCG_OK);
+ }
+@@ -49,6 +49,7 @@
+ TEST_F(test_planc_hccl_base, query_host_memory)
+ {
+     void *ptr = malloc(128);
++    memset(ptr,0,128);
+     ucg_mem_attr_t attr;
+     attr.field_mask = UCG_MEM_ATTR_FIELD_MEM_TYPE;
+     /* A failure is returned because the ptr is detected as host memory. */
+@@ -85,4 +86,4 @@
+     attr.field_mask = UCG_MEM_ATTR_FIELD_MEM_TYPE;
+     /* A failure is returned because the ptr is detected as host memory. */
+     ASSERT_NE(ucg_planc_hccl_mem_query(ptr, &attr), UCG_OK);
+-}
+\ No newline at end of file
++}

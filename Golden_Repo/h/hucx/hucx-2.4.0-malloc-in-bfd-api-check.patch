@@ -1,0 +1,11 @@
+diff -urN hucx-2.4.0-huawei-unpatched/src/ucs/configure.m4 hucx-2.4.0-huawei/src/ucs/configure.m4
+--- hucx-2.4.0-huawei-unpatched/src/ucs/configure.m4	2024-05-01 10:48:08.483319929 +0000
++++ hucx-2.4.0-huawei/src/ucs/configure.m4	2024-05-01 10:48:18.073388326 +0000
+@@ -51,6 +51,7 @@
+ 	SAVE_CFLAGS="$CFLAGS"
+ 	AC_COMPILE_IFELSE([AC_LANG_SOURCE([[
+ 		#include <bfd.h>
++		#include <stdlib.h>
+ 		int main(int argc, char** argv) {
+ 			asection *sec = malloc(sizeof(*sec));
+ 			bfd_section_size(sec);

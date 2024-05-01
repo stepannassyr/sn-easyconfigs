@@ -1,0 +1,24 @@
+diff -urN hmpi-2.4.0-huawei-unpatched/opal/mca/btl/ofi/btl_ofi_frag.c hmpi-2.4.0-huawei/opal/mca/btl/ofi/btl_ofi_frag.c
+--- hmpi-2.4.0-huawei-unpatched/opal/mca/btl/ofi/btl_ofi_frag.c	2024-05-01 14:43:57.960812305 +0000
++++ hmpi-2.4.0-huawei/opal/mca/btl/ofi/btl_ofi_frag.c	2024-05-01 14:50:44.090835442 +0000
+@@ -64,7 +64,7 @@
+ mca_btl_base_descriptor_t *mca_btl_ofi_alloc(
+                                 mca_btl_base_module_t *btl,
+                                 mca_btl_base_endpoint_t *endpoint,
+-                                uint64_t order, size_t size, uint32_t flags)
++                                uint8_t order, size_t size, uint32_t flags)
+ {
+     mca_btl_ofi_module_t *ofi_btl = (mca_btl_ofi_module_t*) btl;
+     mca_btl_ofi_base_frag_t *frag = NULL;
+diff -urN hmpi-2.4.0-huawei-unpatched/opal/mca/btl/ofi/btl_ofi_frag.h hmpi-2.4.0-huawei/opal/mca/btl/ofi/btl_ofi_frag.h
+--- hmpi-2.4.0-huawei-unpatched/opal/mca/btl/ofi/btl_ofi_frag.h	2024-05-01 14:43:57.960812305 +0000
++++ hmpi-2.4.0-huawei/opal/mca/btl/ofi/btl_ofi_frag.h	2024-05-01 14:50:24.400835276 +0000
+@@ -32,7 +32,7 @@
+ mca_btl_base_descriptor_t *mca_btl_ofi_alloc(
+                                 mca_btl_base_module_t *btl,
+                                 mca_btl_base_endpoint_t *endpoint,
+-                                uint64_t order, size_t size, uint32_t flags);
++                                uint8_t order, size_t size, uint32_t flags);
+ 
+ int mca_btl_ofi_free (mca_btl_base_module_t *btl, mca_btl_base_descriptor_t *des);
+ 

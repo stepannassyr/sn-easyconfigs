@@ -1,0 +1,26 @@
+diff -urN hucx-2.4.0-huawei-unpatched/test/apps/sockaddr/sa_util.h hucx-2.4.0-huawei/test/apps/sockaddr/sa_util.h
+--- hucx-2.4.0-huawei-unpatched/test/apps/sockaddr/sa_util.h	2024-05-01 10:58:55.617935303 +0000
++++ hucx-2.4.0-huawei/test/apps/sockaddr/sa_util.h	2024-05-01 10:59:54.258353527 +0000
+@@ -7,6 +7,7 @@
+ #ifndef SA_UTIL_H_
+ #define SA_UTIL_H_
+ 
++#include <cstdint>
+ #include <iostream>
+ #include <sstream>
+ #include <string>
+@@ -59,12 +60,12 @@
+ public:
+     struct event {
+         int      fd;
+-        uint32_t ev_flags;
++        std::uint32_t ev_flags;
+     };
+ 
+     evpoll_set();
+ 
+-    void add(int fd, uint32_t ev_flags);
++    void add(int fd, std::uint32_t ev_flags);
+ 
+     void wait(std::vector<event>& events, int timeout_ms = -1) const;
+ 

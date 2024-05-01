@@ -1,0 +1,19 @@
+diff -urN xucg-2.4.0-huawei-unpatched/tests/gtest/stub.cpp xucg-2.4.0-huawei/tests/gtest/stub.cpp
+--- xucg-2.4.0-huawei-unpatched/tests/gtest/stub.cpp	2024-05-01 12:05:24.456106747 +0000
++++ xucg-2.4.0-huawei/tests/gtest/stub.cpp	2024-05-01 12:05:43.206237801 +0000
+@@ -128,7 +128,7 @@
+     }
+     m_load_planc = true;
+     // load all planc and set stub function.
+-    ucg_global_params_t params;
++    ucg_global_params_t params{0};
+     ucg_global_init(&params);
+     for (int i = 0; i < ucg_planc_count(); ++i) {
+         ucg_planc_t *planc = ucg_planc_get_by_idx(i);
+@@ -524,4 +524,4 @@
+                                        ucg_planc_ucx_p2p_state_t *state)
+ {
+     return UCG_OK;
+-}
+\ No newline at end of file
++}

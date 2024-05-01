@@ -1,0 +1,124 @@
+diff -urN xucg-2.4.0-huawei-unpatched/src/planc/ucx/planc_ucx_context.h xucg-2.4.0-huawei/src/planc/ucx/planc_ucx_context.h
+--- xucg-2.4.0-huawei-unpatched/src/planc/ucx/planc_ucx_context.h	2024-05-01 12:09:57.668016369 +0000
++++ xucg-2.4.0-huawei/src/planc/ucx/planc_ucx_context.h	2024-05-01 12:20:17.572412129 +0000
+@@ -24,7 +24,7 @@
+ 
+ typedef struct ucg_planc_ucx_config_bundle {
+     ucg_config_field_t *table;
+-    char data[];
++    char* data;
+ } ucg_planc_ucx_config_bundle_t;
+ 
+ typedef struct ucg_planc_ucx_config {
+@@ -91,4 +91,4 @@
+                                          ucg_planc_context_attr_t *attr);
+ ucp_worker_h ucg_planc_ucx_context_get_worker(ucg_planc_ucx_context_t *context);
+ int ucg_planc_ucx_context_progress(ucg_planc_context_h context);
+-#endif
+\ No newline at end of file
++#endif
+diff -urN xucg-2.4.0-huawei-unpatched/tests/gtest/planc/ucx/test_ucx_allgatherv.cpp xucg-2.4.0-huawei/tests/gtest/planc/ucx/test_ucx_allgatherv.cpp
+--- xucg-2.4.0-huawei-unpatched/tests/gtest/planc/ucx/test_ucx_allgatherv.cpp	2024-05-01 12:09:57.668016369 +0000
++++ xucg-2.4.0-huawei/tests/gtest/planc/ucx/test_ucx_allgatherv.cpp	2024-05-01 12:20:57.142693208 +0000
+@@ -27,6 +27,7 @@
+         static ucg_planc_ucx_config_bundle_t config_bundle[UCG_COLL_TYPE_LAST][UCX_MODULE_LAST];
+         for (int i = 0; i < UCG_COLL_TYPE_LAST; ++i) {
+             for (int j = 0; j < UCX_MODULE_LAST; ++j) {
++                config_bundle[i][j].data = new char[1];
+                 config_bundle[i][j].data[0] = '1';
+                 m_config.config_bundle[i][j] = &config_bundle[i][j];
+             }
+diff -urN xucg-2.4.0-huawei-unpatched/tests/gtest/planc/ucx/test_ucx_allreduce.cpp xucg-2.4.0-huawei/tests/gtest/planc/ucx/test_ucx_allreduce.cpp
+--- xucg-2.4.0-huawei-unpatched/tests/gtest/planc/ucx/test_ucx_allreduce.cpp	2024-05-01 12:09:57.668016369 +0000
++++ xucg-2.4.0-huawei/tests/gtest/planc/ucx/test_ucx_allreduce.cpp	2024-05-01 12:18:26.991626639 +0000
+@@ -27,6 +27,7 @@
+         static ucg_planc_ucx_config_bundle_t config_bundle[UCG_COLL_TYPE_LAST][UCX_MODULE_LAST];
+         for (int i = 0; i < UCG_COLL_TYPE_LAST; ++i) {
+             for (int j = 0; j < UCX_MODULE_LAST; ++j) {
++                config_bundle[i][j].data = new char[1];
+                 config_bundle[i][j].data[0] = '1';
+                 m_config.config_bundle[i][j] = &config_bundle[i][j];
+             }
+diff -urN xucg-2.4.0-huawei-unpatched/tests/gtest/planc/ucx/test_ucx_barrier.cpp xucg-2.4.0-huawei/tests/gtest/planc/ucx/test_ucx_barrier.cpp
+--- xucg-2.4.0-huawei-unpatched/tests/gtest/planc/ucx/test_ucx_barrier.cpp	2024-05-01 12:09:57.668016369 +0000
++++ xucg-2.4.0-huawei/tests/gtest/planc/ucx/test_ucx_barrier.cpp	2024-05-01 12:21:04.662746626 +0000
+@@ -28,6 +28,7 @@
+         static ucg_planc_ucx_config_bundle_t config_bundle[UCG_COLL_TYPE_LAST][UCX_MODULE_LAST];
+         for (int i = 0; i < UCG_COLL_TYPE_LAST; ++i) {
+             for (int j = 0; j < UCX_MODULE_LAST; ++j) {
++                config_bundle[i][j].data = new char[1];
+                 config_bundle[i][j].data[0] = '1';
+                 m_config.config_bundle[i][j] = &config_bundle[i][j];
+             }
+@@ -481,4 +482,4 @@
+ 
+     status = op->discard(op1);
+     EXPECT_EQ(status, UCG_OK);
+-}
+\ No newline at end of file
++}
+diff -urN xucg-2.4.0-huawei-unpatched/tests/gtest/planc/ucx/test_ucx_bcast.cpp xucg-2.4.0-huawei/tests/gtest/planc/ucx/test_ucx_bcast.cpp
+--- xucg-2.4.0-huawei-unpatched/tests/gtest/planc/ucx/test_ucx_bcast.cpp	2024-05-01 12:09:57.668016369 +0000
++++ xucg-2.4.0-huawei/tests/gtest/planc/ucx/test_ucx_bcast.cpp	2024-05-01 12:21:09.302779585 +0000
+@@ -28,6 +28,7 @@
+         static ucg_planc_ucx_config_bundle_t config_bundle[UCG_COLL_TYPE_LAST][UCX_MODULE_LAST];
+         for (int i = 0; i < UCG_COLL_TYPE_LAST; ++i) {
+             for (int j = 0; j < UCX_MODULE_LAST; ++j) {
++                config_bundle[i][j].data = new char[1];
+                 config_bundle[i][j].data[0] = '1';
+                 m_config.config_bundle[i][j] = &config_bundle[i][j];
+             }
+@@ -440,4 +441,4 @@
+ 
+     status = op->discard(op);
+     EXPECT_EQ(status, UCG_OK);
+-}
+\ No newline at end of file
++}
+diff -urN xucg-2.4.0-huawei-unpatched/tests/gtest/planc/ucx/test_ucx_gatherv.cpp xucg-2.4.0-huawei/tests/gtest/planc/ucx/test_ucx_gatherv.cpp
+--- xucg-2.4.0-huawei-unpatched/tests/gtest/planc/ucx/test_ucx_gatherv.cpp	2024-05-01 12:09:57.668016369 +0000
++++ xucg-2.4.0-huawei/tests/gtest/planc/ucx/test_ucx_gatherv.cpp	2024-05-01 12:21:15.402822916 +0000
+@@ -27,6 +27,7 @@
+         static ucg_planc_ucx_config_bundle_t config_bundle[UCG_COLL_TYPE_LAST][UCX_MODULE_LAST];
+         for (int i = 0; i < UCG_COLL_TYPE_LAST; ++i) {
+             for (int j = 0; j < UCX_MODULE_LAST; ++j) {
++                config_bundle[i][j].data = new char[1];
+                 config_bundle[i][j].data[0] = '1';
+                 m_config.config_bundle[i][j] = &config_bundle[i][j];
+             }
+@@ -174,4 +175,4 @@
+ 
+     status = op->discard(op);
+     EXPECT_EQ(status, UCG_OK);
+-}
+\ No newline at end of file
++}
+diff -urN xucg-2.4.0-huawei-unpatched/tests/gtest/planc/ucx/test_ucx_reduce.cpp xucg-2.4.0-huawei/tests/gtest/planc/ucx/test_ucx_reduce.cpp
+--- xucg-2.4.0-huawei-unpatched/tests/gtest/planc/ucx/test_ucx_reduce.cpp	2024-05-01 12:09:57.668016369 +0000
++++ xucg-2.4.0-huawei/tests/gtest/planc/ucx/test_ucx_reduce.cpp	2024-05-01 12:21:21.062863121 +0000
+@@ -27,6 +27,7 @@
+         static ucg_planc_ucx_config_bundle_t config_bundle[UCG_COLL_TYPE_LAST][UCX_MODULE_LAST];
+         for (int i = 0; i < UCG_COLL_TYPE_LAST; ++i) {
+             for (int j = 0; j < UCX_MODULE_LAST; ++j) {
++                config_bundle[i][j].data = new char[1];
+                 config_bundle[i][j].data[0] = '1';
+                 m_config.config_bundle[i][j] = &config_bundle[i][j];
+             }
+diff -urN xucg-2.4.0-huawei-unpatched/tests/gtest/planc/ucx/test_ucx_scatterv.cpp xucg-2.4.0-huawei/tests/gtest/planc/ucx/test_ucx_scatterv.cpp
+--- xucg-2.4.0-huawei-unpatched/tests/gtest/planc/ucx/test_ucx_scatterv.cpp	2024-05-01 12:09:57.668016369 +0000
++++ xucg-2.4.0-huawei/tests/gtest/planc/ucx/test_ucx_scatterv.cpp	2024-05-01 12:21:26.102898922 +0000
+@@ -27,6 +27,7 @@
+         static ucg_planc_ucx_config_bundle_t config_bundle[UCG_COLL_TYPE_LAST][UCX_MODULE_LAST];
+         for (int i = 0; i < UCG_COLL_TYPE_LAST; ++i) {
+             for (int j = 0; j < UCX_MODULE_LAST; ++j) {
++                config_bundle[i][j].data = new char[1];
+                 config_bundle[i][j].data[0] = '1';
+                 m_config.config_bundle[i][j] = &config_bundle[i][j];
+             }
+@@ -236,4 +237,4 @@
+ 
+     status = op->discard(op);
+     EXPECT_EQ(status, UCG_OK);
+-}
+\ No newline at end of file
++}

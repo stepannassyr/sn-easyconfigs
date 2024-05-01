@@ -1,0 +1,12 @@
+diff -urN hucx-2.4.0-huawei-unpatched/src/uct/base/uct_md.c hucx-2.4.0-huawei/src/uct/base/uct_md.c
+--- hucx-2.4.0-huawei-unpatched/src/uct/base/uct_md.c	2024-05-01 10:53:42.385701326 +0000
++++ hucx-2.4.0-huawei/src/uct/base/uct_md.c	2024-05-01 10:54:34.156070553 +0000
+@@ -435,7 +435,7 @@
+ 
+ ucs_status_t 
+ uct_md_mem_advise(uct_md_h md, uct_mem_h memh, void *addr, size_t length,
+-                  unsigned advice)
++                  uct_mem_advice_t advice)
+ {
+     if ((length == 0) || (addr == NULL)) {
+         return UCS_ERR_INVALID_PARAM;
