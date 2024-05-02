@@ -1,0 +1,14 @@
+diff --color -urN numexpr-2.10.0-unpatched/numexpr/interpreter.cpp numexpr-2.10.0/numexpr/interpreter.cpp
+--- numexpr-2.10.0-unpatched/numexpr/interpreter.cpp	2024-05-02 19:43:47.191802297 +0000
++++ numexpr-2.10.0/numexpr/interpreter.cpp	2024-05-02 19:45:50.022661000 +0000
+@@ -55,6 +55,10 @@
+ #define DEBUG_TEST 0
+ #endif
+ 
++#if NPY_ABI_VERSION < 0x02000000
++  #define PyDataType_ELSIZE(descr) ((descr)->elsize)
++  #define PyDataType_SET_ELSIZE(descr, size) ((descr)->elsize = size)
++#endif
+ 
+ using namespace std;
+ 

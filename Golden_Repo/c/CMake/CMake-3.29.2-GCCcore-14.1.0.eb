@@ -14,7 +14,7 @@ toolchain = {'name': 'GCCcore', 'version': '14.1.0'}
 
 source_urls = ['http://www.cmake.org/files/v%(version_major_minor)s']
 sources = [SOURCELOWER_TAR_GZ]
-checksums = ['36db4b6926aab741ba6e4b2ea2d99c9193222132308b4dc824d4123cb730352e']
+checksums = ['306463f541555da0942e6f5a0736560f70c487178b9d94a5ae7f34d0538cdd48']
 
 configopts = '-- -DCMAKE_USE_OPENSSL=1 -DCMAKE_PREFIX_PATH=$EBROOTNCURSES'
 

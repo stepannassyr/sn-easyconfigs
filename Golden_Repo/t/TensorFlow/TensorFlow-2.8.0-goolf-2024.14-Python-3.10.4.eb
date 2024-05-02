@@ -15,15 +15,15 @@ builddependencies = [
     ('Bazel', '4.2.2'),
     ('protobuf', '3.20.1'),
     # git 2.x required, see also https://github.com/tensorflow/tensorflow/issues/29053
-    ('git', '2.36.1'),
-    ('pybind11', '2.9.2', versionsuffix),
+    ('git', '2.45.0'),
+    ('pybind11', '2.12.0', versionsuffix),
     ('unzip', '6.0'),
 ]
 dependencies = [
     ('Python', '3.10.14'),
     ('SciPy-Stack', '2022a', versionsuffix),
     ('h5py', '3.6.0', versionsuffix),
-    ('cURL', '7.83.0'),
+    ('cURL', '8.7.1'),
     ('double-conversion', '3.2.0'),
     ('flatbuffers', '2.0.0'),
     ('giflib', '5.2.1'),

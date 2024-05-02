@@ -7,6 +7,8 @@ import pprint
 import platform
 
 SOURCE_TGZ=''
+SOURCE_WHL=''
+SOURCE_PY3_WHL=''
 OS_PKG_OPENSSL_DEV=''
 PYPI_SOURCE=''
 SYSTEM=''

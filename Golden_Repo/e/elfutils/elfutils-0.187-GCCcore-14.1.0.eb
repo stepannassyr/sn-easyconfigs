@@ -16,7 +16,7 @@ checksums = ['e70b0dfbe610f90c4d1fe0d71af142a4e25c3c4ef9ebab8d2d72b65159d454c8']
 
 builddependencies = [('binutils', '2.42')]
 dependencies = [
-    ('cURL', '7.83.0'),
+    ('cURL', '8.7.1'),
     ('libmicrohttpd', '0.9.75'),
     ('libarchive', '3.7.3'),
     ('pkg-config', '0.29.2'),

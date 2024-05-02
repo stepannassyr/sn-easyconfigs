@@ -26,7 +26,7 @@ builddependencies = [
     ('Meson', '1.4.0', '-Python-3.10.14'),
     ('CMake', '3.29.2'),
     ('Ninja', '1.12.0'),
-    ('git', '2.36.1'),
+    ('git', '2.45.0'),
     ('pkg-config', '0.29.2'),
 ]
 

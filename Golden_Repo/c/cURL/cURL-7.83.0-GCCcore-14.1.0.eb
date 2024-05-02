@@ -21,7 +21,7 @@ source_urls = ['http://%(namelower)s.haxx.se/download/']
 sources = [SOURCELOWER_TAR_GZ]
 checksums = ['c0e64302a33d2fb79e0fc4e674260a22941e92ee2f11b894bf94d32b8f5531af']
 
-dependencies = [('nghttp2', '1.47.0')]
+dependencies = [('nghttp2', '1.61.0')]
 
 builddependencies = [
     ('binutils', '2.42'),

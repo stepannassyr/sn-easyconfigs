@@ -110,7 +110,7 @@ dependencies = [
     ('Python', '3.10.14'),
     ('protobuf', '3.20.1'),
     ('protobuf-python', '3.20.1', versionsuffix),
-    ('pybind11', '2.9.2',  versionsuffix),
+    ('pybind11', '2.12.0',  versionsuffix),
     ('SciPy-Stack', '2022a',  versionsuffix),
 #    ('typing-extensions', '3.10.0.0'),
     ('PyYAML', '6.0',  versionsuffix),

@@ -21,7 +21,7 @@ dependencies = [
     ('SciPy-Stack', '2022a', versionsuffix),
     ('HDF5', '1.12.2'),
     ('netCDF', '4.7.4'),
-    ('cURL', '7.83.0'),
+    ('cURL', '8.7.1'),
 ]
 
 use_pip = True

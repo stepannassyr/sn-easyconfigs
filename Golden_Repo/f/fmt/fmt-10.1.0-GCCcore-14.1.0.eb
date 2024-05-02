@@ -15,7 +15,7 @@ checksums = ['d725fa83a8b57a3cedf238828fa6b167f963041e8f9f7327649bddc68ae316f4']
 
 builddependencies = [
     ('binutils', '2.42'),
-    ('CMake', '3.25.0'),
+    ('CMake', '3.29.2'),
 ]
 
 sanity_check_paths = {
