@@ -6,7 +6,7 @@ version = '2024.4'
 homepage = 'https://python.org/'
 description = "Bundle of Python packages for scientific software"
 
-toolchain = {'name': 'gfbf', 'version': '2024'}
+toolchain = {'name': 'gfbf', 'version': '2024.14'}
 toolchainopts = {'pic': True, 'lowopt': True}
 
 builddependencies = [

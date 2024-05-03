@@ -2,7 +2,7 @@
 easyblock = 'ConfigureMake'
 
 name = 'libxml2'
-version = '2.9.14'
+version = '2.12.6'
 
 homepage = 'http://xmlsoft.org/'
 description = """Libxml2 is the XML C parser and 
@@ -24,10 +24,10 @@ sources = [
         },
     }
 ]
-checksums = ['652511022d15b5e48e3c506b4e6c2d9ddeee2782dc9bbb957ae1dfb479027de7']
+checksums = ['fd1794dcfa95cdc4e31e237ff6cb596c50c198eda184d13820a21a6d9715aee5']
 
 preconfigopts = "./autogen.sh && "
-configopts = 'CC="$CC" CXX="$CXX" --with-pic --without-python --with-zlib=$EBROOTZLIB'
+configopts = 'CC="$CC" CXX="$CXX" --with-pic --without-python --with-zlib=$EBROOTZLIB --enable-static --enable-shared '
 
 builddependencies = [
     ('binutils', '2.42'),

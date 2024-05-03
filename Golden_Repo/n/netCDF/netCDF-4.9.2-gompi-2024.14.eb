@@ -6,7 +6,7 @@ description = """NetCDF (network Common Data Form) is a set of software librarie
  and machine-independent data formats that support the creation, access, and sharing of array-oriented
  scientific data."""
 
-toolchain = {'name': 'gompi', 'version': '2024'}
+toolchain = {'name': 'gompi', 'version': '2024.14'}
 toolchainopts = {'pic': True, 'usempi': True}
 
 source_urls = ['https://github.com/Unidata/netcdf-c/archive/']
@@ -20,18 +20,18 @@ checksums = [
 ]
 
 builddependencies = [
-    ('Autotools', '20220317'),
-    ('CMake', '3.27.6'),
-    ('Doxygen', '1.9.8'),
+    ('Autotools', '20240428'),
+    ('CMake', '3.29.2'),
+    ('Doxygen', '1.10.0'),
 ]
 
 dependencies = [
-    ('HDF5', '1.14.3'),
-    ('cURL', '8.3.0'),
+    ('HDF5', '1.14.4-2'),
+    ('cURL', '8.7.1'),
     ('Szip', '2.1.1'),
-    ('zstd', '1.5.5'),
+    ('zstd', '1.5.6'),
     ('bzip2', '1.0.8'),
-    ('libxml2', '2.11.5'),
+    ('libxml2', '2.12.6'),
 ]
 
 # disable Szip, zlib parallel I/O tests, since these can hang on some systems, e.g. generoso
@@ -45,13 +45,15 @@ preconfigopts = ("sed -i -e 's|@MPIEXEC@ -n 4 ./tst_parallel5|echo \"skipped by 
 # make sure both static and shared libs are built
 # and disable "remote" tests that access a unreliable external test server over internet
 configopts = [
-    "-DENABLE_DAP_REMOTE_TESTS=OFF -DBUILD_SHARED_LIBS=OFF",
-    "-DENABLE_DAP_REMOTE_TESTS=OFF -DBUILD_SHARED_LIBS=ON",
+    "-DENABLE_DAP_REMOTE_TESTS=OFF -DBUILD_SHARED_LIBS=OFF -DCMAKE_EXE_LINKER_FLAGS=\"-lcurl\" -DCMAKE_SHARED_LINKER_FLAGS=\"-lcurl\" -DPLUGIN_INSTALL_DIR=%(installdir)s/lib/plugin",
+    "-DENABLE_DAP_REMOTE_TESTS=OFF -DBUILD_SHARED_LIBS=ON  -DCMAKE_EXE_LINKER_FLAGS=\"-lcurl\" -DCMAKE_SHARED_LINKER_FLAGS=\"-lcurl\" -DPLUGIN_INSTALL_DIR=%(installdir)s/lib/plugin",
 ]
 
 # some tests try to start 16 MPI ranks, so we need to allow oversubscription to avoid failing tests
 pretestopts = "OMPI_MCA_rmaps_base_oversubscribe=1 "
 
 runtest = 'test'
+
+modextravars = { 'NETCDF_PLUGIN_DIR' : '%(installdir)s/lib/plugin' }
 
 moduleclass = 'data'

@@ -38,7 +38,7 @@ dependencies = [
     ('Java', '11.0.23', '', True),  # Java bindings are built if Java is found, might as well provide it
     ('Tk', '8.6.12'),  # for tcltk
     ('cURL', '8.7.1'),  # for RCurl
-    ('libxml2', '2.9.14'),  # for XML
+    ('libxml2', '2.12.6'),  # for XML
     ('GDAL', '3.2.2'),  # for rgdal
     ('CFITSIO', '4.1.0'),  # for rgdal
     ('Xerces-C++', '3.2.3'),  # for rgdal
@@ -52,7 +52,7 @@ dependencies = [
     ('nodejs', '16.15.0'),  # for V8/rstan
     ('libsndfile', '1.0.28'),  # for seewave
     ('ICU', '71.1'),  # for rJava & gdsfmt
-    ('HDF5', '1.12.2'),  # for hdf5r
+    ('HDF5', '1.14.4-2'),  # for hdf5r
     ('UDUNITS', '2.2.28'),  # for units
     ('netCDF', '4.7.4'),
     # OS dependency should be preferred if the os version is more recent then this version,

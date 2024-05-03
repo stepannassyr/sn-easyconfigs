@@ -23,7 +23,7 @@ builddependencies = [
 dependencies = [
     ('Python', '3.10.14'),
     ('SciPy-Stack', '2022a', '-Python-3.10.14', ('goolf', '2022a.11')),
-    ('HDF5', '1.12.2', '-serial'),
+    ('HDF5', '1.14.4-2', '-serial'),
 ]
 
 use_pip = True

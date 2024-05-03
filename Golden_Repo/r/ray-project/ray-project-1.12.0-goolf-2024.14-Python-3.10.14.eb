@@ -39,7 +39,7 @@ dependencies = [
     ('protobuf-python', '3.20.1', versionsuffix),
     ('nodejs', '16.15.0'),
 #    ('gRPC', '1.37.1'),
-    ('lz4', '1.9.3'),
+    ('lz4', '1.9.4'),
 ]
 
 use_pip = True

@@ -1,0 +1,23 @@
+diff --color -urN netCDF4-1.6.5-unpatched/src/netCDF4/_netCDF4.pyx netCDF4-1.6.5/src/netCDF4/_netCDF4.pyx
+--- netCDF4-1.6.5-unpatched/src/netCDF4/_netCDF4.pyx	2024-05-03 08:02:19.485069852 +0000
++++ netCDF4-1.6.5/src/netCDF4/_netCDF4.pyx	2024-05-03 08:06:01.446567536 +0000
+@@ -1677,8 +1677,8 @@
+     # Private function to set an attribute name/value pair
+     cdef int ierr, lenarr, N, grpid
+     cdef char *attname
+-    cdef char *datstring
+-    cdef char **string_ptrs
++    cdef const char *datstring
++    cdef const char **string_ptrs
+     cdef ndarray value_arr
+     bytestr = _strencode(name)
+     attname = bytestr
+@@ -1709,7 +1709,7 @@
+         N = value_arr.size
+         if N > 1: force_ncstring=True
+         if not is_netcdf3 and force_ncstring and N > 1:
+-            string_ptrs = <char**>PyMem_Malloc(N * sizeof(char*))
++            string_ptrs = <const char**>PyMem_Malloc(N * sizeof(char*))
+             if not string_ptrs:
+                 raise MemoryError()
+             try:

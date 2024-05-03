@@ -33,7 +33,7 @@ builddependencies = [
 
 dependencies = [
     ('numactl', '2.0.18'),
-    ('libxml2', '2.9.14'),
+    ('libxml2', '2.12.6'),
     ('X11', '20240428'), # For libpciaccess
 ]
 

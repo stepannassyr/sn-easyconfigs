@@ -16,7 +16,7 @@ dependencies = [
     ('OpenMPI', '5.0.3', '', ('GCC', '14.1.0')),
     ('OpenBLAS', '0.3.27', '', ('GCC', '14.1.0')),
     ('FFTW', '3.3.10', '', ('gompi', version)),
-    ('ScaLAPACK', '2.2.0', '-OpenBLAS-0.3.27', ('gompi', version)),
+    ('ScaLAPACK', '2.2.1', '-OpenBLAS-0.3.27', ('gompi', version)),
 ]
 
 moduleclass = 'toolchain'

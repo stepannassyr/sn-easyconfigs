@@ -33,7 +33,7 @@ builddependencies = [
 dependencies = [
     ('zlib', '1.3.1'),
 # Requires the libxml2 python module, so relying on system python for that
-    ('libxml2', '2.9.14'),
+    ('libxml2', '2.12.6'),
 ]
 
 moduleclass = 'lib'
