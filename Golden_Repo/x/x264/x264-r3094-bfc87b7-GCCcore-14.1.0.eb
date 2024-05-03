@@ -25,7 +25,7 @@ sources = [{
 
 builddependencies = [('binutils', '2.42')]
 
-dependencies = [('NASM', '2.15.05')]
+dependencies = [('NASM', '2.16.03')]
 
 configopts = "  --enable-shared --enable-static "
 

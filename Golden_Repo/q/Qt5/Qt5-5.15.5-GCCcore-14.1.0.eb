@@ -56,7 +56,7 @@ dependencies = [
     ('DBus', '1.14.0'),
 #    ('libevent', '2.1.12'),
     ('libGLU', '9.0.2'),
-    ('libjpeg-turbo', '2.1.3'),
+    ('libjpeg-turbo', '3.0.2'),
     ('NSS', '3.78'),
     ('snappy', '1.1.9'),
     ('JasPer', '3.0.3'),

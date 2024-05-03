@@ -27,7 +27,7 @@ builddependencies = [
 ]
 
 dependencies = [
-    ('NASM', '2.15.05'),
+    ('NASM', '2.16.03'),
 ]
 
 configopts = ' -G"Unix Makefiles" -DWITH_JPEG8=1'

@@ -26,7 +26,7 @@ sources = [SOURCELOWER_TAR_GZ]
 
 dependencies = [
     ('SQLite', '3.45.3'),
-    ('LibTIFF', '4.3.0'),
+    ('LibTIFF', '4.6.0'),
     ('cURL', '8.7.1'),
 ]
 
