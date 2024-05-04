@@ -1,7 +1,7 @@
 easyblock = 'ConfigureMake'
 
 name = 'OpenPGM'
-version = '5.2.122'
+version = '5.3.128'
 
 homepage = 'https://code.google.com/p/openpgm/'
 
@@ -18,22 +18,24 @@ description = """
 toolchain = {'name': 'GCCcore', 'version': '14.1.0'}
 toolchainopts = {'pic': True}
 
-source_urls = ['https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/openpgm/']
-sources = ['libpgm-%(version)s.tar.gz']
+local_dashified_version = version.replace('.','-')
+
+github_account='steve-o'
+source_urls = [GITHUB_SOURCE]
+sources = ['release-%s.tar.gz' % local_dashified_version]
 patches = [
-    'OpenPGM-5.2.122-pkgconfig_includes.patch',
-    'OpenPGM-5.2.122-python3-compliant.patch'
 ]
 checksums = [
-    '6b895f550b95284dcde7189b01e04a9a1c1f94579af31b1eebd32c2207a1ba2c',  # libpgm-5.2.122.tar.gz
-    '4a9fc7fbb6e73e325639a895cd19c1ac6918b575f715c057caa01f826de40114',  # OpenPGM-5.2.122-pkgconfig_includes.patch
-    'a3bf6b4127473d287d72767b0335b8705940e56ffbccc8d4d3bdbf23a2fc8618',  # OpenPGM-5.2.122-python3-compliant.patch
+    {'release-5-3-128.tar.gz': '8d707ef8dda45f4a7bc91016d7f2fed6a418637185d76c7ab30b306499c6d393'},
 ]
 
 builddependencies = [
     ('binutils', '2.42'),
     ('Python', '3.10.14'),
 ]
+
+preconfigopts  = "mv openpgm-5.2.pc.in openpgm-5.3.pc.in && "
+preconfigopts += "./bootstrap.sh && "
 
 start_dir = 'pgm'
 

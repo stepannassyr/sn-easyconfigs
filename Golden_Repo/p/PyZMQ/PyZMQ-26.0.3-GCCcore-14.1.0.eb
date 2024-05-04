@@ -1,29 +1,30 @@
 easyblock = 'PythonPackage'
 
 name = 'PyZMQ'
-version = '22.3.0'
-versionsuffix = '-Python-%(pyver)s'
+version = '26.0.3'
 
 homepage = 'https://www.zeromq.org/bindings:python'
-description = """Python bindings for ZeroMQ"""
+description = "Python bindings for ZeroMQ"
 
 toolchain = {'name': 'GCCcore', 'version': '14.1.0'}
 
 source_urls = [PYPI_LOWER_SOURCE]
 sources = [SOURCELOWER_TAR_GZ]
-checksums = ['8eddc033e716f8c91c6a2112f0a8ebc5e00532b4a6ae1eb0ccc48e027f9c671c']
+checksums = ['dba7d9f2e047dfa2bca3b01f4f84aa5246725203d6284e3790f2ca15fba6b40a']
 
-builddependencies = [('binutils', '2.42')]
-
+builddependencies = [
+    ('binutils', '2.42'),
+    ('scikit-build-core', '0.9.3'),
+]
 dependencies = [
     ('Python', '3.10.14'),
-    ('ZeroMQ', '4.3.4'),
+    ('Python-bundle-PyPI', '2024.4'),
+    ('ZeroMQ', '4.3.5'),
 ]
-
-options = {'modulename': 'zmq'}
 
 download_dep_fail = True
 sanity_pip_check = True
 use_pip = True
+options = {'modulename': 'zmq'}
 
 moduleclass = 'devel'

@@ -1,0 +1,26 @@
+diff --color -urN jupyter_core-5.7.2-unpatched/jupyter_core/paths.py jupyter_core-5.7.2/jupyter_core/paths.py
+--- jupyter_core-5.7.2-unpatched/jupyter_core/paths.py	2024-05-03 20:08:38.470571472 +0000
++++ jupyter_core-5.7.2/jupyter_core/paths.py	2024-05-03 20:07:57.520289870 +0000
+@@ -227,6 +227,10 @@
+         ]
+ 
+ ENV_JUPYTER_PATH: list[str] = [str(Path(sys.prefix, "share", "jupyter"))]
++if os.environ.get("EB_ENV_JUPYTER_ROOT"):
++    EB_ENV_JUPYTER_ROOT = [p.rstrip(os.sep) for p in os.environ["EB_ENV_JUPYTER_ROOT"].split(os.pathsep)]
++    ENV_JUPYTER_PATH = [str(Path(p, "share", "jupyter")) for p in EB_ENV_JUPYTER_ROOT]
++
+ 
+ 
+ def jupyter_path(*subdirs: str) -> list[str]:
+@@ -304,7 +308,11 @@
+             "/usr/local/etc/jupyter",
+             "/etc/jupyter",
+         ]
++
+ ENV_CONFIG_PATH: list[str] = [str(Path(sys.prefix, "etc", "jupyter"))]
++if os.environ.get("EB_ENV_JUPYTER_ROOT"):
++    EB_ENV_JUPYTER_ROOT = [p.rstrip(os.sep) for p in os.environ["EB_ENV_JUPYTER_ROOT"].split(os.pathsep)]
++    ENV_CONFIG_PATH = [str(Path(p, "etc", "jupyter")) for p in EB_ENV_JUPYTER_ROOT]
+ 
+ 
+ def jupyter_config_path() -> list[str]:

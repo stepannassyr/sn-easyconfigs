@@ -1,4 +1,3 @@
-# This file is part of JSC's public easybuild repository (https://github.com/easybuilders/jsc)
 easyblock = 'ConfigureMake'
 
 name = 'libxslt'
@@ -6,34 +5,32 @@ version = '1.1.39'
 
 homepage = 'http://xmlsoft.org/'
 description = """Libxslt is the XSLT C library developed for the GNOME project
- (but usable outside of the Gnome platform).
-"""
-
+ (but usable outside of the Gnome platform)."""
 
 toolchain = {'name': 'GCCcore', 'version': '14.1.0'}
 
-sources = [
-    {
-        'filename': '%(name)s-%(version)s.tar.gz',
-        'git_config': {
-            'url': 'https://gitlab.gnome.org/GNOME/',
-            'repo_name': 'libxslt',
-            'commit': 'v%(version)s',
-        },
-    }
-]
-checksums = ['1ef2ee20ea3b9205d21f4f436d606f428a82c6cfae3bfed9c12cd1430d7d07db']
-
-preconfigopts = "./autogen.sh && "
+source_urls = ['https://download.gnome.org/sources/libxslt/%(version_major_minor)s/']
+sources = [SOURCE_TAR_XZ]
+checksums = ['2a20ad621148339b0759c4d4e96719362dee64c9a096dbba625ba053846349f0']
 
 builddependencies = [
     ('binutils', '2.42'),
+    ('pkgconf', '2.2.0'),
 ]
 
 dependencies = [
     ('zlib', '1.3.1'),
-# Requires the libxml2 python module, so relying on system python for that
     ('libxml2', '2.12.6'),
 ]
+
+# Make sure it doesn't pick up OS installed libgcrypt or Python
+# enable building static libs
+configopts = '--with-crypto=no --with-python=no --enable-static=yes '
+
+sanity_check_paths = {
+    'files': ['bin/xsltproc', 'include/libxslt/xslt.h', 'lib/%%(name)s.%s' % SHLIB_EXT, 'lib/%(name)s.a',
+              'lib/libexslt.%s' % SHLIB_EXT, 'lib/libexslt.a'],
+    'dirs': ['include/libxslt', 'include/libexslt'],
+}
 
 moduleclass = 'lib'

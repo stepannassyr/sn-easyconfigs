@@ -2,7 +2,7 @@
 easyblock = 'ConfigureMake'
 
 name = 'ICU'
-version = '71.1'
+version = '75.1'
 
 homepage = 'http://site.icu-project.org/home'
 description = """ICU is a mature, widely used set of C/C++ and Java libraries providing Unicode and Globalization
@@ -14,7 +14,7 @@ toolchainopts = {'pic': True}
 
 source_urls = ['https://github.com/unicode-org/icu/releases/download/release-%(version_major)s-%(version_minor)s/']
 sources = ['icu4c-%(version_major)s_%(version_minor)s-src.tgz']
-checksums = ['67a7e6e51f61faf1306b6935333e13b2c48abd8da6d2f46ce6adca24b1e21ebf']
+checksums = ['cb968df3e4d2e87e8b11c49a5d01c787bd13b9545280fc6642f826527618caef']
 
 builddependencies = [('binutils', '2.42')]
 
