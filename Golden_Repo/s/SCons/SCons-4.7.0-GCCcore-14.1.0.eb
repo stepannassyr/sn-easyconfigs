@@ -1,7 +1,7 @@
 easyblock = 'PythonPackage'
 
 name = 'SCons'
-version = '4.1.0.post1'
+version = '4.7.0'
 
 homepage = 'https://www.scons.org/'
 description = "SCons is a software construction tool."
@@ -9,7 +9,7 @@ description = "SCons is a software construction tool."
 toolchain = {'name': 'GCCcore', 'version': '14.1.0'}
 
 sources = [SOURCE_TAR_GZ]
-checksums = ['ecb062482b9d80319b56758c0341eb717735437f86a575bac3552804428bd73e']
+checksums = ['d8b617f6610a73e46509de70dcf82f76861b79762ff602d546f4e80918ec81f3']
 
 builddependencies = [('binutils', '2.42')]
 
