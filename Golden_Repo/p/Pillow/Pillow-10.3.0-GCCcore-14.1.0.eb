@@ -12,13 +12,13 @@ toolchain = {'name': 'GCCcore', 'version': '14.1.0'}
 sources = [SOURCELOWER_TAR_GZ]
 checksums = ['9d2455fbf44c914840c793e89aa82d0e1763a14253a000743719ae5946814b2d']
 
-builddependencies = [('binutils', '2.42')]
+builddependencies = [('binutils', '2.46.0')]
 
 dependencies = [
     ('Python', '3.10.14'),
     ('libjpeg-turbo', '3.0.2'),
     ('libpng', '1.6.43'),
-    ('zlib', '1.3.1'),
+    ('zlib', '1.3.2'),
     ('LibTIFF', '4.6.0'),
     ('freetype', '2.13.2'),
     ('libwebp', '1.4.0'),

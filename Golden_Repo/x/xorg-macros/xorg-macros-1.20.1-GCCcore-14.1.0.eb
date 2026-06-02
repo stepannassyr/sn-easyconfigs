@@ -13,7 +13,7 @@ sources = ['macros-util-macros-%(version)s.tar.gz']
 checksums = ['95c4331a2a7f4882374b9bbc845e522a4f1c77d95f495176300bf91d905c9b60']
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
     ('Autotools', '20240428'),
 ]
 

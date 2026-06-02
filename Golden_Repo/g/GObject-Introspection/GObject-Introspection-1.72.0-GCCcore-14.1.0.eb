@@ -20,7 +20,7 @@ sources = [SOURCELOWER_TAR_XZ]
 checksums = ['02fe8e590861d88f83060dd39cda5ccaa60b2da1d21d0f95499301b186beaabc']
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
     ('Python', '3.10.14'),
     ('Meson', '1.4.0','-Python-3.10.14'),
     ('Ninja', '1.12.0'),

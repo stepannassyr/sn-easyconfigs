@@ -13,7 +13,7 @@ toolchain = {'name': 'GCCcore', 'version': '14.1.0'}
 toolchainopts = {'pic': True}
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
 ]
 
 dependencies = [

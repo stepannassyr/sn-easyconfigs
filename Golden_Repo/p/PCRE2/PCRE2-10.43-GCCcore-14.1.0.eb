@@ -18,7 +18,7 @@ source_urls = [GITHUB_SOURCE]
 sources = [SOURCELOWER_TAR_GZ]
 checksums = ['f0048e26b02bdfaf43b8cec75030a9c2fe28552bf5caa693d3ccbf4d886fa930']
 
-builddependencies = [('binutils', '2.42')]
+builddependencies = [('binutils', '2.46.0')]
 
 dependencies = [
     ('CMake', '3.29.2'),

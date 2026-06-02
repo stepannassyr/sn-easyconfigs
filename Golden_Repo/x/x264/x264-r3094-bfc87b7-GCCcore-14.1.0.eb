@@ -23,7 +23,7 @@ sources = [{
     },
 }]
 
-builddependencies = [('binutils', '2.42')]
+builddependencies = [('binutils', '2.46.0')]
 
 dependencies = [('NASM', '2.16.03')]
 

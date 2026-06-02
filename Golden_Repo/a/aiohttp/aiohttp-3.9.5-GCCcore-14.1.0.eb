@@ -9,7 +9,7 @@ description = "Asynchronous HTTP client/server framework for asyncio and Python.
 toolchain = {'name': 'GCCcore', 'version': '14.1.0'}
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
     ('hatchling', '1.24.2'),
 ]
 

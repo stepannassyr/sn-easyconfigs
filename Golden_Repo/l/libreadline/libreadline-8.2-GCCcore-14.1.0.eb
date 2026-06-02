@@ -20,8 +20,8 @@ sources = ['readline-%(version)s.tar.gz']
 checksums = ['3feb7171f16a84ee82ca18a36d7b9be109a52c04f492a053331d7d1095007c35']
 
 dependencies = [
-    ('ncurses', '6.4'),
-    ('binutils', '2.42')
+    ('ncurses', '6.6'),
+    ('binutils', '2.46.0')
 ]
 
 # for the termcap symbols, use EB ncurses

@@ -14,7 +14,7 @@ sources = ['v%(version)s.tar.gz']
 checksums = ['40b534e0c81b853081c67ccde095367bd8a5eead2ee883431331674e7aa9509f']
 
 builddependencies = [
-    ('M4', '1.4.19'),
+    ('M4', '1.4.20'),
 ]
 
 dependencies = [

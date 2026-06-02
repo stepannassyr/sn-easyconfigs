@@ -11,7 +11,7 @@ description = """NbClassic provides a backwards compatible Jupyter Notebook inte
 toolchain = {'name': 'GCCcore', 'version': '14.1.0'}
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
     ('poetry', '1.8.2'),
 ]
 dependencies = [

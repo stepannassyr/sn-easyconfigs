@@ -11,7 +11,7 @@ toolchain = {'name': 'GCCcore', 'version': '14.1.0'}
 sources = [SOURCE_TAR_GZ]
 checksums = ['d8b617f6610a73e46509de70dcf82f76861b79762ff602d546f4e80918ec81f3']
 
-builddependencies = [('binutils', '2.42')]
+builddependencies = [('binutils', '2.46.0')]
 
 dependencies = [('Python', '3.10.14')]
 

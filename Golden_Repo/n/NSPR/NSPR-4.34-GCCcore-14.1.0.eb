@@ -13,7 +13,7 @@ source_urls = ['https://archive.mozilla.org/pub/nspr/releases/v%(version)s/src/'
 sources = [SOURCELOWER_TAR_GZ]
 checksums = ['beef011cd15d8f40794984d17014366513cec5719bf1a78f5e8a3e3a1cebf99c']
 
-builddependencies = [('binutils', '2.42')]
+builddependencies = [('binutils', '2.46.0')]
 
 configopts = "--disable-debug --enable-optimize --enable-64bit"
 

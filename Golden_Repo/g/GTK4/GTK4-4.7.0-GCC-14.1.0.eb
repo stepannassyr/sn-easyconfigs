@@ -14,7 +14,7 @@ description = """GTK+ is the primary library used to construct user interfaces i
 toolchain = {'name': 'GCC', 'version': '14.1.0'}
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
     ('Autotools', '20240428'),
     ('GObject-Introspection', '1.72.0'),
     ('gettext', '0.22.5'),

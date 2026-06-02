@@ -14,7 +14,7 @@ sources = ['notebook-%(version)s.tar.gz']
 checksums = ['41fcebff44cf7bb9377180808bcbae066629b55d8c7722f1ebbe75ca44f9cfc1']
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
 ]
 dependencies = [
     ('Python', '3.10.14'),

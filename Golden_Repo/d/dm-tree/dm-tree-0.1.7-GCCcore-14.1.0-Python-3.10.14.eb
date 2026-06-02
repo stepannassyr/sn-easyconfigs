@@ -22,7 +22,7 @@ patches = [
 ]
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
     ('CMake', '3.29.2'),
 # Why would this need Bazel?
 #    ('Bazel', '3.7.2'),

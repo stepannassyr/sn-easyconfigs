@@ -28,13 +28,13 @@ _regex = 's, -I[^[:space:]]+H5FDsubfiling , -I%(installdir)s/include ,g'
 postinstallcmds = ['sed -i -r "%s" %%(installdir)s/bin/%s' % (_regex, x) for x in ['h5c++', 'h5pcc']]
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
     ('Autotools', '20240428'),
-    ('M4', '1.4.19'),
+    ('M4', '1.4.20'),
 ]
 
 dependencies = [
-    ('zlib', '1.3.1'),
+    ('zlib', '1.3.2'),
     ('Szip', '2.1.1'),
 ]
 

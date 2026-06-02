@@ -14,7 +14,7 @@ source_urls = ['https://distfiles.dereferenced.org/pkgconf/']
 sources = [SOURCELOWER_TAR_GZ]
 checksums = ['28f8dfc279a10ef66148befa3f6eb266e5f3570316600208ed50e9781c7269d8']
 
-builddependencies = [('binutils', '2.42')]
+builddependencies = [('binutils', '2.46.0')]
 
 postinstallcmds = ["cd %(installdir)s/bin && ln -s pkgconf pkg-config"]
 

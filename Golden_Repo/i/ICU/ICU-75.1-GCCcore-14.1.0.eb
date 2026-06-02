@@ -16,7 +16,7 @@ source_urls = ['https://github.com/unicode-org/icu/releases/download/release-%(v
 sources = ['icu4c-%(version_major)s_%(version_minor)s-src.tgz']
 checksums = ['cb968df3e4d2e87e8b11c49a5d01c787bd13b9545280fc6642f826527618caef']
 
-builddependencies = [('binutils', '2.42')]
+builddependencies = [('binutils', '2.46.0')]
 
 start_dir = 'source'
 

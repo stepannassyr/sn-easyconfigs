@@ -14,7 +14,7 @@ description = """IPython provides a rich architecture for interactive computing 
 toolchain = {'name': 'GCCcore', 'version': '14.1.0'}
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
 ]
 
 dependencies = [

@@ -15,7 +15,7 @@ checksums = ['d873d34ad8b9b4cea010631f1a6228d2087475e4dc5e763eb81acc23d9d45a51']
 
 builddependencies = [
     # use same binutils version that was used when building GCCcore toolchain
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
 ]
 
 dependencies = [('libjpeg-turbo', '3.0.2')]

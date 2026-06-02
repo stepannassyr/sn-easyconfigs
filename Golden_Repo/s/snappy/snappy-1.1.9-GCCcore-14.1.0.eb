@@ -18,7 +18,7 @@ patches = [
 checksums = ['75c1fbb3d618dd3a0483bff0e26d0a92b495bbe5059c8b4f1c962b478b6e06e7']
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
     ('CMake', '3.29.2'),
 ]
 

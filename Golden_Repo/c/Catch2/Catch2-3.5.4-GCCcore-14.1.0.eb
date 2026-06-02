@@ -16,7 +16,7 @@ sources = ['v%(version)s.tar.gz']
 checksums = ['b7754b711242c167d8f60b890695347f90a1ebc95949a045385114165d606dbb']
 
 builddependencies = [
-    ('binutils', '2.42'),  # to make CMake compiler health check pass on old systems
+    ('binutils', '2.46.0'),  # to make CMake compiler health check pass on old systems
     ('CMake', '3.29.2'),
 ]
 

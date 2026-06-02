@@ -26,7 +26,7 @@ dependencies = [
 builddependencies = [
     ('CMake', '3.29.2'),
     ('Ninja', '1.12.0'),
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
 ]
 
 separate_build_dir=True

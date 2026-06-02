@@ -18,7 +18,7 @@ sources = [SOURCELOWER_TAR_BZ2]
 checksums = ['9c7c1b5dcbc3c237c500a8fb1493e14d9582146dd9b42aa8d3ffb856a3b927e0']
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
 ]
 
 moduleclass = 'tools'

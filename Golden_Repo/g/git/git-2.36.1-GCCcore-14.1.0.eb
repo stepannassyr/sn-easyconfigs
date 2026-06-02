@@ -30,7 +30,7 @@ sources = ['v%(version)s.tar.gz']
 checksums = ['cbaac97b2bd4a5beb8b81b7bd009415eed4faec9f799d6bb1be61be907e39cf7']
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
     ('Autotools', '20240428'),
 ]
 

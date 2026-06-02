@@ -1,0 +1,28 @@
+# This file is part of JSC's public easybuild repository (https://github.com/easybuilders/jsc)
+easyblock = 'ConfigureMake'
+
+name = 'zsh'
+version = '5.9.1'
+
+homepage = 'http://www.zsh.org/'
+description = """
+Zsh is a shell designed for interactive use, although it is also a powerful scripting language.
+"""
+
+
+toolchain = SYSTEM
+
+source_urls = ['http://prdownloads.sourceforge.net/%(namelower)s']
+sources = [SOURCELOWER_TAR_XZ]
+checksums = ['5d20bec03f981dc4e9a09ec245e7415388ff641f79c5c5c416b5042e58d8280d']
+
+builddependencies = [
+    ('binutils', '2.46.0'),
+]
+
+dependencies = [
+    ('ncurses', '6.6'),
+]
+
+moduleclass = 'tools'
+modextrapaths = { 'FPATH' : ['share/zsh/site-functions','share/zsh/%(version)s/functions']}

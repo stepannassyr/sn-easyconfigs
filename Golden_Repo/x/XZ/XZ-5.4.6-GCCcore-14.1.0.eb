@@ -20,7 +20,7 @@ checksums = [
 builddependencies = [
     ('Autotools', '20240428'),
     ('gettext', '0.22.5', '', True),
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
 ]
 
 # may become useful in non-x86 archs

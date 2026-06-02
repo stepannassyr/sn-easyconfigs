@@ -29,7 +29,7 @@ source_urls = [
 sources = ['tiff-%(version)s.tar.gz']
 checksums = ['88b3979e6d5c7e32b50d7ec72fb15af724f6ab2cbf7e10880c360a77e4b5d99a']
 
-builddependencies = [('binutils', '2.42')]
+builddependencies = [('binutils', '2.46.0')]
 
 configopts = '--enable-ld-version-script'
 

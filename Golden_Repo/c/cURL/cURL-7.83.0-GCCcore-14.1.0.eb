@@ -24,7 +24,7 @@ checksums = ['c0e64302a33d2fb79e0fc4e674260a22941e92ee2f11b894bf94d32b8f5531af']
 dependencies = [('nghttp2', '1.61.0')]
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
     ('CMake', '3.29.2'),
     ('Ninja', '1.12.0'),
 ]

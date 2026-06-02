@@ -20,11 +20,11 @@ sources = [SOURCELOWER_TAR_GZ]
 checksums = ['431075ad0bf529ef13cb41e9042c542381103e80015686222b8a9d4abef42a1c']
 
 builddependencies = [
-    ('binutils', '2.42')
+    ('binutils', '2.46.0')
 ]
 
 dependencies = [
-    ('M4', '1.4.19'),
+    ('M4', '1.4.20'),
 ]
 
 sanity_check_paths = {

@@ -24,7 +24,7 @@ checksums = ['29f2197345aafe1dcaadc8b055e4cbec9f35aad2a318d61ea081f835af2eebe9']
 
 builddependencies = [
     ('CMake', '3.29.2'),
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
 ]
 
 dependencies = [

@@ -34,7 +34,7 @@ patches = [
 ]
 
 dependencies = [
-    ('binutils', '2.42')
+    ('binutils', '2.46.0')
 ]
 
 configure_cmd = "echo nothing to configure"

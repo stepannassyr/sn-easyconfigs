@@ -16,7 +16,7 @@ sources = [SOURCE_TAR_GZ]
 patches = ['pkgconfig-1.5.5-no-poetry_core-version.patch']
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
 ]
 
 dependencies = [

@@ -16,7 +16,7 @@ sources = [SOURCELOWER_TAR_XZ]
 checksums = ['c07e57147b254cef92ce80a0378dc0c02a4358e7de4702e9f403069781095fe2']
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
     ('Python', '3.10.14'),
     ('Meson', '1.4.0', '-Python-%s' % '3.10.4'),
     ('CMake', '3.29.2'),

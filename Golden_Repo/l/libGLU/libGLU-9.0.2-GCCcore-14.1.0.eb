@@ -13,7 +13,7 @@ source_urls = ['ftp://ftp.freedesktop.org/pub/mesa/glu/']
 sources = ['glu-%(version)s.tar.gz']
 checksums = ['24effdfb952453cc00e275e1c82ca9787506aba0282145fff054498e60e19a65']
 
-builddependencies = [('binutils', '2.42')]
+builddependencies = [('binutils', '2.46.0')]
 
 dependencies = [
     ('libglvnd', '1.4.0'),

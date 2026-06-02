@@ -21,7 +21,7 @@ checksums = [
 
 toolchain = {'name': 'GCCcore', 'version': '14.1.0'}
 
-builddependencies = [('binutils', '2.42')]
+builddependencies = [('binutils', '2.46.0')]
 
 skipsteps=["configure"]
 

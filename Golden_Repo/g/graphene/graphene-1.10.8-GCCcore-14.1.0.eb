@@ -19,7 +19,7 @@ sources = ['%(version)s.tar.gz']
 checksums = ['922dc109d2dc5dc56617a29bd716c79dd84db31721a8493a13a5f79109a4a4ed']
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
     ('Meson', '1.4.0', '-Python-3.10.14'),
     ('Ninja', '1.12.0'),
 ]

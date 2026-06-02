@@ -2,7 +2,7 @@
 easyblock = 'ConfigureMake'
 
 name = 'ncurses'
-version = '6.4'
+version = '6.6'
 
 homepage = 'http://www.gnu.org/software/ncurses/'
 description = """The Ncurses (new curses) library is a free software emulation of curses in System V Release 4.0,
@@ -11,14 +11,14 @@ description = """The Ncurses (new curses) library is a free software emulation o
 """
 
 
-toolchain = SYSTEM
-toolchainopts = {'optarch': True, 'pic': True}
+toolchain = {'name': 'GCCcore', 'version': '14.1.0'}
+toolchainopts = { 'pic': True}
 
 source_urls = [GNU_SOURCE]
 sources = [SOURCE_TAR_GZ]
 checksums = ['6931283d9ac87c5073f30b6290c4c75f21632bb4fc3603ac8100812bed248159']
 
-builddependencies = [('binutils', '2.42')]
+builddependencies = [('binutils', '2.46.0')]
 
 configopts = [
     # default build

@@ -13,7 +13,7 @@ sources = [SOURCELOWER_TAR_GZ]
 checksums = ['dba7d9f2e047dfa2bca3b01f4f84aa5246725203d6284e3790f2ca15fba6b40a']
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
     ('scikit-build-core', '0.9.3'),
 ]
 dependencies = [

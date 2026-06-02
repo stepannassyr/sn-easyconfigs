@@ -17,11 +17,11 @@ sources = [SOURCELOWER_TAR_GZ]
 checksums = ['04e96c2404ea70c590c546eba4202a4e12722c640016c12b9b2f1ce3d481e9a8']
 
 builddependencies = [
-    ('binutils', '2.42')
+    ('binutils', '2.46.0')
 ]
 
 dependencies = [
-    ('M4', '1.4.19'),
+    ('M4', '1.4.20'),
 ]
 
 moduleclass = 'lib'

@@ -16,7 +16,7 @@ source_urls = ['https://github.com/libffi/libffi/releases/download/v%(version)s/
 sources = [SOURCELOWER_TAR_GZ]
 checksums = ['b0dea9df23c863a7a50e825440f3ebffabd65df1497108e5d437747843895a4e']
 
-builddependencies = [('binutils', '2.42')]
+builddependencies = [('binutils', '2.46.0')]
 
 sanity_check_paths = {
     'files': [('lib/libffi.%s' % SHLIB_EXT, 'lib64/libffi.%s' % SHLIB_EXT), ('lib/libffi.a', 'lib64/libffi.a')],

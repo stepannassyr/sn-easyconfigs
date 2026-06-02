@@ -20,7 +20,7 @@ checksums = ['12395c1f3fcb6bed2938689f797ea3cdf41ed5cb6c4766eec8ac949560310630']
 #patches = ['Tk-8.6.8_different-prefix-with-tcl.patch']
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
 ]
 
 dependencies = [

@@ -14,7 +14,7 @@ sources = ['%(version)s.tar.gz']
 checksums = ['52bac444b1a0629e7817102949f685bdb719d0cbfd0abbaeaa91d42f1ed60852']
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
 ]
 dependencies = [
     ('nodejs', '22.1.0'),

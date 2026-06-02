@@ -17,7 +17,7 @@ checksums = ['8752d2814a92aba4e2b2a5922d2782d0029102d99caaf3c201a566bc0b40db29']
 
 builddependencies = [
     ('pkgconfig', '1.5.5', '-Python-3.10.14'),
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
 ]
 
 dependencies = [

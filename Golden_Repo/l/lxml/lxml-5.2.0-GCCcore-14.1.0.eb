@@ -12,7 +12,7 @@ sources = [SOURCE_TAR_GZ]
 checksums = ['21dc490cdb33047bc7f7ad76384f3366fa8f5146b86cc04c4af45de901393b90']
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
 ]
 
 dependencies = [

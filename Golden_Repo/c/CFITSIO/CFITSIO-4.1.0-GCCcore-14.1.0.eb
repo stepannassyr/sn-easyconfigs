@@ -23,7 +23,7 @@ checksums = [
 # curl for HTTPs support
 dependencies = [('cURL', '8.7.1')]
 
-builddependencies = [('binutils', '2.42')]
+builddependencies = [('binutils', '2.46.0')]
 
 # make would create just static libcfitsio.a. 
 # Let's create dynamic lib and testprog too.

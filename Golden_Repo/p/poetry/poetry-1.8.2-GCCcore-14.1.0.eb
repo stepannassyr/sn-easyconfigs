@@ -10,7 +10,7 @@ description = """Python packaging and dependency management made easy. Poetry he
 toolchain = {'name': 'GCCcore', 'version': '14.1.0'}
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
     ('pkgconf', '2.2.0'),
     ('scikit-build', '0.17.6'),
 ]

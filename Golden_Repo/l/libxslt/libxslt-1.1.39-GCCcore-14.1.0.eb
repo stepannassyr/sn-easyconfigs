@@ -14,12 +14,12 @@ sources = [SOURCE_TAR_XZ]
 checksums = ['2a20ad621148339b0759c4d4e96719362dee64c9a096dbba625ba053846349f0']
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
     ('pkgconf', '2.2.0'),
 ]
 
 dependencies = [
-    ('zlib', '1.3.1'),
+    ('zlib', '1.3.2'),
     ('libxml2', '2.12.6'),
 ]
 

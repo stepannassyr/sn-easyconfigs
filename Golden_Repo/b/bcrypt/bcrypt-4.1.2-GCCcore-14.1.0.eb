@@ -13,7 +13,7 @@ toolchainopts = {'pic': True}
 
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
     ('Rust', '1.77.2'),
     ('setuptools-rust', '1.9.0'),
 ]

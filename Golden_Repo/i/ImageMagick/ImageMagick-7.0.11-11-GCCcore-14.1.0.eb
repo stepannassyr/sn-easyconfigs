@@ -27,7 +27,7 @@ dependencies = [
 ]
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
     ('pkg-config', '0.29.2'),
 ]
 

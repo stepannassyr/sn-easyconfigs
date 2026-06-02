@@ -21,11 +21,11 @@ configopts = '--without-emacs --with-libxml2-prefix=$EBROOTLIBXML2'
 
 dependencies = [
     ('libxml2', '2.12.6'),
-    ('ncurses', '6.4'),
+    ('ncurses', '6.6'),
 ]
 
 builddependencies = [
-    ('binutils', '2.42'),
+    ('binutils', '2.46.0'),
 ]
 
 moduleclass = 'vis'
