@@ -1,3 +1,4 @@
 filter.sh
 sources
 *.swp
+.deploy_cache.json
