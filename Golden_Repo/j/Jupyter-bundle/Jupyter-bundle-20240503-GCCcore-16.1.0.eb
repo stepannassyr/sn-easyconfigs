@@ -1,0 +1,26 @@
+easyblock = 'Bundle'
+
+name = 'Jupyter-bundle'
+version = '20240503'
+
+homepage = "https://jupyter.org/"
+
+description = """
+ This bundle collects a range of Jupyter interfaces (Lab, Notebook and nbclassic),
+  extensions (Jupyter Server Proxy, Jupyter Resource Monitor, Jupyter Lmod) and
+  the JupyterHub.
+"""
+
+toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
+
+dependencies = [
+    ('JupyterHub', '4.1.5'),
+    ('JupyterLab', '4.1.8'),
+    ('JupyterNotebook', '7.1.3'),
+    ('nbclassic', '1.0.0'),
+    ('jupyter-server-proxy', '4.1.2'),
+    ('jupyterlmod', '4.0.3'),
+    ('jupyter-resource-usage', '1.0.2'),
+]
+
+moduleclass = 'tools'

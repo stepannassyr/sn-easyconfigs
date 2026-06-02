@@ -1,0 +1,31 @@
+name = 'Rust'
+version = '1.77.2'
+
+homepage = 'https://www.rust-lang.org'
+description = """Rust is a systems programming language that runs blazingly fast, prevents segfaults,
+ and guarantees thread safety."""
+
+toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
+
+source_urls = ['https://static.rust-lang.org/dist/']
+sources = ['rustc-%(version)s-src.tar.gz']
+patches = ['Rust-1.70_sysroot-fix-interpreter.patch']
+checksums = [
+    {'rustc-1.77.2-src.tar.gz': 'c61457ef8f596638fddbc7716778b2f6b99ff12513a3b0f13994c3bc521638c3'},
+    {'Rust-1.70_sysroot-fix-interpreter.patch': '220129db55e022a98d25028da5dcc9f26b252dd995c3ac92f6312dbb1e362cb1'},
+]
+
+builddependencies = [
+    ('binutils', '2.46.0'),
+    ('CMake', '3.29.2'),
+    ('Python', '3.10.14'),
+    ('Ninja', '1.12.0'),
+    ('pkgconf', '2.2.0'),
+    ('patchelf', '0.18.0'),  # only required when RPATH linking is enabled
+]
+
+dependencies = [
+    ('OpenSSL', '1.1', '', SYSTEM),
+]
+
+moduleclass = 'lang'

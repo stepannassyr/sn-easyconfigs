@@ -1,0 +1,31 @@
+# This file is part of JSC's public easybuild repository (https://github.com/easybuilders/jsc)
+easyblock = 'ConfigureMake'
+
+name = 'gettext'
+version = '0.22.5'
+
+homepage = 'http://www.gnu.org/software/gettext/'
+description = """GNU `gettext' is an important step for the GNU Translation Project, as it is an asset on which we may
+build many other steps. This package offers to programmers, translators, and even users, a well integrated set of tools
+and documentation
+"""
+
+
+toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
+
+source_urls = [GNU_SOURCE]
+sources = [SOURCE_TAR_GZ]
+checksums = ['ec1705b1e969b83a9f073144ec806151db88127f5e40fe5a94cb6c8fa48996a0']
+
+configopts = '--without-emacs --with-libxml2-prefix=$EBROOTLIBXML2'
+
+dependencies = [
+    ('libxml2', '2.12.6'),
+    ('ncurses', '6.6'),
+]
+
+builddependencies = [
+    ('binutils', '2.46.0'),
+]
+
+moduleclass = 'vis'

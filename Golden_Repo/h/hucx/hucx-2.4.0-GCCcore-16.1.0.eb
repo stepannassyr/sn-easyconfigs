@@ -1,0 +1,64 @@
+easyblock = 'ConfigureMake'
+
+name = 'hucx'
+version = '2.4.0'
+
+homepage = 'https://www.openucx.org/'
+description = """Unified Communication X
+An open-source production grade communication framework for data centric
+and high-performance applications
+"""
+
+toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
+toolchainopts = {'pic': True}
+
+github_account='kunpengcompute'
+source_urls = [GITHUB_SOURCE]
+sources = ['v%(version)s-huawei.tar.gz']
+patches = [
+    'UCX-1.13.1-dynamic_modules.patch',
+    'hucx-2.4.0-PTR-to-voidstar.patch',
+    'hucx-2.4.0-malloc-in-bfd-api-check.patch',
+    'hucx-2.4.0-uct_mem_advice_t.patch',
+    'hucx-2.4.0-include-cstdint.patch',
+]
+checksums = [
+    {'v2.4.0-huawei.tar.gz': '6eeef55ca7708e46ee5ee9881daacf89abfe5608e4fbb7ea94b054304f2ff808'},
+    {'UCX-1.13.1-dynamic_modules.patch': '00874687bd90b795fff61aaa183f6c6bea2210aa1003b28f23d9ebf7066f8782'},
+    {'hucx-2.4.0-PTR-to-voidstar.patch': '8f4f61944b832a96ffb551f08e3d6e9aa418b0ef1eebdb446a9c60fc7674411c'},
+    {'hucx-2.4.0-malloc-in-bfd-api-check.patch': '4db7a8313503c5dbd389f18fc43f1345e0fae2859c40a6f3203f203f3b6eac66'},
+    {'hucx-2.4.0-uct_mem_advice_t.patch': '0494007c77fdb6035ce2b776517ddf1ae200006ff96fd434e86dd503a79dc623'},
+    {'hucx-2.4.0-include-cstdint.patch': '61e0c69f48ad2eed2d46ad10cbdde5a63ebbf972cf471efa2472b534d4321890'},
+    
+]
+
+builddependencies = [
+    ('binutils', '2.46.0'),
+    ('Autotools', '20240428'),
+    ('pkgconf', '2.2.0'),
+]
+
+osdependencies = [OS_PKG_IBVERBS_DEV]
+
+dependencies = [
+    ('zlib', '2.3.3'),
+    ('numactl', '2.0.18'),
+]
+
+preconfigopts = "./autogen.sh && "
+
+configure_cmd = "contrib/configure-release"
+
+configopts = '--enable-optimizations --enable-cma --enable-mt --with-verbs '
+configopts += '--without-java --without-go --disable-doxygen-doc '
+
+buildopts = 'V=1'
+
+sanity_check_paths = {
+    'files': ['bin/ucx_info', 'bin/ucx_perftest', 'bin/ucx_read_profile'],
+    'dirs': ['include', 'lib', 'share']
+}
+
+sanity_check_commands = ["ucx_info -d"]
+
+moduleclass = 'lib'

@@ -1,0 +1,51 @@
+# This file is part of JSC's public easybuild repository (https://github.com/easybuilders/jsc)
+easyblock = 'ConfigureMake'
+
+name = 'libxml2'
+version = '2.12.6'
+
+homepage = 'http://xmlsoft.org/'
+description = """Libxml2 is the XML C parser and 
+toolchain developed for the Gnome project
+ (but usable outside of the Gnome platform).
+"""
+
+
+toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
+toolchainopts = {'pic': True}
+
+sources = [
+    {
+        'filename': '%(name)s-%(version)s.tar.gz',
+        'git_config': {
+            'url': 'https://gitlab.gnome.org/GNOME/',
+            'repo_name': 'libxml2',
+            'commit': 'v%(version)s',
+        },
+    }
+]
+checksums = ['fd1794dcfa95cdc4e31e237ff6cb596c50c198eda184d13820a21a6d9715aee5']
+
+preconfigopts = "./autogen.sh && "
+configopts = 'CC="$CC" CXX="$CXX" --with-pic --without-python --with-zlib=$EBROOTZLIB --enable-static --enable-shared '
+
+builddependencies = [
+    ('binutils', '2.46.0'),
+    ('Autotools', '20240428'),
+    ('pkgconf', '2.2.0'),
+    ('libtool', '2.4.7'),
+]
+
+dependencies = [
+    ('zlib', '2.3.3'),
+    ('XZ', '5.4.6'),
+]
+
+sanity_check_paths = {
+    'files': [('lib/libxml2.a', 'lib64/libxml2.a'), ('lib/libxml2.%s' % SHLIB_EXT, 'lib64/libxml2.%s' % SHLIB_EXT)],
+    'dirs': ['bin', 'include/libxml2/libxml'],
+}
+
+modextrapaths = {'CPATH': ['include/libxml2']}
+
+moduleclass = 'lib'

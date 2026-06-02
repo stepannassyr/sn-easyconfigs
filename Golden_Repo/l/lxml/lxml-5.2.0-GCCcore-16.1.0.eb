@@ -1,0 +1,28 @@
+easyblock = 'PythonPackage'
+
+name = 'lxml'
+version = '5.2.0'
+
+homepage = 'https://lxml.de/'
+description = """The lxml XML toolkit is a Pythonic binding for the C libraries libxml2 and libxslt."""
+
+toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
+
+sources = [SOURCE_TAR_GZ]
+checksums = ['21dc490cdb33047bc7f7ad76384f3366fa8f5146b86cc04c4af45de901393b90']
+
+builddependencies = [
+    ('binutils', '2.46.0'),
+]
+
+dependencies = [
+    ('Python', '3.10.14'),
+    ('libxml2', '2.12.6'),
+    ('libxslt', '1.1.39'),
+]
+
+download_dep_fail = True
+use_pip = True
+sanity_pip_check = True
+
+moduleclass = 'lib'

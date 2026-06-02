@@ -1,0 +1,27 @@
+name = 'pybind11'
+
+version = '2.12.0'
+
+homepage = 'https://pybind11.readthedocs.io'
+description = """pybind11 is a lightweight header-only library that exposes C++ types in Python and vice versa,
+ mainly to create Python bindings of existing C++ code."""
+
+toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
+
+source_urls = ['https://github.com/pybind/pybind11/archive/']
+sources = ['v%(version)s.tar.gz']
+checksums = ['bf8f242abd1abcd375d516a7067490fb71abd79519a282d22b6e4d19282185a7']
+
+builddependencies = [
+    ('binutils', '2.46.0'),
+    ('CMake', '3.29.2'),
+    ('Ninja', '1.12.0'),
+    ('Eigen', '3.4.0'),
+    ('Catch2', '3.5.4'),
+    ('Python-bundle-PyPI', '2024.4'),
+]
+dependencies = [('Python', '3.10.14')]
+
+configopts=" -DCMAKE_SHARED_LINKER_FLAGS=\"-pthread\" -DPYTHON_EXECUTABLE=$EBROOTPYTHON/bin/python "
+
+moduleclass = 'lib'
