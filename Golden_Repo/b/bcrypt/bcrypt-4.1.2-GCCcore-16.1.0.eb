@@ -9,7 +9,6 @@ really use argon2id or scrypt)
 """
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 
 builddependencies = [
@@ -19,7 +18,7 @@ builddependencies = [
 ]
 
 dependencies = [
-    ('Python', '3.10.14'),
+    ('Python', '3.14.5'),
 ]
 
 crates = [

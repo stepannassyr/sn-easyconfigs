@@ -15,8 +15,8 @@ checksums = [('d1b65ef74615a1e539d87a0e6662f04baf3a2316706b4e2e686da3193b26b20f'
               '3b0523924579cf494cafc6fea92945257f35692b004217d3dfd3ea7ca780e8dc')]
 
 builddependencies = [
-    ('CMake', '3.29.2'),
-    ('Perl', '5.38.2'),
+    ('CMake', '4.3.3'),
+    ('Perl', '5.42.2'),
 ]
 
 local_common_configopts = "-DENABLE_FORTRAN=ON -DENABLE_XHOST=OFF "

@@ -7,7 +7,6 @@ homepage = 'https://www.graphicsmagick.org/'
 description = """GraphicsMagick is the swiss army knife of image processing."""
 
 toolchain = {'name': 'goolf', 'version': '2024.14'}
-toolchainopts = {'pic': True}
 
 source_urls = [
     SOURCEFORGE_SOURCE,
@@ -22,7 +21,7 @@ checksums = [
     '25b4c5361f30e23c809a078ac4b26e670d2b8341496323480037e2095d969294',  # GraphicsMagick_pkgconfig_libtiff.patch
 ]
 
-builddependencies = [('Autotools', '20240428')]
+builddependencies = [('Autotools', '20260603')]
 
 dependencies = [
     ('X11', '20240428'),
@@ -31,8 +30,8 @@ dependencies = [
     ('libpng', '1.6.43'),
     ('libjpeg-turbo', '3.0.2'),
     ('LibTIFF', '4.6.0'),
-    ('libxml2', '2.12.6'),
-    ('XZ', '5.4.6'),
+    ('libxml2', '2.15.3'),
+    ('XZ', '5.8.3'),
     ('zlib', '2.3.3'),
     ('Ghostscript', '9.54.0'),
 ]

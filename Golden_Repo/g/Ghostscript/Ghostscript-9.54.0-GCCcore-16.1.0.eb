@@ -8,7 +8,6 @@ description = """Ghostscript is a versatile processor for PostScript data with t
  different targets. It used to be part of the cups printing stack, but is no longer used for that."""
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 source_urls = [
     'https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs%(version_major)s%(version_minor)s0/',

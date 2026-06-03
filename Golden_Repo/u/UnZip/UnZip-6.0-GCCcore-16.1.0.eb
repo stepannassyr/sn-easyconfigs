@@ -11,6 +11,7 @@ own Zip program, our primary objectives have been portability and
 non-MSDOS functionality."""
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
+toolchainopts = {'cstd': 'gnu89'}
 
 source_urls = ['https://download.sourceforge.net/infozip']
 sources = ['%(namelower)s%(version_major)s%(version_minor)s.tar.gz']
@@ -18,9 +19,9 @@ patches = [
     'UnZip-%(version)s_various-security-and-other-fixes-from-Ubuntu.patch',
 ]
 checksums = [
-    {'unzip60.tar.gz': '036d96991646d0449ed0aa952e4fbe21b476ce994abc276e49d30e686708bd37'},
-    {'UnZip-6.0_various-security-and-other-fixes-from-Ubuntu.patch':
-     '06b9307fd5aa018896bd4126818c00c1fd284a06cc3681cf0492f951ebb57ffe'},
+    '036d96991646d0449ed0aa952e4fbe21b476ce994abc276e49d30e686708bd37',  # unzip60.tar.gz
+    # UnZip-6.0_various-security-and-other-fixes-from-Ubuntu.patch
+    '06b9307fd5aa018896bd4126818c00c1fd284a06cc3681cf0492f951ebb57ffe',
 ]
 
 builddependencies = [

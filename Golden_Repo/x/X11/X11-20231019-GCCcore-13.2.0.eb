@@ -17,7 +17,7 @@ builddependencies = [
     ('intltool', '0.51.0'),
     ('Meson', '1.2.3'),
     ('Ninja', '1.11.1'),
-    ('Doxygen', '1.10.0'),
+    ('Doxygen', '1.17.0'),
 ]
 
 dependencies = [

@@ -9,7 +9,6 @@ description = """ICU is a mature, widely used set of C/C++ and Java libraries pr
  support for software applications."""
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 
 source_urls = ['https://github.com/unicode-org/icu/releases/download/release-%(version_major)s-%(version_minor)s/']

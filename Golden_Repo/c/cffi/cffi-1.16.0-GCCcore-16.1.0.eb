@@ -10,14 +10,13 @@ files or documentation.
 """
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 builddependencies = [
     ('binutils', '2.46.0'),
 ]
 
 dependencies = [
-    ('Python', '3.10.14'),
+    ('Python', '3.14.5'),
 ]
 
 exts_default_options = {

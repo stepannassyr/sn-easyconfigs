@@ -15,12 +15,12 @@ toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('Autotools', '20240428'),
+    ('Autotools', '20260603'),
     ('GObject-Introspection', '1.72.0'),
-    ('gettext', '0.22.5'),
-    ('pkgconf', '2.2.0'),
+    ('gettext', '1.0'),
+    ('pkgconf', '2.5.1'),
     ('cairo', '1.17.4'),
-    ('Perl', '5.38.2'),
+    ('Perl', '5.42.2'),
 ]
 dependencies = [
     ('ATK', '2.38.0'),

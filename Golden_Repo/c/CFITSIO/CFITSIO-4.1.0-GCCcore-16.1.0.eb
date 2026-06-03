@@ -8,7 +8,6 @@ description = """CFITSIO is a library of C and Fortran subroutines for reading a
 FITS (Flexible Image Transport System) data format."""
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 sources = ['%%(namelower)s-%s.tar.gz' % version]
 source_urls = ['https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/']
@@ -21,7 +20,7 @@ checksums = [
 ]
 
 # curl for HTTPs support
-dependencies = [('cURL', '8.7.1')]
+dependencies = [('cURL', '8.20.0')]
 
 builddependencies = [('binutils', '2.46.0')]
 

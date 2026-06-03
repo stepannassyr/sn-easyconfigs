@@ -11,7 +11,6 @@ description = """The JasPer Project is an open-source initiative to provide a fr
 
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 source_urls = ['https://github.com/mdadams/jasper/archive/']
 sources = ['version-%(version)s.tar.gz']
@@ -21,7 +20,7 @@ checksums = [
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('CMake', '3.29.2')
+    ('CMake', '4.3.3')
 ]
 
 dependencies = [

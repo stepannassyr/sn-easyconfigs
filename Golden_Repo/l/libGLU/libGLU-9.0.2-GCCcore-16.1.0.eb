@@ -7,7 +7,6 @@ homepage = 'ftp://ftp.freedesktop.org/pub/mesa/glu/'
 description = """The OpenGL Utility Library (GLU) is a computer graphics library for OpenGL. """
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 source_urls = ['ftp://ftp.freedesktop.org/pub/mesa/glu/']
 sources = ['glu-%(version)s.tar.gz']

@@ -8,14 +8,13 @@ description = """setuptools-rust is a plugin for setuptools to build Rust Python
 implemented with PyO3 or rust-cpython."""
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 builddependencies = [
     ('binutils', '2.46.0'),
 ]
 
 dependencies = [
-    ('Python', '3.10.14'),
+    ('Python', '3.14.5'),
 ]
 
 exts_default_options = {

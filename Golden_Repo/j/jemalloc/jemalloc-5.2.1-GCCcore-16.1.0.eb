@@ -15,7 +15,7 @@ source_urls = ['https://github.com/jemalloc/jemalloc/archive']
 sources = ['%(version)s.tar.gz']
 
 builddependencies = [
-    ('Autotools', '20240428'),
+    ('Autotools', '20260603'),
     ('binutils', '2.46.0'),
 ]
 

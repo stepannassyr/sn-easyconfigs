@@ -7,7 +7,6 @@ homepage = 'https://python.org/'
 description = "Bundle of Python packages for scientific software"
 
 toolchain = {'name': 'gfbf', 'version': '2024.14'}
-toolchainopts = {'pic': True, 'lowopt': True}
 
 builddependencies = [
     ('hypothesis', '6.100.2'),
@@ -16,11 +15,11 @@ builddependencies = [
     ('Meson', '1.4.0'),
     ('meson-python', '0.16.0'),
     ('Ninja', '1.12.0'),
-    ('pkgconf', '2.2.0'),   # required by scipy
+    ('pkgconf', '2.5.1'),   # required by scipy
 ]
 
 dependencies = [
-    ('Python', '3.10.14'),
+    ('Python', '3.14.5'),
     ('Python-bundle-PyPI', '2024.4'),
     ('pybind11', '2.12.0'),  # required by scipy
 ]

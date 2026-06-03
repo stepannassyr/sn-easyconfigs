@@ -9,7 +9,7 @@ description = """A super-fast templating language that borrows the best ideas fr
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
 
 builddependencies = [('binutils', '2.46.0')]
-dependencies = [('Python', '3.10.14')]
+dependencies = [('Python', '3.14.5')]
 
 
 download_dep_fail = True

@@ -7,7 +7,6 @@ homepage = 'https://abseil.io/'
 description = "Abseil is an open source collection of C++ libraries drawn from the most fundamental pieces of Google’s internal codebase."
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic' : True}
 
 github_account = 'abseil'
 source_urls = [GITHUB_SOURCE]
@@ -16,7 +15,7 @@ checksums = ['441db7c09a0565376ecacf0085b2d4c2bbedde6115d7773551bc116212c2a8d6']
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('CMake', '3.29.2'),
+    ('CMake', '4.3.3'),
     ('Ninja', '1.12.0'),
 ]
 

@@ -10,7 +10,6 @@ feature-rich for current and emerging programming models and runtimes.
 """
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 source_urls = ['https://github.com/openucx/ucc/archive/refs/tags']
 sources = ['v%(version)s.tar.gz']
@@ -22,7 +21,7 @@ checksums = [
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('Autotools', '20240428'),
+    ('Autotools', '20260603'),
 ]
 
 dependencies = [

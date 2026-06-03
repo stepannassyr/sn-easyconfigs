@@ -9,7 +9,6 @@ description = "Set of Linux utilities"
 
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 source_urls = ['%s/v%%(version_major_minor)s' % homepage]
 sources = [SOURCELOWER_TAR_GZ]

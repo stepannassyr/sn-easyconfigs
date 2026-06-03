@@ -15,13 +15,13 @@ toolchain = {'name': 'GCC', 'version': '16.1.0'}
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('Autotools', '20240428'),
+    ('Autotools', '20260603'),
     ('GObject-Introspection', '1.72.0'),
-    ('gettext', '0.22.5'),
-    ('pkgconf', '2.2.0'),
+    ('gettext', '1.0'),
+    ('pkgconf', '2.5.1'),
     ('cairo', '1.17.4'),
-    ('Perl', '5.38.2'),
-    ('Meson', '1.4.0', '-Python-3.10.14'),
+    ('Perl', '5.42.2'),
+    ('Meson', '1.4.0', '-Python-3.14.5'),
     ('Ninja', '1.12.0'),
 ]
 dependencies = [
@@ -34,7 +34,7 @@ dependencies = [
     ('FriBidi', '1.0.12'),
     ('GST-plugins-bad', '1.20.2'),
     ('Wayland', '1.20.0'),
-    ('PyGObject', '3.42.1', '-Python-3.10.14'),
+    ('PyGObject', '3.42.1', '-Python-3.14.5'),
 ]
 
 default_easyblock = 'ConfigureMake'

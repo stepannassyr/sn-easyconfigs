@@ -15,7 +15,7 @@ builddependencies = [
     ('poetry', '1.8.2'),
 ]
 dependencies = [
-    ('Python', '3.10.14'),
+    ('Python', '3.14.5'),
     ('IPython', '8.24.0'),
     ('PyYAML', '6.0'),
     ('PyZMQ', '26.0.3'),

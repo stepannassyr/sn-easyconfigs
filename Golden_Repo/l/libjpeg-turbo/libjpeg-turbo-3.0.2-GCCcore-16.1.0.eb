@@ -15,7 +15,6 @@ description = """
 
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 github_account = 'libjpeg-turbo'
 source_urls = [GITHUB_SOURCE]
@@ -23,7 +22,7 @@ sources = ['%(version)s.tar.gz']
 checksums = ['29f2197345aafe1dcaadc8b055e4cbec9f35aad2a318d61ea081f835af2eebe9']
 
 builddependencies = [
-    ('CMake', '3.29.2'),
+    ('CMake', '4.3.3'),
     ('binutils', '2.46.0'),
 ]
 

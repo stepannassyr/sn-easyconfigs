@@ -13,7 +13,6 @@ description = """GDAL is a translator library for raster geospatial data formats
 
 
 toolchain = {'name': 'goolf', 'version': '2024.14'}
-toolchainopts = {'usempi': True}
 
 source_urls = ['http://download.osgeo.org/gdal/%(version)s/']
 sources = [SOURCELOWER_TAR_XZ]
@@ -23,9 +22,9 @@ dependencies = [
     ('netCDF', '4.7.4'),
     ('expat', '2.6.2'),
     ('JasPer', '3.0.3'),
-    ('libxml2', '2.12.6'),
+    ('libxml2', '2.15.3'),
     ('zlib', '2.3.3'),
-    ('SQLite', '3.45.3'),
+    ('SQLite', '3.53.1'),
 ]
 
 sanity_check_paths = {

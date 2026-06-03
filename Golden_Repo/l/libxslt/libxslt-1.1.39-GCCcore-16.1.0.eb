@@ -15,12 +15,12 @@ checksums = ['2a20ad621148339b0759c4d4e96719362dee64c9a096dbba625ba053846349f0']
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('pkgconf', '2.2.0'),
+    ('pkgconf', '2.5.1'),
 ]
 
 dependencies = [
     ('zlib', '2.3.3'),
-    ('libxml2', '2.12.6'),
+    ('libxml2', '2.15.3'),
 ]
 
 # Make sure it doesn't pick up OS installed libgcrypt or Python

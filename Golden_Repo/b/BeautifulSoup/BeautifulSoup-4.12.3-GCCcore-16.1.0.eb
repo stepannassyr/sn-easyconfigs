@@ -13,7 +13,7 @@ builddependencies = [
 ]
 
 dependencies = [
-    ('Python', '3.10.14'),
+    ('Python', '3.14.5'),
     ('hatchling', '1.24.2'),
 ]
 

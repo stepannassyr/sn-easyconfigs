@@ -17,7 +17,7 @@ checksums = ['1a9819343b451b7faf34663156e2abca3ae69ab604f82e445478c8133422e4f0']
 builddependencies = [('binutils', '2.46.0')]
 
 dependencies = [
-    ('Python', '3.10.14'),
+    ('Python', '3.14.5'),
     ('libjpeg-turbo', '3.0.2'),
     ('libpng', '1.6.43'),
     ('zlib', '2.3.3'),

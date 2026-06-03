@@ -18,8 +18,8 @@ builddependencies = [
     ('binutils', '2.46.0'),
 ]
 dependencies = [
-    ('Python', '3.10.14'),
-    ('cURL', '8.7.1'),
+    ('Python', '3.14.5'),
+    ('cURL', '8.20.0'),
 ]
 
 download_dep_fail = True

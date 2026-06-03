@@ -17,17 +17,17 @@ sources = ['v%(version)s.tar.gz']
 checksums = ['e2cba53309b5b3ee581b6ff82e4e66f54628370cce694c34224ed947fece32d4']
 
 builddependencies = [
-    ('CMake', '3.29.2'),
-    ('XZ', '5.4.6'),
+    ('CMake', '4.3.3'),
+    ('XZ', '5.8.3'),
 ]
 
 dependencies = [
-    ('XZ', '5.4.6'),
+    ('XZ', '5.8.3'),
     ('attr', '2.5.2'),
     ('bzip2', '1.0.8'),
     ('lwgrp', '1.0.5'),
     ('dtcmp', '1.1.5'),
-    ('libarchive', '3.7.3'),
+    ('libarchive', '3.8.7'),
     ('libcircle', '0.3'),
 ]
 

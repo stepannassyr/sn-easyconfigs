@@ -16,17 +16,17 @@ sources = [SOURCELOWER_TAR_XZ]
 checksums = ['df24e8792691a02dfe003b3833a51f1dbc6c3331ae625d143b17da939ceb5e0a']
 
 builddependencies = [
-    ('Meson', '1.4.0', '-Python-3.10.14'),
+    ('Meson', '1.4.0', '-Python-3.14.5'),
     ('Ninja', '1.12.0'),
     ('Bison', '3.8.2'),
     ('flex', '2.6.4'),
     ('GObject-Introspection', '1.72.0'),
-    ('gettext', '0.22.5'),
-    ('pkgconf', '2.2.0'),
+    ('gettext', '1.0'),
+    ('pkgconf', '2.5.1'),
 ]
 
 dependencies = [
-    ('Python', '3.10.14'),
+    ('Python', '3.14.5'),
     ('zlib', '2.3.3'),
     ('GMP', '6.3.0'),
     ('GSL', '2.7'),

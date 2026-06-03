@@ -27,7 +27,7 @@ builddependencies = [
 ]
 
 dependencies = [
-    ('Perl', '5.38.2'),
+    ('Perl', '5.42.2'),
     ('Perl-bundle-CPAN', '5.38.2'),
 ]
 

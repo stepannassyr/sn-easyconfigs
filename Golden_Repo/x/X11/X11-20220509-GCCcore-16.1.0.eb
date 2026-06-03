@@ -82,13 +82,13 @@ dependencies = [
 ]
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('Autotools', '20240428'),
+    ('Autotools', '20260603'),
     ('Bison', '3.8.2'),
-    ('gettext', '0.22.5'),
-    ('Meson', '1.4.0', '-Python-3.10.14'),
+    ('gettext', '1.0'),
+    ('Meson', '1.4.0', '-Python-3.14.5'),
     ('Ninja', '1.12.0'),
     ('pkg-config', '0.29.2'),
-    ('intltool', '0.51.0', '-Perl-5.38.2'),
+    ('intltool', '0.51.0', '-Perl-5.42.2'),
 ]
 
 default_easyblock = 'ConfigureMake'

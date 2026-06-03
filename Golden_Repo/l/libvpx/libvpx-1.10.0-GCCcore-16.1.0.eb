@@ -10,7 +10,6 @@ description = """WebM VP8/VP9 Codec SDK
 
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 source_urls = ['https://github.com/webmproject/%(name)s/archive/']
 sources = ['v%(version)s.tar.gz']

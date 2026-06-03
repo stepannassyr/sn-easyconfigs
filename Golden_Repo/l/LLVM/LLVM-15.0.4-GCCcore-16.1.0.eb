@@ -14,16 +14,15 @@ description = """The LLVM Core libraries provide a modern source- and target-ind
 
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 source_urls = ["https://github.com/llvm/llvm-project/releases/download/llvmorg-%(version)s/"]
 sources = ["llvm-%(version)s.src.tar.xz"]
 checksums = ['60aca410cae2b92665c0aa769bcd11ed17030b9ecd76115138c97d94a27a992f']
 
 builddependencies = [
-    ('CMake', '3.29.2'),
+    ('CMake', '4.3.3'),
     ('binutils', '2.46.0'),
-    ('Python', '3.10.14'),
+    ('Python', '3.14.5'),
 ]
 
 dependencies = [

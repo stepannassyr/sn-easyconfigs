@@ -1,0 +1,36 @@
+# Authors:: Jack Perdue <j-perdue@tamu.edu> - TAMU HPRC - https://hprc.tamu.edu
+
+easyblock = 'CMakeNinja'
+
+name = 'libarchive'
+version = '3.8.7'
+
+homepage = 'https://www.libarchive.org/'
+
+description = """
+ Multi-format archive and compression library
+"""
+
+toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
+
+source_urls = ['https://www.libarchive.org/downloads/']
+sources = [SOURCE_TAR_GZ]
+checksums = ['f27a97bc22ceb996e72502df47dc19f99f9a0f09181ae909f09f3c9eb17b67e2']
+
+builddependencies = [
+    ('binutils', '2.46.0'),
+    ('CMake', '4.3.3'),
+    ('Ninja', '1.12.0'),
+]
+
+dependencies = [
+    ('XZ', '5.8.3'),
+    ('bzip2', '1.0.8'),
+]
+
+sanity_check_paths = {
+    'files': ['include/archive.h', 'lib/libarchive.%s' % SHLIB_EXT],
+    'dirs': ['bin', 'share/man/man3'],
+}
+
+moduleclass = 'tools'

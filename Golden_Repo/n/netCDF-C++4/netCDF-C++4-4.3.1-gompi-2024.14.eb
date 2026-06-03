@@ -9,7 +9,6 @@ description = """NetCDF (network Common Data Form) is a set of software librarie
  scientific data."""
 
 toolchain = {'name': 'gompi', 'version': '2024.14'}
-toolchainopts = {'pic': True}
 
 source_urls = ['https://github.com/Unidata/netcdf-cxx4/archive/']
 sources = ['v%(version)s.tar.gz']

@@ -16,13 +16,13 @@ sources = [SOURCE_TAR_GZ]
 checksums = ['8752d2814a92aba4e2b2a5922d2782d0029102d99caaf3c201a566bc0b40db29']
 
 builddependencies = [
-    ('pkgconfig', '1.5.5', '-Python-3.10.14'),
+    ('pkgconfig', '1.5.5', '-Python-3.14.5'),
     ('binutils', '2.46.0'),
 ]
 
 dependencies = [
-    ('Python', '3.10.14'),
-    ('SciPy-Stack', '2022a', '-Python-3.10.14', ('goolf', '2022a.11')),
+    ('Python', '3.14.5'),
+    ('SciPy-Stack', '2022a', '-Python-3.14.5', ('goolf', '2022a.11')),
     ('HDF5', '1.14.4-2', '-serial'),
 ]
 

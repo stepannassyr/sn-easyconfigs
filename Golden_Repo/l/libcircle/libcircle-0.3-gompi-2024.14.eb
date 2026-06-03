@@ -16,7 +16,6 @@ description = """
 """
 
 toolchain = {'name': 'gompi', 'version': '2024.14'}
-toolchainopts = {'usempi': True, 'pic': True}
 
 github_account = 'hpc'
 source_urls = [GITHUB_SOURCE]
@@ -24,8 +23,8 @@ sources = ['v%(version)s.tar.gz']
 checksums = ['fd8bc6e4dcc6fdec9d2a3d1c78a4060948ae4f11f0b278792610d6c05d53e14c']
 
 builddependencies = [
-    ('Autotools', '20240428'),
-    ('pkgconf', '2.2.0'),
+    ('Autotools', '20260603'),
+    ('pkgconf', '2.5.1'),
 ]
 
 preconfigopts = './autogen.sh && '

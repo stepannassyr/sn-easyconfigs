@@ -9,7 +9,6 @@ description = "Set of Linux utilities"
 
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 source_urls = ['%s/v%%(version_major_minor)s' % homepage]
 sources = [SOURCELOWER_TAR_GZ]
@@ -35,7 +34,7 @@ builddependencies = [
 dependencies = [
     ('ncurses', '6.6'),
     ('zlib', '2.3.3'),
-    ('SQLite', '3.45.3'),
+    ('SQLite', '3.53.1'),
 ]
 
 sanity_check_paths = {

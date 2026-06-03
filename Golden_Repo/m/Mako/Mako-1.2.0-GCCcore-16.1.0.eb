@@ -16,7 +16,7 @@ use_pip = True
 sanity_pip_check = True
 
 builddependencies = [('binutils', '2.46.0')]
-dependencies = [('Python', '3.10.14')]
+dependencies = [('Python', '3.14.5')]
 
 sanity_check_paths = {
     'files': ['bin/mako-render'],

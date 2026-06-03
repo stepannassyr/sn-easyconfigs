@@ -16,14 +16,13 @@ description = """ NLopt is a free/open-source library for nonlinear optimization
 
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 source_urls = ['https://github.com/stevengj/nlopt/archive/']
 sources = ['v%(version)s.tar.gz']
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('CMake', '3.29.2')
+    ('CMake', '4.3.3')
 ]
 
 sanity_check_paths = {

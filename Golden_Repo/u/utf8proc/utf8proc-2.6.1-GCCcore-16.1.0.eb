@@ -11,7 +11,6 @@ description = """utf8proc is a small, clean C library that provides Unicode norm
 
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 source_urls = ["https://github.com/JuliaStrings/utf8proc/archive/"]
 sources = ["v%(version)s.tar.gz"]
@@ -21,7 +20,7 @@ dependencies = [
 ]
 
 builddependencies = [
-    ('CMake', '3.29.2'),
+    ('CMake', '4.3.3'),
     ('binutils', '2.46.0'),
 ]
 

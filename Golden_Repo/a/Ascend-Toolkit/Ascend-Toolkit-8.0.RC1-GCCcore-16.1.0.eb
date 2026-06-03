@@ -10,7 +10,7 @@ description = 'CANN (Compute Architecture for Neural Networks) is the developmen
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
 
 dependencies = [
-    ('Python','3.10.14')
+    ('Python', '3.14.5')
 ]
 
 import platform as local_platform

@@ -7,7 +7,6 @@ homepage = 'https://github.com/KhronosGroup/OpenCL-ICD-Loader'
 description = "OpenCL defines an Installable Client Driver (ICD) mechanism to allow developers to build applications against an Installable Client Driver loader (ICD loader) rather than linking their applications against a specific OpenCL implementation."
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 github_account = 'KhronosGroup'
 
@@ -16,7 +15,7 @@ sources = ['v%(version)s.tar.gz']
 checksums = ['9f21d958af68c1b625a03c2befddd79da95d610614ddab6c291f26f01a947dd8']
 
 builddependencies = [
-    ('CMake', '3.29.2'),
+    ('CMake', '4.3.3'),
     ('Ninja', '1.12.0'),
     ('binutils', '2.46.0')
 ]

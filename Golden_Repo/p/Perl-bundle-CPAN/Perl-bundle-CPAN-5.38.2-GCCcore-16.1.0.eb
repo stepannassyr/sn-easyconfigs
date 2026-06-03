@@ -7,7 +7,6 @@ homepage = 'https://www.perl.org/'
 description = """A set of common packages from CPAN"""
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 builddependencies = [
     ('binutils', '2.46.0'),
@@ -19,7 +18,7 @@ dependencies = [
     ('zlib', '2.3.3'),  # for Net::SSLeay
     ('expat', '2.6.2'),  # for XML::Parser
     ('ncurses', '6.6'),  # for Term::ReadLine::Gnu
-    ('libreadline', '8.2'),  # for Term::ReadLine::Gnu
+    ('libreadline', '8.3'),  # for Term::ReadLine::Gnu
     ('OpenSSL', '1.1', '', SYSTEM),  # required for Net::SSLeay
 ]
 

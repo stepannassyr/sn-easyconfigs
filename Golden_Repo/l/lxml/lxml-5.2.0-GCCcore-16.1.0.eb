@@ -16,8 +16,8 @@ builddependencies = [
 ]
 
 dependencies = [
-    ('Python', '3.10.14'),
-    ('libxml2', '2.12.6'),
+    ('Python', '3.14.5'),
+    ('libxml2', '2.15.3'),
     ('libxslt', '1.1.39'),
 ]
 

@@ -23,7 +23,7 @@ builddependencies = [
 ]
 
 dependencies = [
-    ('cURL', '8.7.1'),
+    ('cURL', '8.20.0'),
 ]
 
 sanity_check_paths = {

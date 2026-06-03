@@ -15,14 +15,13 @@ description = """
 
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 source_urls = [SOURCEFORGE_SOURCE]
 sources = [SOURCELOWER_TAR_GZ]
 checksums = ['467b310903832b033fe56cd37720d1b73a6a3bd0171dbf6ff0b620385f4f76d0']
 
 builddependencies = [
-    ('CMake', '3.29.2'),
+    ('CMake', '4.3.3'),
     ('binutils', '2.46.0'),
 ]
 

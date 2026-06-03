@@ -7,13 +7,12 @@ homepage = 'https://unidata.github.io/netcdf4-python/'
 description = """Python/numpy interface to netCDF."""
 
 toolchain = {'name': 'foss', 'version': '2024.14'}
-toolchainopts = {'usempi': True}
 
 dependencies = [
-    ('Python', '3.10.14'),
+    ('Python', '3.14.5'),
     ('SciPy-bundle', '2024.4'),
     ('netCDF', '4.9.2'),
-    ('cURL', '8.7.1'),
+    ('cURL', '8.20.0'),
     ('mpi4py', '3.1.6'),
 ]
 

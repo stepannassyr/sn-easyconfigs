@@ -22,7 +22,7 @@ sources = [{
 }]
 
 builddependencies= [
-	('libtool', '2.4.7'),
+	('libtool', '2.5.4'),
 	('binutils', '2.46.0'),
 ]
 

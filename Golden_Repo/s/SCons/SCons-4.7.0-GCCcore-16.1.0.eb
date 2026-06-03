@@ -13,7 +13,7 @@ checksums = ['d8b617f6610a73e46509de70dcf82f76861b79762ff602d546f4e80918ec81f3']
 
 builddependencies = [('binutils', '2.46.0')]
 
-dependencies = [('Python', '3.10.14')]
+dependencies = [('Python', '3.14.5')]
 
 download_dep_fail = True
 use_pip = True

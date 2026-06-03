@@ -20,8 +20,8 @@ sources = ['v%(version)s.tar.gz']
 checksums = ['5c3d672fcf1be81e9afb65ef3f860a7dfe0f1bd79360ac63848acfe4d44439c9']
 
 builddependencies = [
-    ('Autotools', '20240428'),
-    ('pkgconf', '2.2.0'),
+    ('Autotools', '20260603'),
+    ('pkgconf', '2.5.1'),
 ]
 
 dependencies = [

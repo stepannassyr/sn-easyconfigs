@@ -9,11 +9,10 @@ used by a program without recompiling or relinking it."""
 
 toolchain = {'name': 'GCC', 'version': '16.1.0'}
 local_extra_flags = "-fstack-protector-strong -fstack-clash-protection"
-toolchainopts = {'pic': True, 'extra_cflags': local_extra_flags, 'extra_fflags': local_extra_flags}
 
 builddependencies = [
-    ('CMake', '3.29.2'),
-    ('Python', '3.10.14'),  # required for running the tests
+    ('CMake', '4.3.3'),
+    ('Python', '3.14.5'),  # required for running the tests
     ('BLIS', '0.9.0'),
 ]
 

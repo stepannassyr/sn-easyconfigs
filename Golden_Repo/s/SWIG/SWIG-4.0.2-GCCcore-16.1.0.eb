@@ -6,7 +6,6 @@ description = """SWIG is a software development tool that connects programs writ
  a variety of high-level programming languages."""
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 source_urls = [SOURCEFORGE_SOURCE]
 sources = [SOURCELOWER_TAR_GZ]

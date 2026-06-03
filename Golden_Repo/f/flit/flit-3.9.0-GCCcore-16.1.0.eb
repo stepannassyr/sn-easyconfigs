@@ -7,7 +7,6 @@ homepage = 'https://github.com/pypa/flit'
 description = "A simple packaging tool for simple packages."
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 builddependencies = [
     ('binutils', '2.46.0'),
@@ -15,7 +14,7 @@ builddependencies = [
 ]
 
 dependencies = [
-    ('Python', '3.10.14'),
+    ('Python', '3.14.5'),
 ]
 
 exts_default_options = {

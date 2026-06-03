@@ -16,11 +16,11 @@ checksums = ['e70b0dfbe610f90c4d1fe0d71af142a4e25c3c4ef9ebab8d2d72b65159d454c8']
 
 builddependencies = [('binutils', '2.46.0')]
 dependencies = [
-    ('cURL', '8.7.1'),
+    ('cURL', '8.20.0'),
     ('libmicrohttpd', '0.9.75'),
-    ('libarchive', '3.7.3'),
+    ('libarchive', '3.8.7'),
     ('pkg-config', '0.29.2'),
-    ('SQLite', '3.45.3'),
+    ('SQLite', '3.53.1'),
 ]
 
 sanity_check_paths = {

@@ -15,7 +15,7 @@ sources = [SOURCE_TAR_GZ]
 checksums = ['68fb519c14306fec9720a2a5b45bc9f0c8d1b9c72adf45c37baedfcd949c35a2']
 
 dependencies = [
-                ('Python', '3.10.14'),
+                ('Python', '3.14.5'),
                 ('libyaml', '0.2.5')
                 ]
 

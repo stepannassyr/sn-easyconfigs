@@ -11,7 +11,6 @@ description = """OpenJPEG is an open-source JPEG 2000 codec written in
  a JPEG 2000 Reference Software."""
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 source_urls = ['https://github.com/uclouvain/openjpeg/archive']
 sources = ['v%(version)s.tar.gz']
@@ -21,7 +20,7 @@ separate_build_dir = True
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('CMake', '3.29.2')
+    ('CMake', '4.3.3')
 ]
 
 # for running the binary of openjpeg like opj_compress you need the libraries like zlib etc.

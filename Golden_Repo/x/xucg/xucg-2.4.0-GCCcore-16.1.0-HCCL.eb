@@ -10,10 +10,9 @@ homepage = 'https://www.hikunpeng.com/en/developer/hpc/hypermpi'
 description = "Group-based Collective Operations for UCX"
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'optarch': True}
 
 builddependencies = [
-    ('CMake', '3.29.2'),
+    ('CMake', '4.3.3'),
     ('Ninja', '1.12.0'),
 ]
 

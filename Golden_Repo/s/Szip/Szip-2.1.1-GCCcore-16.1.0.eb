@@ -10,7 +10,6 @@ description = """Szip compression software, providing lossless compression of sc
 
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = { 'pic': True}
 
 source_urls = ['http://www.hdfgroup.org/ftp/lib-external/szip/%(version)s/src']
 sources = [SOURCELOWER_TAR_GZ]

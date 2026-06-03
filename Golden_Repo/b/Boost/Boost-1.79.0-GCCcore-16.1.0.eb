@@ -8,7 +8,6 @@ homepage = 'https://www.boost.org/'
 description = """Boost provides free peer-reviewed portable C++ source libraries."""
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 source_urls = ['https://boostorg.jfrog.io/artifactory/main/release/%(version)s/source/']
 sources = ['%%(namelower)s_%s.tar.gz' % '_'.join(version.split('.'))]
@@ -17,7 +16,7 @@ checksums = ['273f1be93238a068aba4f9735a4a2b003019af067b9c183ed227780b8f36062c']
 dependencies = [
     ('bzip2', '1.0.8'),
     ('zlib', '2.3.3'),
-    ('XZ', '5.4.6'),
+    ('XZ', '5.8.3'),
     ('ICU', '71.1'),
 ]
 

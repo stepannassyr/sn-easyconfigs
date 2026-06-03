@@ -12,7 +12,6 @@ description = """The GNU Scientific Library (GSL) is a numerical library for C a
 
 
 toolchain = {'name': 'GCC', 'version': '16.1.0'}
-toolchainopts = {'opt': True, 'optarch': True, 'unroll': True, 'pic': True}
 
 source_urls = [GNU_SOURCE]
 sources = [SOURCELOWER_TAR_GZ]

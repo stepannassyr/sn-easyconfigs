@@ -14,7 +14,7 @@ checksums = ['1451d01ee3a21100340aed867d0b799f46f0b1749680028d38c3f5d0128fb8a7']
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('Autotools', '20240428'),
+    ('Autotools', '20260603'),
 ]
 
 preconfigopts = "sh bootstrap.sh && "

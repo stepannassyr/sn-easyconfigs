@@ -1,0 +1,77 @@
+name = 'Python'
+version = '3.14.5'
+
+homepage = 'https://python.org/'
+description = """Python is a programming language that lets you work more quickly and integrate your systems
+ more effectively."""
+
+toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
+
+source_urls = ['https://www.python.org/ftp/%(namelower)s/%(version)s/']
+sources = [SOURCE_TGZ]
+checksums = ['9c22bfe9939a6c5418fc74b289a5f1cc41859ae82ac6b163016b5844bd0a86bc']
+
+builddependencies = [
+    ('UnZip', '6.0'),
+    ('pkgconf', '2.5.1'),
+]
+
+dependencies = [
+    ('binutils', '2.46.0'),
+    ('bzip2', '1.0.8'),  # required for bz2 package in Python stdlib
+    ('zlib', '2.3.3'),
+    ('libreadline', '8.3'),
+    ('ncurses', '6.6'),
+    ('SQLite', '3.53.1'),
+    ('XZ', '5.8.3'),
+    ('libffi', '3.5.2'),
+    ('OpenSSL', '4', '', SYSTEM),
+    ('zstd', '1.5.7'),
+]
+
+preconfigopts = 'export CPPFLAGS="$CPPFLAGS -DOPENSSL_NO_SSL3 -DOPENSSL_NO_SSL3_METHOD -DOPENSSL_NO_TLS1_METHOD -DOPENSSL_NO_TLS1_1_METHOD -DOPENSSL_NO_TLS1_2_METHOD" && '
+configopts = "--with-openssl=$EBROOTOPENSSL"
+buildopts = 'PROFILE_TASK="-m test --pgo --exclude test_float"'
+
+install_pip = True
+
+exts_default_options = {
+    'download_dep_fail': True,
+    'sanity_pip_check': True,
+    'source_urls': [PYPI_SOURCE],
+    'use_pip': True,
+}
+
+# order is important!
+# package versions updated 2023-09-28
+exts_list = [
+    ('flit_core', '3.12.0', {
+        'checksums': ['18f63100d6f94385c6ed57a72073443e1a71a4acb4339491615d0f16d6ff01b2'],
+    }),
+    ('wheel', '0.47.0', {
+        'checksums': ['cc72bd1009ba0cf63922e28f94d9d83b920aa2bb28f798a31d0691b02fa3c9b3'],
+    }),
+    ('tomli', '2.4.1', {
+        'checksums': ['7c7e1a961a0b2f2472c1ac5b69affa0ae1132c39adcb67aba98568702b9cc23f'],
+    }),
+    ('packaging', '26.2', {
+        'checksums': ['ff452ff5a3e828ce110190feff1178bb1f2ea2281fa2075aadb987c2fb221661'],
+    }),
+    ('typing_extensions', '4.15.0', {
+        'checksums': ['0cea48d173cc12fa28ecabc3b837ea3cf6f38c6d1136f85cbaaf598984861466'],
+    }),
+    ('setuptools', '82.0.1', {
+        'checksums': ['7d872682c5d01cfde07da7bccc7b65469d3dca203318515ada1de5eda35efbf9'],
+    }),
+    ('vcs-versioning', '1.1.1', {
+        'checksums': ['fabd75a3cab7dd8ac02fe24a3a9ba936bf258667b5a62ed468c9a1da0f5775bc'],
+    }),
+    ('setuptools-scm', '10.0.5', {
+        'checksums': ['bbba8fe754516cdefd017f4456721775e6ef9662bd7887fb52ae26813d4838c3'],
+    }),
+    ('pip', '26.1.2', {
+        'checksums': ['f49cd134c61cf2fd75e0ce2676db03e4054504a5a4986d00f8299ae632dc4605'],
+    }),
+]
+
+moduleclass = 'lang'

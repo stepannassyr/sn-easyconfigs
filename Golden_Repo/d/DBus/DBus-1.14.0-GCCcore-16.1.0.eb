@@ -14,7 +14,6 @@ description = """D-Bus is a message bus system, a simple way for applications to
 
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic':True}
 
 source_urls = ['http://dbus.freedesktop.org/releases/dbus']
 sources = [SOURCELOWER_TAR_XZ]

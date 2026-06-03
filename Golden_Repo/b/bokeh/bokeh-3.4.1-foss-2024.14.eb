@@ -14,7 +14,7 @@ builddependencies = [
 ]
 
 dependencies = [
-    ('Python', '3.10.14'),
+    ('Python', '3.14.5'),
     ('matplotlib', '3.8.4'),
     ('PyYAML', '6.0'),
     ('Pillow-SIMD', '9.5.0'),

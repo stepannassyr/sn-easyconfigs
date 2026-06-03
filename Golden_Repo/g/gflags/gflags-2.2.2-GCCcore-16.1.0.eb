@@ -13,7 +13,6 @@ and the ability to define flags in the source file in which they are used.
 
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 source_urls = ['https://github.com/gflags/gflags/archive/']
 sources = ['v%(version)s.tar.gz']
@@ -21,7 +20,7 @@ checksums = ['34af2f15cf7367513b352bdcd2493ab14ce43692d2dcd9dfc499492966c64dcf']
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('CMake', '3.29.2'),
+    ('CMake', '4.3.3'),
 ]
 
 configopts = '-DBUILD_SHARED_LIBS=on -DBUILD_STATIC_LIBS=on'

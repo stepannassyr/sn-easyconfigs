@@ -15,7 +15,7 @@ checksums = ['98e6b7f77d277235ef43023a8eee37745d1bc315c138481ed1b054cff158e817']
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('Autotools', '20240428'),
+    ('Autotools', '20260603'),
 ]
 
 configure_cmd = "echo no configure "

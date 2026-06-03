@@ -7,8 +7,6 @@ description = """Tensors and Dynamic neural networks in Python with strong GPU a
 PyTorch is a deep learning framework that puts Python first."""
 
 toolchain = {'name': 'goolf', 'version': '2024.14'}
-toolchainopts = {'openmp': True}
-# toolchainopts = {'cstd': 'c++11'}
 
 sources = [{
     'filename': '%(name)s-%(version)s.tar.gz',
@@ -101,13 +99,13 @@ checksums = [
 osdependencies = [OS_PKG_IBVERBS_DEV]
 
 builddependencies = [
-    ('CMake', '3.29.2'),
+    ('CMake', '4.3.3'),
 #    ('hypothesis', '6.14.6'),
 ]
 
 dependencies = [
     ('Ninja', '1.12.0'),  # Required for JIT compilation of C++ extensions
-    ('Python', '3.10.14'),
+    ('Python', '3.14.5'),
     ('protobuf', '3.20.1'),
     ('protobuf-python', '3.20.1', versionsuffix),
     ('pybind11', '2.12.0',  versionsuffix),

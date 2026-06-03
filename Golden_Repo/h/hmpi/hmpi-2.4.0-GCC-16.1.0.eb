@@ -36,9 +36,9 @@ checksums = [
 ]
 
 builddependencies = [
-    ('pkgconf', '2.2.0'),
-    ('Perl', '5.38.2'),
-    ('Autotools', '20240428'),
+    ('pkgconf', '2.5.1'),
+    ('Perl', '5.42.2'),
+    ('Autotools', '20260603'),
 ]
 
 dependencies = [

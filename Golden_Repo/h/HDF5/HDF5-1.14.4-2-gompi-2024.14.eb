@@ -8,7 +8,6 @@ description = """HDF5 is a data model, library, and file format for storing and 
  and efficient I/O and for high volume and complex data."""
 
 toolchain = {'name': 'gompi', 'version': '2024.14'}
-toolchainopts = {'pic': True, 'usempi': True}
 
 github_account = 'HDFGroup'
 source_urls = ['https://github.com/HDFGroup/hdf5/releases/download/hdf5_1.14.4.2/']
@@ -29,7 +28,7 @@ postinstallcmds = ['sed -i -r "%s" %%(installdir)s/bin/%s' % (_regex, x) for x i
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('Autotools', '20240428'),
+    ('Autotools', '20260603'),
     ('M4', '1.4.20'),
 ]
 

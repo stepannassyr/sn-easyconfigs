@@ -11,12 +11,12 @@ toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('pkgconf', '2.2.0'),
+    ('pkgconf', '2.5.1'),
     ('scikit-build', '0.17.6'),
 ]
 
 dependencies = [
-    ('Python', '3.10.14'),
+    ('Python', '3.14.5'),
     ('hatchling', '1.24.2'),
     ('Rust', '1.77.2'),
     ('setuptools-rust', '1.9.0'),

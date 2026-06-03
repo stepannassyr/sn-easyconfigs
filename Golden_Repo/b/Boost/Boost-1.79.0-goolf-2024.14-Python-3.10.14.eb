@@ -8,7 +8,6 @@ description = """Boost provides free peer-reviewed portable C++ source libraries
 
 
 toolchain = {'name': 'goolf', 'version': '2024.14'}
-toolchainopts = {'pic': True, 'usempi': True}
 
 source_urls = ["https://boostorg.jfrog.io/artifactory/main/release/%(version)s/source/"]
 sources = ['%%(namelower)s_%s.tar.gz' % '_'.join(version.split('.'))]
@@ -21,7 +20,7 @@ checksums = ['273f1be93238a068aba4f9735a4a2b003019af067b9c183ed227780b8f36062c']
 dependencies = [
     ('bzip2', '1.0.8'),
     ('zlib', '2.3.3'),
-    ('Python', '3.10.14'),
+    ('Python', '3.14.5'),
     ('ICU', '71.1'),
 ]
 

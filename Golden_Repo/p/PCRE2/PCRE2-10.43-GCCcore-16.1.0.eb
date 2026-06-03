@@ -10,7 +10,6 @@ description = """
 """
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 github_account = 'PCRE2Project'
 
@@ -21,7 +20,7 @@ checksums = ['f0048e26b02bdfaf43b8cec75030a9c2fe28552bf5caa693d3ccbf4d886fa930']
 builddependencies = [('binutils', '2.46.0')]
 
 dependencies = [
-    ('CMake', '3.29.2'),
+    ('CMake', '4.3.3'),
     ('Ninja', '1.12.0'),
 ]
 

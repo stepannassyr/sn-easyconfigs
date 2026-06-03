@@ -7,7 +7,6 @@ description = """The ScaLAPACK (or Scalable LAPACK) library includes a subset of
  redesigned for distributed memory MIMD parallel computers."""
 
 toolchain = {'name': 'gompi', 'version': '2024.14'}
-toolchainopts = {'extra_fflags': '-lpthread', 'openmp': True, 'pic': True, 'usempi': True}
 
 source_urls = [homepage]
 sources = [SOURCELOWER_TGZ]
@@ -18,7 +17,7 @@ checksums = [
 ]
 
 builddependencies = [
-    ('CMake', '3.29.2'),
+    ('CMake', '4.3.3'),
 ]
 
 dependencies = [

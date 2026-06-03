@@ -21,13 +21,13 @@ dependencies = [
     ('libglvnd', '1.4.0'),
     ('libGLU', '9.0.2'),
     ('cairo', '1.17.4'),
-    ('libreadline', '8.2'),
+    ('libreadline', '8.3'),
     ('elfutils', '0.187'), # something linked against /usr/lib/libdebuginfod.so.1
     ('ncurses', '6.6'),
     ('bzip2', '1.0.8'),
-    ('XZ', '5.4.6'),
+    ('XZ', '5.8.3'),
     ('zlib', '2.3.3'),
-    ('SQLite', '3.45.3'),
+    ('SQLite', '3.53.1'),
     ('PCRE2', '10.40'),
     ('texlive', '20210324'),
     ('libgit2', '1.1.0'),
@@ -37,8 +37,8 @@ dependencies = [
     ('ImageMagick', '7.0.11-11'),
     ('Java', '11.0.23', '', True),  # Java bindings are built if Java is found, might as well provide it
     ('Tk', '8.6.12'),  # for tcltk
-    ('cURL', '8.7.1'),  # for RCurl
-    ('libxml2', '2.12.6'),  # for XML
+    ('cURL', '8.20.0'),  # for RCurl
+    ('libxml2', '2.15.3'),  # for XML
     ('GDAL', '3.2.2'),  # for rgdal
     ('CFITSIO', '4.1.0'),  # for rgdal
     ('Xerces-C++', '3.2.3'),  # for rgdal

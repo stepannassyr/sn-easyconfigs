@@ -13,7 +13,6 @@ description = """
 """
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 source_urls = ['https://github.com/%(name)s/%(name)s/releases/download/release-%(version)s-stable/']
 sources = ['%(name)s-%(version)s-stable.tar.gz']
@@ -21,7 +20,7 @@ checksums = ['92e6de1be9ec176428fd2367677e61ceffc2ee1cb119035037a27d346b0403bb']
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('pkgconf', '2.2.0'),
+    ('pkgconf', '2.5.1'),
 ]
 
 dependencies = [

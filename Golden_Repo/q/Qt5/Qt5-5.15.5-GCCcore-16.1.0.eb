@@ -8,7 +8,6 @@ description = "Qt is a comprehensive cross-platform C++ application framework."
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
 # disabling use of -ftree-vectorize is required to avoid compilation failures on some systems (e.g. Intel Skylake X)
-toolchainopts = {'vectorize': False}
 
 source_urls = [
     'https://download.qt.io/official_releases/qt/%(version_major_minor)s/%(version)s/single/',
@@ -32,7 +31,7 @@ checksums = [
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('pkgconf', '2.2.0'),
+    ('pkgconf', '2.5.1'),
     # deps for QtWebEngine
     ('Bison', '3.8.2'),
     ('flex', '2.6.4'),

@@ -9,16 +9,15 @@ homepage = 'https://highs.dev/'
 description = "HiGHS - high performance software for linear optimization. Python bindings."
 
 toolchain = {'name': 'gfbf', 'version': '2024.14'}
-toolchainopts = {'optarch': True}
 
 builddependencies = [
     ('git', '2.45.0'),
-    ('CMake', '3.29.2'),
+    ('CMake', '4.3.3'),
     ('Ninja', '1.12.0'),
     ('pybind11', '2.12.0'),
 ]
 dependencies = [
-    ('Python', '3.10.14'),
+    ('Python', '3.14.5'),
     ('zlib', '2.3.3' ),
     ('HiGHS', version),
     ('SciPy-bundle', '2024.4'),

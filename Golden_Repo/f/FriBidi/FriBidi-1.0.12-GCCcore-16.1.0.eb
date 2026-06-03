@@ -16,9 +16,9 @@ sources = [SOURCELOWER_TAR_XZ]
 checksums = ['0cd233f97fc8c67bb3ac27ce8440def5d3ffacf516765b91c2cc654498293495']
 
 builddependencies = [
-    ('Autotools', '20240428'),
+    ('Autotools', '20260603'),
     ('binutils', '2.46.0'),
-    ('pkgconf', '2.2.0'),
+    ('pkgconf', '2.5.1'),
 ]
 
 configopts = '--disable-docs'

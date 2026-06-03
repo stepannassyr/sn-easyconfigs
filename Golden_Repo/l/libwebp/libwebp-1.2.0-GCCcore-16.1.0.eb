@@ -10,7 +10,6 @@ webmasters and web developers can create smaller, richer images that
 make the web faster."""
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 source_urls = ['https://storage.googleapis.com/downloads.webmproject.org/releases/webp']
 sources = [SOURCELOWER_TAR_GZ]
@@ -18,7 +17,7 @@ checksums = ['2fc8bbde9f97f2ab403c0224fb9ca62b2e6852cbc519e91ceaa7c153ffd88a0c']
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('CMake', '3.29.2'),
+    ('CMake', '4.3.3'),
 ]
 
 dependencies = [

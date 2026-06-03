@@ -26,11 +26,11 @@ checksums = [
 ]
 
 builddependencies = [
-    ('CMake', '3.29.2'),
+    ('CMake', '4.3.3'),
 ]
 
 dependencies = [
-    ('Python', '3.10.14'),
+    ('Python', '3.14.5'),
     ('zlib', '2.3.3'),
     ('Eigen', '3.4.0'),
     ('FFmpeg4', '4.4.2'),

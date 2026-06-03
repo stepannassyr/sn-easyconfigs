@@ -7,7 +7,6 @@ description = "OpenBLAS is an optimized BLAS library based on GotoBLAS2 1.13 BSD
 toolchain = {'name': 'GCC', 'version': '16.1.0'}
 # need to build with -fno-tree-vectorize due to asm constraint bugs in OpenBLAS<0.3.6
 # cfr. https://github.com/easybuilders/easybuild-easyconfigs/issues/7180
-toolchainopts = {'vectorize': True}
 
 source_urls = [
     # order matters, trying to download the large.tgz/timing.tgz LAPACK tarballs from GitHub causes trouble

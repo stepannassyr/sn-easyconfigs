@@ -10,7 +10,6 @@ and high-performance applications
 """
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 source_urls = ['https://github.com/openucx/ucx/releases/download/v%(version)s']
 sources = ['%(namelower)s-%(version)s.tar.gz']
@@ -26,8 +25,8 @@ checksums = [
 # sources = ['%(namelower)s-%(version)s.tar.gz']
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('Autotools', '20240428'),
-    ('pkgconf', '2.2.0'),
+    ('Autotools', '20260603'),
+    ('pkgconf', '2.5.1'),
 ]
 
 osdependencies = [OS_PKG_IBVERBS_DEV]

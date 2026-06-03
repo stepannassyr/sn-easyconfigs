@@ -15,7 +15,7 @@ builddependencies = [
     ('poetry', '1.8.2'),
 ]
 dependencies = [
-    ('Python', '3.10.14'),
+    ('Python', '3.14.5'),
     ('jupyter-server', '2.14.0'),
 ]
 

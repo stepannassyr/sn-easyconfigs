@@ -12,7 +12,6 @@ provided by the Performance Monitoring Unit (PMU) of modern processors.
 
 
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-toolchainopts = {'pic': True}
 
 sources = [{
     'filename': '%(name)s-%(version)s.tar.gz',

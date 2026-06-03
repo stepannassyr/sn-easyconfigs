@@ -21,7 +21,6 @@ description = """
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
 # need to build with -fno-tree-vectorize to avoid segfaulting lstopo on Intel Skylake
 # cfr. https://github.com/open-mpi/hwloc/issues/315
-toolchainopts = {'vectorize': False}
 
 source_urls = ['https://www.open-mpi.org/software/hwloc/v%(version_major_minor)s/downloads/']
 sources = [SOURCE_TAR_GZ]
@@ -33,7 +32,7 @@ builddependencies = [
 
 dependencies = [
     ('numactl', '2.0.18'),
-    ('libxml2', '2.12.6'),
+    ('libxml2', '2.15.3'),
     ('X11', '20240428'), # For libpciaccess
 ]
 

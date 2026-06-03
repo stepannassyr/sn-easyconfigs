@@ -22,8 +22,8 @@ sources = ['v%(version)s.tar.gz']
 checksums = ['1fac5fad3aed9f0a83026c19f438a33f9807d69990284e452b646b44a95fe72b']
 
 builddependencies = [
-    ('Autotools', '20240428'),
-    ('pkgconf', '2.2.0'),
+    ('Autotools', '20260603'),
+    ('pkgconf', '2.5.1'),
 ]
 
 preconfigopts = './autogen.sh && '

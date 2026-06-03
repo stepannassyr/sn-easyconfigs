@@ -17,8 +17,8 @@ checksums = [
     '1135f664be7355427b91025075562805cdc6cc730d3173f83533b2c5dcc2f308',  # 0.9.0.tar.gz
 ]
 builddependencies = [
-    ('Python', '3.10.14'),
-    ('Perl', '5.38.2'),
+    ('Python', '3.14.5'),
+    ('Perl', '5.42.2'),
 ]
 
 configopts = '--enable-cblas --enable-threading=openmp --enable-shared CC="$CC" auto'

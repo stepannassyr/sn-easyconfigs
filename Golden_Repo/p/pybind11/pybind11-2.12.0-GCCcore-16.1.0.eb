@@ -14,13 +14,13 @@ checksums = ['bf8f242abd1abcd375d516a7067490fb71abd79519a282d22b6e4d19282185a7']
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('CMake', '3.29.2'),
+    ('CMake', '4.3.3'),
     ('Ninja', '1.12.0'),
     ('Eigen', '3.4.0'),
     ('Catch2', '3.5.4'),
     ('Python-bundle-PyPI', '2024.4'),
 ]
-dependencies = [('Python', '3.10.14')]
+dependencies = [('Python', '3.14.5')]
 
 configopts=" -DCMAKE_SHARED_LINKER_FLAGS=\"-pthread\" -DPYTHON_EXECUTABLE=$EBROOTPYTHON/bin/python "
 

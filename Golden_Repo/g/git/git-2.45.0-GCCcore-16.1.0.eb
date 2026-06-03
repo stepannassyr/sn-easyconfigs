@@ -31,14 +31,14 @@ checksums = ['bc67d69af994e344091b61139b60501dbbf7e7aac6a8a50e0ac95a22503b5d1c']
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('Autotools', '20240428'),
+    ('Autotools', '20260603'),
 ]
 
 dependencies = [
-    ('cURL', '8.7.1'),
+    ('cURL', '8.20.0'),
     ('expat', '2.6.2'),
-    ('gettext', '0.22.5'),
-    ('Perl', '5.38.2'),
+    ('gettext', '1.0'),
+    ('Perl', '5.42.2'),
 ]
 
 preconfigopts = 'make configure && '
