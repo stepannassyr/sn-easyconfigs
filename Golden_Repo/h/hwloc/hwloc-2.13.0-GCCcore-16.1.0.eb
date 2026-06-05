@@ -1,10 +1,9 @@
-# This file is part of JSC's public easybuild repository (https://github.com/easybuilders/jsc)
 easyblock = 'ConfigureMake'
 
 name = 'hwloc'
-version = '2.9.3'
+version = '2.13.0'
 
-homepage = 'http://www.open-mpi.org/projects/hwloc/'
+homepage = 'https://www.open-mpi.org/projects/hwloc/'
 
 description = """
  The Portable Hardware Locality (hwloc) software package provides a portable
@@ -17,32 +16,37 @@ description = """
  hardware so as to exploit it accordingly and efficiently.
 """
 
-
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
-# need to build with -fno-tree-vectorize to avoid segfaulting lstopo on Intel Skylake
-# cfr. https://github.com/open-mpi/hwloc/issues/315
 
 source_urls = ['https://www.open-mpi.org/software/hwloc/v%(version_major_minor)s/downloads/']
 sources = [SOURCE_TAR_GZ]
-checksums = ['5985db3a30bbe51234c2cd26ebe4ae9b4c3352ab788b1a464c40c0483bf4de59']
+checksums = ['1514a5253f0a5c23bc006d3bdd30a6f6125c9a8dc9b5fa4984913d1fff45315d']
 
 builddependencies = [
     ('binutils', '2.46.0'),
+    ('pkgconf', '2.5.1'),
 ]
 
 dependencies = [
-    ('numactl', '2.0.18'),
+    ('numactl', '2.0.19'),
     ('libxml2', '2.15.3'),
-    ('X11', '20240428'), # For libpciaccess
+    ('libpciaccess', '0.19'),
 ]
 
-configopts = "--enable-libnuma=$EBROOTNUMACTL "
-configopts += "--disable-cairo --disable-opencl --disable-cuda --disable-nvml --disable-gl --disable-libudev "
-configopts += "--enable-static "
+configopts = ' '.join([
+    '--enable-plugins',
+    '--disable-cairo',
+    '--disable-opencl',
+    '--disable-cuda',
+    '--disable-nvml',
+    '--disable-rsmi',
+    '--disable-levelzero',
+    '--disable-gl',
+    '--disable-libudev',
+])
 
 sanity_check_paths = {
-    'files': ['bin/lstopo', 'include/hwloc/linux.h',
-              'lib/libhwloc.%s' % SHLIB_EXT],
+    'files': ['bin/lstopo', 'include/hwloc/linux.h', f'lib/libhwloc.{SHLIB_EXT}'],
     'dirs': ['share/man/man3'],
 }
 sanity_check_commands = ['lstopo']

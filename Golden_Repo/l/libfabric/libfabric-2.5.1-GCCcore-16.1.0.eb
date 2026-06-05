@@ -1,7 +1,7 @@
 easyblock = 'ConfigureMake'
 
 name = 'libfabric'
-version = '1.21.0'
+version = '2.5.1'
 
 homepage = 'https://ofiwg.github.io/libfabric/'
 description = """
@@ -13,17 +13,11 @@ often integrated directly into libfabric.
 
 # The psm3 provider (enabled by default) requires an AVX capable system to run
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
+toolchainopts = {'pic': True}
 
 source_urls = ['https://github.com/ofiwg/libfabric/releases/download/v%(version)s']
 sources = [SOURCE_TAR_BZ2]
-patches = [
-    '%(name)s-1.21.0_disable-psm3-avx-config.patch',
-]
-checksums = [
-    {'libfabric-1.21.0.tar.bz2': '0c1b7b830d9147f661e5d7f359250b85b5a9885c330464cd3b5e5d35b86551c7'},
-    {'libfabric-1.21.0_disable-psm3-avx-config.patch':
-     '03ade435286d962bf90c4c356bd13c40a939b1800451eb091eaa4d043dbf4a14'},
-]
+checksums = ['ac34788a52b3e4a3a1ef712ec29bc4261c63dfbd9e5e4d6e202a0c3687be368d']
 
 builddependencies = [
     ('binutils', '2.46.0'),
@@ -32,7 +26,11 @@ builddependencies = [
 ]
 
 dependencies = [
-    ('numactl', '2.0.18'),
+    ('numactl', '2.0.19'),
+    # PSM2 dependency for libfabric should be used on Omnipath systems,
+    # but that PSM2 has CUDA as dependency so it's commented out by default;
+    # PSM2 only compiles on x86_64
+    # ('PSM2', {'arch=x86_64': '12.0.1', 'arch=*': False}),
 ]
 
 osdependencies = [OS_PKG_IBVERBS_DEV]
@@ -47,6 +45,11 @@ configopts = "--disable-sockets "
 # If you want to enable this provider you need to uncomment the following line:
 # osdependencies.append(('libnl3-devel', 'libnl3-dev'))
 configopts += "--disable-usnic "
+
+# Disable XPMEM to avoid a system library being picked up
+# This leads to rpaths to e.g. /lib64 being added binaries linked against libfabric
+# potentially picking up system libraries instead of EasyBuild provided ones at runtime
+configopts += "--disable-xpmem "
 
 buildopts = "V=1"
 

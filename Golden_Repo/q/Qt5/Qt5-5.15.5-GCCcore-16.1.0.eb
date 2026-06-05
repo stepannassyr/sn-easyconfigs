@@ -36,7 +36,7 @@ builddependencies = [
     ('Bison', '3.8.2'),
     ('flex', '2.6.4'),
     ('gperf', '3.1'),
-    ('Ninja', '1.12.0'),
+    ('Ninja', '1.13.1'),
     # Qt5WebEngine has build dependency on Python 2
     ('Python2', '2.7.18'),
     ('re2c', '3.0'),

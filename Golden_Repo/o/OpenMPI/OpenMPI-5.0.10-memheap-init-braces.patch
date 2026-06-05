@@ -1,0 +1,15 @@
+diff -urN '--exclude=*.o' '--exclude=*.lo' '--exclude=*.la' '--exclude=.deps' '--exclude=.libs' '--exclude=Makefile' '--exclude=config.status' '--exclude=config.log' '--exclude=libtool' '--exclude=autom4te.cache' openmpi-5.0.10/oshmem/mca/memheap/base/memheap_base_frame.c openmpi-5.0.10-patched/oshmem/mca/memheap/base/memheap_base_frame.c
+--- openmpi-5.0.10/oshmem/mca/memheap/base/memheap_base_frame.c 2026-02-23 21:21:11.043280469 +0100
++++ openmpi-5.0.10-patched/oshmem/mca/memheap/base/memheap_base_frame.c 2026-06-05 10:30:13.684053636 +0200
+@@ -33,9 +33,9 @@
+
+ int mca_memheap_base_output = -1;
+ int mca_memheap_base_key_exchange = 1;
+-opal_list_t mca_memheap_base_components_opened = {{0}};
++opal_list_t mca_memheap_base_components_opened = {0};
+ int mca_memheap_base_already_opened = 0;
+-mca_memheap_map_t mca_memheap_base_map = {{{{0}}}};
++mca_memheap_map_t mca_memheap_base_map = {0};
+ int mca_memheap_num_segments_warn = 32;
+
+ static int mca_memheap_base_register(mca_base_register_flag_t flags)

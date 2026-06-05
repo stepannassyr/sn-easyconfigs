@@ -1,7 +1,7 @@
 easyblock = 'MesonNinja'
 
 name = 'libpciaccess'
-version = '0.18.1'
+version = '0.19'
 
 homepage = 'https://cgit.freedesktop.org/xorg/lib/libpciaccess/'
 description = """Generic PCI access library."""
@@ -10,13 +10,13 @@ toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
 
 source_urls = ['https://www.x.org/releases/individual/lib/']
 sources = [SOURCE_TAR_XZ]
-checksums = ['4af43444b38adb5545d0ed1c2ce46d9608cc47b31c2387fc5181656765a6fa76']
+checksums = ['0fa873170754ffe66c0f0d1bf4648c27c23f243840584b1c5242396e2c5f5bcd']
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('Ninja', '1.12.0'),
-    ('Meson', '1.4.0'),
-    ('xorg-macros', '1.20.1'),
+    ('Ninja', '1.13.1'),
+    ('Meson', '1.11.1'),
+    ('xorg-macros', '1.20.2'),
 ]
 
 sanity_check_paths = {

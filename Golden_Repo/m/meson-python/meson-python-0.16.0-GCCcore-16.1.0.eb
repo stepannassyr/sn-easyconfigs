@@ -15,7 +15,7 @@ builddependencies = [
 dependencies = [
     ('Python', '3.14.5'),
     ('Python-bundle-PyPI', '2024.4'),  # provides 'packaging'
-    ('Meson', '1.4.0'),
+    ('Meson', '1.11.1'),
 ]
 
 use_pip = True

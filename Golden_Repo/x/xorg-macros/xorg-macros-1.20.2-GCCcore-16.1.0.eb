@@ -1,7 +1,7 @@
 easyblock = 'ConfigureMake'
 
 name = 'xorg-macros'
-version = '1.20.1'
+version = '1.20.2'
 
 homepage = 'https://gitlab.freedesktop.org/xorg/util/macros'
 description = """X.org macros utilities."""
@@ -10,7 +10,7 @@ toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
 
 source_urls = ['https://gitlab.freedesktop.org/xorg/util/macros/-/archive/util-macros-%(version)s']
 sources = ['macros-util-macros-%(version)s.tar.gz']
-checksums = ['95c4331a2a7f4882374b9bbc845e522a4f1c77d95f495176300bf91d905c9b60']
+checksums = ['beac7e00e5996bd0c9d9bd8cf62704583b22dbe8613bd768626b95fcac955744']
 
 builddependencies = [
     ('binutils', '2.46.0'),

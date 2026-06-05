@@ -1,7 +1,7 @@
 easyblock = 'ConfigureMake'
 
 name = 'groff'
-version = '1.23.0'
+version = '1.24.1'
 
 homepage = 'https://www.gnu.org/software/groff'
 description = """Groff (GNU troff) is a typesetting system that reads plain text mixed with formatting commands
@@ -11,7 +11,7 @@ toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
 
 source_urls = ['https://ftp.gnu.org/gnu/groff']
 sources = [SOURCE_TAR_GZ]
-checksums = ['6b9757f592b7518b4902eb6af7e54570bdccba37a871fddb2d30ae3863511c13']
+checksums = ['74e2819795b6aff431aeac983d63a9c8968eeaba2a2eba7df8ba4c7b41e7cfd8']
 
 builddependencies = [
     ('binutils', '2.46.0'),

@@ -21,8 +21,8 @@ builddependencies = [
     ('pkgconf', '2.5.1'),
     ('cairo', '1.17.4'),
     ('Perl', '5.42.2'),
-    ('Meson', '1.4.0', '-Python-3.14.5'),
-    ('Ninja', '1.12.0'),
+    ('Meson', '1.11.1', '-Python-3.14.5'),
+    ('Ninja', '1.13.1'),
 ]
 dependencies = [
     ('ATK', '2.38.0'),

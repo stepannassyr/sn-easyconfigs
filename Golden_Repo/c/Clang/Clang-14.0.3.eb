@@ -54,7 +54,7 @@ builddependencies = [
 #    ('Python', local_pyver,'',('GCCcore',local_gccver)),
 #    ('libxml2', '2.15.3','',('GCCcore',local_gccver)),
 #    ('GMP', '6.3.0','',('GCCcore',local_gccver)),
-#    ('hwloc', '2.9.3','',('GCCcore',local_gccver)),
+#    ('hwloc', '2.13.0','',('GCCcore',local_gccver)),
 #    ('Z3', '4.8.10','',('GCCcore',local_gccver)),
 ]
 

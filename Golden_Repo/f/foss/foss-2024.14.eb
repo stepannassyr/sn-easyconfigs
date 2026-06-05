@@ -18,7 +18,7 @@ local_comp_mpi_tc = ('gompi', version)
 # because of toolchain preparation functions
 dependencies = [
     ('GCC', local_gccver),
-    ('OpenMPI', '5.0.3', '', ('GCC', local_gccver)),
+    ('OpenMPI', '5.0.10', '', ('GCC', local_gccver)),
     ('FlexiBLAS', '3.4.2', '', ('GCC', local_gccver)),
     ('FFTW', '3.3.10', '', ('GCC', local_gccver)),
     ('FFTW.MPI', '3.3.10', '', local_comp_mpi_tc),

@@ -36,7 +36,7 @@ builddependencies = [
 
 dependencies = [
     ('cURL', '8.20.0'),
-    ('expat', '2.6.2'),
+    ('expat', '2.8.1'),
     ('gettext', '1.0'),
     ('Perl', '5.42.2'),
 ]

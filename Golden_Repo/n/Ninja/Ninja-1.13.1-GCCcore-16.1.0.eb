@@ -2,7 +2,7 @@
 easyblock = 'CmdCp'
 
 name = 'Ninja'
-version = '1.10.2'
+version = '1.13.1'
 
 homepage = 'https://ninja-build.org/'
 description = "Ninja is a small build system with a focus on speed."
@@ -12,7 +12,7 @@ toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
 
 source_urls = ['https://github.com/ninja-build/ninja/archive/']
 sources = ['v%(version)s.tar.gz']
-checksums = ['ce35865411f0490368a8fc383f29071de6690cbadc27704734978221f25e2bed']
+checksums = ['f0055ad0369bf2e372955ba55128d000cfcc21777057806015b45e4accbebf23']
 
 builddependencies = [
     ('Python', '3.14.5'),

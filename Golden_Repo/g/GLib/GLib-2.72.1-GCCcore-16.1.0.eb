@@ -17,9 +17,9 @@ checksums = ['c07e57147b254cef92ce80a0378dc0c02a4358e7de4702e9f403069781095fe2']
 builddependencies = [
     ('binutils', '2.46.0'),
     ('Python', '3.14.5'),
-    ('Meson', '1.4.0', '-Python-%s' % '3.10.4'),
+    ('Meson', '1.11.1', '-Python-%s' % '3.10.4'),
     ('CMake', '4.3.3'),
-    ('Ninja', '1.12.0'),
+    ('Ninja', '1.13.1'),
 ]
 
 dependencies = [

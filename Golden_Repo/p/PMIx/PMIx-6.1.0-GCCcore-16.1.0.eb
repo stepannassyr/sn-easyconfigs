@@ -1,7 +1,7 @@
 easyblock = 'ConfigureMake'
 
 name = 'PMIx'
-version = '5.0.2'
+version = '6.1.0'
 
 homepage = 'https://pmix.org/'
 description = """Process Management for Exascale Environments
@@ -20,14 +20,14 @@ toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
 
 source_urls = ['https://github.com/openpmix/openpmix/releases/download/v%(version)s']
 sources = ['%(namelower)s-%(version)s.tar.bz2']
-checksums = ['28227ff2ba925da2c3fece44502f23a91446017de0f5a58f5cea9370c514b83c']
+checksums = ['bb9021c8e100a376f5070ecca727f83a29b5f652dfe381793b88daa79a3b98a2']
 
 builddependencies = [('binutils', '2.46.0')]
 
 dependencies = [
     ('libevent', '2.1.12'),
     ('zlib', '2.3.3'),
-    ('hwloc', '2.9.3'),
+    ('hwloc', '2.13.0'),
 ]
 
 configopts = ' --with-libevent=$EBROOTLIBEVENT --with-zlib=$EBROOTZLIB'

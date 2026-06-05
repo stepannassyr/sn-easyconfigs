@@ -2,7 +2,7 @@
 easyblock = 'ConfigureMake'
 
 name = 'numactl'
-version = '2.0.18'
+version = '2.0.19'
 
 homepage = 'http://oss.sgi.com/projects/libnuma/'
 description = """The numactl program allows you to run your application program on specific cpu's and memory nodes.
@@ -15,7 +15,7 @@ toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
 
 source_urls = ['https://github.com/numactl/numactl/archive/']
 sources = ['v%(version)s.tar.gz']
-checksums = ['8cd6c13f3096e9c2293c1d732f56e2aa37a7ada1a98deed3fac7bd6da1aaaaf6']
+checksums = ['8b84ffdebfa0d730fb2fc71bb7ec96bb2d38bf76fb67246fde416a68e04125e4']
 
 builddependencies = [
     ('binutils', '2.46.0'),

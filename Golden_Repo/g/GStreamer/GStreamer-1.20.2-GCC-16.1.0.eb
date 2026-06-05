@@ -16,8 +16,8 @@ sources = [SOURCELOWER_TAR_XZ]
 checksums = ['df24e8792691a02dfe003b3833a51f1dbc6c3331ae625d143b17da939ceb5e0a']
 
 builddependencies = [
-    ('Meson', '1.4.0', '-Python-3.14.5'),
-    ('Ninja', '1.12.0'),
+    ('Meson', '1.11.1', '-Python-3.14.5'),
+    ('Ninja', '1.13.1'),
     ('Bison', '3.8.2'),
     ('flex', '2.6.4'),
     ('GObject-Introspection', '1.72.0'),

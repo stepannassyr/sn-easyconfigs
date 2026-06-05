@@ -41,7 +41,7 @@ osdependencies = [OS_PKG_IBVERBS_DEV]
 
 dependencies = [
     ('zlib', '2.3.3'),
-    ('numactl', '2.0.18'),
+    ('numactl', '2.0.19'),
 ]
 
 preconfigopts = "./autogen.sh && "

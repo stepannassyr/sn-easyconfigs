@@ -43,10 +43,10 @@ builddependencies = [
 
 dependencies = [
     ('zlib', '2.3.3'),
-    ('hwloc', '2.9.3'),
+    ('hwloc', '2.13.0'),
     ('libevent', '2.1.12'),
     ('hucx', version),
-    ('libfabric', '1.21.0'),
+    ('libfabric', '2.5.1'),
     ('PMIx', '4.1.0'),
     ('xucg', version),
 ]
