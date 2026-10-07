@@ -8,7 +8,7 @@ the number of other easyconfigs that reference it, via a dependency tuple such
 as ('XZ', '5.8.4') or a toolchain dict, to help decide whether it can be
 removed. Values built from literals, top-level variables, +, % and f-strings
 are worked out; EasyBuild templates such as %(pyver)s are not, so treat that
-number as a hint. Requires Python 3.8+.
+number as a hint. Works with Python 3.6 and newer.
 """
 import argparse
 import ast
@@ -18,9 +18,12 @@ import warnings
 from collections import defaultdict
 from pathlib import Path
 
-# Fallbacks for easyconfigs that are not valid Python syntax
+# Fallbacks for easyconfigs the AST route can't handle
 NAME_VERSION_RE = re.compile(r"""^(name|version)\s*=\s*['"]([^'"]+)['"]""", re.M)
 DEP_RE = re.compile(r"""\(\s*['"]([^'"\s]+)['"]\s*,\s*['"]([^'"\s]+)['"]""")
+
+# Python 3.8+ parses literals as Constant; 3.6/3.7 use Str and Num nodes
+LITERAL_ATTR = {'Constant': 'value', 'Str': 's', 'Num': 'n'}
 
 
 def version_key(version):
@@ -28,23 +31,31 @@ def version_key(version):
     return [int(part) if i % 2 else part for i, part in enumerate(re.split(r'(\d+)', version))]
 
 
+def literal(node):
+    """Value of a string/number literal node on any Python 3 version, else None."""
+    attr = LITERAL_ATTR.get(type(node).__name__)
+    value = getattr(node, attr, None) if attr else None
+    return value if isinstance(value, (str, int, float)) else None
+
+
 def parse_easyconfig(text):
     """Return (name, version, set of (name, version) pairs this easyconfig references)."""
+    fallback = dict(NAME_VERSION_RE.findall(text))
     try:
         with warnings.catch_warnings():
             warnings.simplefilter('ignore')  # e.g. invalid escape sequences in shell snippets
             tree = ast.parse(text)
     except (SyntaxError, ValueError):
-        fields = dict(NAME_VERSION_RE.findall(text))
-        return fields.get('name'), fields.get('version'), set(DEP_RE.findall(text))
+        return fallback.get('name'), fallback.get('version'), set(DEP_RE.findall(text))
 
     values = {}  # top-level variables: name, version, local_*, ... (None if not evaluable)
 
     def resolve(node):
         """Evaluate literals, known variables, tuples, +, % and f-strings; None if not possible."""
         try:
-            if isinstance(node, ast.Constant) and isinstance(node.value, (str, int, float)):
-                return node.value
+            value = literal(node)
+            if value is not None:
+                return value
             if isinstance(node, ast.Name):
                 return values.get(node.id)
             if isinstance(node, ast.Tuple):
@@ -85,8 +96,8 @@ def parse_easyconfig(text):
         if all(isinstance(x, str) for x in ref):
             refs.add(ref)
     name, version = values.get('name'), values.get('version')
-    return (name if isinstance(name, str) else None,
-            version if isinstance(version, str) else None, refs)
+    return (name if isinstance(name, str) else fallback.get('name'),
+            version if isinstance(version, str) else fallback.get('version'), refs)
 
 
 def main():
