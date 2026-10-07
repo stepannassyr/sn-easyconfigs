@@ -19,7 +19,7 @@ builddependencies = [
 ]
 dependencies = [
     ('Python', '3.14.5'),
-    ('cURL', '8.20.0'),
+    ('cURL', '8.22.0'),
 ]
 
 download_dep_fail = True

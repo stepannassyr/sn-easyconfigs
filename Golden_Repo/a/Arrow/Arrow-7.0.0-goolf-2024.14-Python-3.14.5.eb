@@ -16,7 +16,7 @@ sources = ['apache-arrow-%(version)s.tar.gz']
 checksums = ['e8f49b149a15ecef4e40fcfab1b87c113c6b1ee186005c169e5cdf95d31a99de']
 
 builddependencies = [
-    ('CMake', '4.3.3'),
+    ('CMake', '4.4.4'),
     ('Ninja', '1.13.1'),
     ('Autotools', '20260603'),
     ('flex', '2.6.4'),

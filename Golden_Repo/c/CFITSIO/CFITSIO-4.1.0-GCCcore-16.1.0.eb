@@ -20,7 +20,7 @@ checksums = [
 ]
 
 # curl for HTTPs support
-dependencies = [('cURL', '8.20.0')]
+dependencies = [('cURL', '8.22.0')]
 
 builddependencies = [('binutils', '2.46.0')]
 

@@ -23,7 +23,7 @@ configopts = " -DTBB_STRICT=OFF "
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('CMake', '4.3.3')
+    ('CMake', '4.4.4')
 ]
 sanity_check_paths = {
     'files': ['include/oneapi/tbb.h', 'include/tbb/tbb.h', 'lib64/libtbbmalloc.%s' % SHLIB_EXT, 'lib/libtbb.%s' % SHLIB_EXT],

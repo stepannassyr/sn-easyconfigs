@@ -24,7 +24,7 @@ dependencies = [
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('CMake', '4.3.3'),
+    ('CMake', '4.4.4'),
     ('Ninja', '1.13.1'),
 ]
 

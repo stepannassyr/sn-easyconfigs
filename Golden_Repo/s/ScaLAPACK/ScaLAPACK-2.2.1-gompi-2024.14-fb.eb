@@ -17,7 +17,7 @@ checksums = [
 ]
 
 builddependencies = [
-    ('CMake', '4.3.3'),
+    ('CMake', '4.4.4'),
 ]
 
 dependencies = [

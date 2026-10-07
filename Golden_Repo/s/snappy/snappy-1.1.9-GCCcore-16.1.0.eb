@@ -19,7 +19,7 @@ checksums = ['75c1fbb3d618dd3a0483bff0e26d0a92b495bbe5059c8b4f1c962b478b6e06e7']
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('CMake', '4.3.3'),
+    ('CMake', '4.4.4'),
 ]
 
 configopts = '-DSNAPPY_BUILD_TESTS=OFF -DSNAPPY_BUILD_BENCHMARKS=OFF '

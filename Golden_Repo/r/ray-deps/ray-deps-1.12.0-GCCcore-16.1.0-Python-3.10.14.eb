@@ -14,7 +14,7 @@ description = "Python packages needed by ray-project."
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
 
 builddependencies = [
-   ('CMake', '4.3.3'),
+   ('CMake', '4.4.4'),
    ('binutils', '2.46.0'),
 ]
 

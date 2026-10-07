@@ -11,7 +11,7 @@ toolchain = {'name': 'GCC', 'version': '16.1.0'}
 local_extra_flags = "-fstack-protector-strong -fstack-clash-protection"
 
 builddependencies = [
-    ('CMake', '4.3.3'),
+    ('CMake', '4.4.4'),
     ('Python', '3.14.5'),  # required for running the tests
     ('BLIS', '0.9.0'),
 ]

@@ -20,7 +20,7 @@ sources = ["llvm-%(version)s.src.tar.xz"]
 checksums = ['60aca410cae2b92665c0aa769bcd11ed17030b9ecd76115138c97d94a27a992f']
 
 builddependencies = [
-    ('CMake', '4.3.3'),
+    ('CMake', '4.4.4'),
     ('binutils', '2.46.0'),
     ('Python', '3.14.5'),
 ]

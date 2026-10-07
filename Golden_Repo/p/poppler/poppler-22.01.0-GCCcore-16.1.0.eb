@@ -9,7 +9,7 @@ description = "Poppler is a PDF rendering library"
 toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
 
 builddependencies = [
-    ('CMake', '4.3.3'),
+    ('CMake', '4.4.4'),
     ('pkgconf', '2.5.1'),
     ('Python', '3.14.5'),
 ]

@@ -16,7 +16,7 @@ source_urls = [GITHUB_LOWER_SOURCE]
 sources = ['v%(version)s.tar.gz']
 
 builddependencies = [
-    ('CMake', '4.3.3'),
+    ('CMake', '4.4.4'),
     ('Ninja', '1.13.1'),
     ('binutils', '2.46.0'),
     ('Autotools', '20260603'),

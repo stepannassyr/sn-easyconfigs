@@ -20,13 +20,13 @@ checksums = [
 
 builddependencies = [
     ('Autotools', '20260603'),
-    ('CMake', '4.3.3'),
+    ('CMake', '4.4.4'),
     ('Doxygen', '1.17.0'),
 ]
 
 dependencies = [
     ('HDF5', '1.14.4-2'),
-    ('cURL', '8.20.0'),
+    ('cURL', '8.22.0'),
     ('Szip', '2.1.1'),
     ('zstd', '1.5.7'),
     ('bzip2', '1.0.8'),

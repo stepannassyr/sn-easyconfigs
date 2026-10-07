@@ -49,7 +49,7 @@ builddependencies = [
     ('libxml2', '2.15.3', '-Python-%s' % local_pyver),
     ('Meson', '1.11.1', '-Python-%s' % local_pyver),
     ('Ninja', '1.13.1'),
-    ('CMake', '4.3.3'),
+    ('CMake', '4.4.4'),
 ]
 
 dependencies = [

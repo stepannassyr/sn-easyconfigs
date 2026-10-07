@@ -21,7 +21,7 @@ checksums = ['e70a3335cacacbba0b3a20ec6fecd6783932288ebc8163ad74bcc9606477cae8']
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('CMake', '4.3.3'),
+    ('CMake', '4.4.4'),
 ]
 
 start_dir = 'source'

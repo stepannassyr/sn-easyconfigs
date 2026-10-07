@@ -12,7 +12,7 @@ toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
 
 builddependencies = [
     ('git', '2.45.0'),
-    ('CMake', '4.3.3'),
+    ('CMake', '4.4.4'),
     ('Ninja', '1.13.1'),
 #    ('pybind11', '2.12.0'),
 ]

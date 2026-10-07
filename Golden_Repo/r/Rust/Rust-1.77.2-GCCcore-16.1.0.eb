@@ -17,7 +17,7 @@ checksums = [
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('CMake', '4.3.3'),
+    ('CMake', '4.4.4'),
     ('Python', '3.14.5'),
     ('Ninja', '1.13.1'),
     ('pkgconf', '2.5.1'),

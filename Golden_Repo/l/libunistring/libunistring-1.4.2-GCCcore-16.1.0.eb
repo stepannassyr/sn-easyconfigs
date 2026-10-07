@@ -13,7 +13,7 @@ toolchainopts = {'pic': True}
 
 source_urls = [GNU_SOURCE]
 sources = [SOURCELOWER_TAR_XZ]
-checksums = ['67d88430892527861903788868c77802a217b0959990f7449f2976126a307763']
+checksums = ['5b46e74377ed7409c5b75e7a96f95377b095623b689d8522620927964a41499c']
 
 builddependencies = [
     ('binutils', '2.46.0'),

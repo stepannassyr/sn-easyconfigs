@@ -15,7 +15,7 @@ checksums = [('d1b65ef74615a1e539d87a0e6662f04baf3a2316706b4e2e686da3193b26b20f'
               '3b0523924579cf494cafc6fea92945257f35692b004217d3dfd3ea7ca780e8dc')]
 
 builddependencies = [
-    ('CMake', '4.3.3'),
+    ('CMake', '4.4.4'),
     ('Perl', '5.42.2'),
 ]
 

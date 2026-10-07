@@ -23,7 +23,7 @@ builddependencies = [
 dependencies = [
     ('zlib', '2.3.3'),
     ('gzip', '1.14'),
-    ('XZ', '5.8.3'),
+    ('XZ', '5.8.4'),
     ('lz4', '1.10.0'),
 ]
 

@@ -1,0 +1,32 @@
+easyblock = 'ConfigureMake'
+
+name = 'libpsl'
+version = '0.23.3'
+
+homepage = 'https://rockdaboot.github.io/libpsl'
+description = "C library for the Public Suffix List"
+
+toolchain = {'name': 'GCCcore', 'version': '16.1.0'}
+
+source_urls = ['https://github.com/rockdaboot/libpsl/releases/download/%(version)s']
+sources = [SOURCELOWER_TAR_GZ]
+checksums = ['93941f85a1e7bd593fa94f299233cb5dfc91cd144fd9a78a6ceb75001c5b03be']
+
+builddependencies = [
+    ('binutils', '2.46.0'),
+    ('Python', '3.14.5'),
+]
+
+dependencies = [
+    ('libidn2', '2.3.8'),
+    ('libunistring', '1.4.2'),
+]
+
+sanity_check_commands = [('psl --version')]
+
+sanity_check_paths = {
+    'files': ['bin/psl', 'lib/libpsl.a'],
+    'dirs': []
+}
+
+moduleclass = 'lib'

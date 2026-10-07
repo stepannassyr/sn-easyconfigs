@@ -22,7 +22,7 @@ sources = ['v%(version)s.tar.gz']
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('CMake', '4.3.3')
+    ('CMake', '4.4.4')
 ]
 
 sanity_check_paths = {

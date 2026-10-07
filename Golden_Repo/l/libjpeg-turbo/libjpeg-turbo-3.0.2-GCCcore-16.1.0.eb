@@ -22,7 +22,7 @@ sources = ['%(version)s.tar.gz']
 checksums = ['29f2197345aafe1dcaadc8b055e4cbec9f35aad2a318d61ea081f835af2eebe9']
 
 builddependencies = [
-    ('CMake', '4.3.3'),
+    ('CMake', '4.4.4'),
     ('binutils', '2.46.0'),
 ]
 

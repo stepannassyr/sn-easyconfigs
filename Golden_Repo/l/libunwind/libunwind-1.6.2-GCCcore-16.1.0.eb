@@ -24,7 +24,7 @@ builddependencies = [
 ]
 
 dependencies = [
-    ('XZ', '5.8.3')
+    ('XZ', '5.8.4')
 ]
 
 configopts = 'LDFLAGS="$LDFLAGS -Wl,-fuse-ld=bfd" CFLAGS="$CFLAGS -fcommon" '

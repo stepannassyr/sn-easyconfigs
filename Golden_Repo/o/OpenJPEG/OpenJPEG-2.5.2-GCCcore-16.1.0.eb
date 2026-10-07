@@ -20,7 +20,7 @@ separate_build_dir = True
 
 builddependencies = [
     ('binutils', '2.46.0'),
-    ('CMake', '4.3.3')
+    ('CMake', '4.4.4')
 ]
 
 # for running the binary of openjpeg like opj_compress you need the libraries like zlib etc.

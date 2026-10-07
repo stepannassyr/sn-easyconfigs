@@ -12,7 +12,7 @@ dependencies = [
     ('Python', '3.14.5'),
     ('SciPy-bundle', '2024.4'),
     ('netCDF', '4.9.2'),
-    ('cURL', '8.20.0'),
+    ('cURL', '8.22.0'),
     ('mpi4py', '3.1.6'),
 ]
 

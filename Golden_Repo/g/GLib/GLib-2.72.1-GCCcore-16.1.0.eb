@@ -18,7 +18,7 @@ builddependencies = [
     ('binutils', '2.46.0'),
     ('Python', '3.14.5'),
     ('Meson', '1.11.1', '-Python-%s' % '3.10.4'),
-    ('CMake', '4.3.3'),
+    ('CMake', '4.4.4'),
     ('Ninja', '1.13.1'),
 ]
 

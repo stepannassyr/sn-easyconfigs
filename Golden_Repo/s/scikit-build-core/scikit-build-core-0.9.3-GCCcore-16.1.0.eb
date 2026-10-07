@@ -18,7 +18,7 @@ builddependencies = [
 dependencies = [
     ('Python', '3.14.5'),
     ('Python-bundle-PyPI', '2024.4'),
-    ('CMake', '4.3.3'),
+    ('CMake', '4.4.4'),
 ]
 
 use_pip = True

@@ -31,7 +31,7 @@ dependencies = [
     ('libjpeg-turbo', '3.0.2'),
     ('LibTIFF', '4.6.0'),
     ('libxml2', '2.15.3'),
-    ('XZ', '5.8.3'),
+    ('XZ', '5.8.4'),
     ('zlib', '2.3.3'),
     ('Ghostscript', '9.54.0'),
 ]
