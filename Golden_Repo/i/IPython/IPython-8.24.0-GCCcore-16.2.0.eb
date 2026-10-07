@@ -1,0 +1,80 @@
+easyblock = 'PythonBundle'
+
+name = 'IPython'
+version = '8.24.0'
+
+homepage = 'https://ipython.org/index.html'
+description = """IPython provides a rich architecture for interactive computing with:
+ Powerful interactive shells (terminal and Qt-based).
+ A browser-based notebook with support for code, text, mathematical expressions, inline plots and other rich media.
+ Support for interactive data visualization and use of GUI toolkits.
+ Flexible, embeddable interpreters to load into your own projects.
+ Easy to use, high performance tools for parallel computing."""
+
+toolchain = {'name': 'GCCcore', 'version': '16.2.0'}
+
+builddependencies = [
+    ('binutils', '2.47'),
+]
+
+dependencies = [
+    ('Python', '3.14.8'),
+    ('Python-bundle-PyPI', '2024.4'),
+    ('ZeroMQ', '4.3.5'),
+    ('lxml', '5.2.0'),
+    ('BeautifulSoup', '4.12.3'),
+    ('jedi', '0.19.1')
+]
+
+sanity_pip_check = True
+use_pip = True
+
+# for the matplotlib-inline required extention we avoid the import sanity check
+# as it will fail without matplotlib in the environment, but ipython devs prefer not to make
+# matplotlib a required dep (https://github.com/ipython/matplotlib-inline/issues/4)
+# we follow the same convention and we not set matplotlib as dependency
+
+exts_list = [
+    ('traitlets', '5.14.3', {
+        'checksums': ['9ed0579d3502c94b4b3732ac120375cda96f923114522847de4b3bb98b96b6b7'],
+    }),
+    ('pure_eval', '0.2.2', {
+        'checksums': ['2b45320af6dfaa1750f543d714b6d1c520a1688dec6fd24d339063ce0aaa9ac3'],
+    }),
+    ('executing', '2.0.1', {
+        'checksums': ['35afe2ce3affba8ee97f2d69927fa823b08b472b7b994e36a52a964b93d16147'],
+    }),
+    ('asttokens', '2.4.1', {
+        'checksums': ['b03869718ba9a6eb027e134bfdf69f38a236d681c83c160d510768af11254ba0'],
+    }),
+    ('stack_data', '0.6.3', {
+        'checksums': ['836a778de4fec4dcd1dcd89ed8abff8a221f58308462e1c4aa2a3cf30148f0b9'],
+    }),
+    ('prompt_toolkit', '3.0.43', {
+        'checksums': ['3527b7af26106cbc65a040bcc84839a3566ec1b051bb0bfe953631e704b0ff7d'],
+    }),
+    ('pickleshare', '0.7.5', {
+        'checksums': ['87683d47965c1da65cdacaf31c8441d12b8044cdec9aca500cd78fc2c683afca'],
+    }),
+    ('matplotlib-inline', '0.1.7', {
+        'modulename': False,
+        'source_tmpl': 'matplotlib_inline-%(version)s.tar.gz',
+        'checksums': ['8423b23ec666be3d16e16b60bdd8ac4e86e840ebd1dd11a30b9f117f2fa0ab90'],
+    }),
+    ('backcall', '0.2.0', {
+        'checksums': ['5cbdbf27be5e7cfadb448baf0aa95508f91f2bbc6c6437cd9cd06e2a4c215e1e'],
+    }),
+    ('ipython', version, {
+        'modulename': 'IPython',
+        'checksums': ['010db3f8a728a578bb641fdd06c063b9fb8e96a9464c63aec6310fbcb5e80501'],
+    }),
+]
+
+sanity_check_paths = {
+    'files': ['bin/%(namelower)s'],
+    'dirs': ['lib/python%(pyshortver)s/site-packages/%(name)s'],
+}
+
+sanity_check_commands = ['%(namelower)s -h']
+
+moduleclass = 'tools'

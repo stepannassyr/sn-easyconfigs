@@ -1,0 +1,25 @@
+easyblock = 'PythonBundle'
+
+name = 'mpi4py'
+version = '3.1.6'
+
+homepage = 'https://github.com/mpi4py/mpi4py'
+description = """MPI for Python (mpi4py) provides bindings of the Message Passing Interface (MPI) standard for
+ the Python programming language, allowing any Python program to exploit multiple processors."""
+
+toolchain = {'name': 'gompi', 'version': '2026.16'}
+
+dependencies = [
+    ('Python', '3.14.8'),
+]
+
+use_pip = True
+sanity_pip_check = True
+
+exts_list = [
+    (name, version, {
+        'checksums': ['c8fa625e0f92b082ef955bfb52f19fa6691d29273d7d71135d295aa143dee6cb'],
+    }),
+]
+
+moduleclass = 'lib'

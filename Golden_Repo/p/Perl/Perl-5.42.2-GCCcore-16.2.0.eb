@@ -1,0 +1,85 @@
+name = 'Perl'
+version = '5.42.2'
+
+homepage = 'https://www.perl.org/'
+description = """Larry Wall's Practical Extraction and Report Language
+
+Includes a small selection of extra CPAN packages for core functionality.
+"""
+
+toolchain = {'name': 'GCCcore', 'version': '16.2.0'}
+
+source_urls = ['https://www.cpan.org/src/%(version_major)s.0']
+sources = [SOURCELOWER_TAR_GZ]
+checksums = ['9384e8deb75b7b1695e5637971b752281aaecd025a3d5d4734d33c1d0adfee47']
+
+builddependencies = [
+    ('binutils', '2.47'),
+]
+
+dependencies = [
+    ('zlib', '2.3.3'),
+]
+
+# !! order of extensions is important !!
+# extensions updated on 2026-06-04
+# includes all dependencies for Autotools
+exts_list = [
+    ('constant', '1.33', {
+        'source_tmpl': 'constant-%(version)s.tar.gz',
+        'source_urls': ['https://cpan.metacpan.org/authors/id/R/RJ/RJBS'],
+        'checksums': ['79965d4130eb576670e27ca0ae6899ef0060c76da48b02b97682166882f1b504'],
+    }),
+    ('Getopt::Long', '2.58', {
+        'source_tmpl': 'Getopt-Long-%(version)s.tar.gz',
+        'source_urls': ['https://cpan.metacpan.org/authors/id/J/JV/JV'],
+        'checksums': ['1305ed46ea21f794304e97aa3dcd3a38519059785e9db7415daf2c218506c569'],
+    }),
+    ('File::Path', '2.18', {
+        'source_tmpl': 'File-Path-%(version)s.tar.gz',
+        'source_urls': ['https://cpan.metacpan.org/authors/id/J/JK/JKEENAN/'],
+        'checksums': ['980f0a17edb353df46e9cd7b357f9f5929cde0f80c45fd7a06cf7e0e8bd6addd'],
+    }),
+    ('File::Spec', '3.75', {
+        'patches': ['PathTools-3.75_fix-cwd_enoent-test.patch'],
+        'source_tmpl': 'PathTools-%(version)s.tar.gz',
+        'source_urls': ['https://cpan.metacpan.org/authors/id/X/XS/XSAWYERX'],
+        'checksums': [
+            {'PathTools-3.75.tar.gz': 'a558503aa6b1f8c727c0073339081a77888606aa701ada1ad62dd9d8c3f945a2'},
+            {'PathTools-3.75_fix-cwd_enoent-test.patch':
+             '7a456a99d9b04a36359f3623f0deef8fe7f472c742f99cdcf0215c50afbbe7b1'},
+        ],
+    }),
+    ('IO::File', '1.55', {
+        'source_tmpl': 'IO-%(version)s.tar.gz',
+        'source_urls': ['https://cpan.metacpan.org/authors/id/T/TO/TODDR/'],
+        'checksums': ['0443afebb9a48f29611e9b17a017f430b51167a498fa4646c07f8dce03b6b95f'],
+    }),
+    ('Thread::Queue', '3.13', {
+        'source_tmpl': 'Thread-Queue-%(version)s.tar.gz',
+        'source_urls': ['https://cpan.metacpan.org/authors/id/J/JD/JDHEDDEN'],
+        'checksums': ['6ba3dacddd2fbb66822b4aa1d11a0a5273cd04c825cb3ff31c20d7037cbfdce8'],
+    }),
+    ('Carp', '1.50', {
+        'source_tmpl': 'Carp-%(version)s.tar.gz',
+        'source_urls': ['https://cpan.metacpan.org/authors/id/X/XS/XSAWYERX'],
+        'checksums': ['f5273b4e1a6d51b22996c48cb3a3cbc72fd456c4038f5c20b127e2d4bcbcebd9'],
+    }),
+    ('Exporter', '5.77', {
+        'source_tmpl': 'Exporter-%(version)s.tar.gz',
+        'source_urls': ['https://cpan.metacpan.org/authors/id/T/TO/TODDR'],
+        'checksums': ['3892ee5c6ae6e482068d53b61e25cae4fc71ddc79cc47446e385df0a669bb8ed'],
+    }),
+    ('Text::ParseWords', '3.31', {
+        'source_tmpl': 'Text-ParseWords-%(version)s.tar.gz',
+        'source_urls': ['https://cpan.metacpan.org/authors/id/N/NE/NEILB/'],
+        'checksums': ['2ae555ba084d75b2b8feeeb8d1a00911276815ada86bccb1452236964d5a2fc7'],
+    }),
+    ('Data::Dumper', '2.183', {
+        'source_tmpl': 'Data-Dumper-%(version)s.tar.gz',
+        'source_urls': ['https://cpan.metacpan.org/authors/id/N/NW/NWCLARK/'],
+        'checksums': ['e42736890b7dae1b37818d9c5efa1f1fdc52dec04f446a33a4819bf1d4ab5ad3'],
+    }),
+]
+
+moduleclass = 'lang'

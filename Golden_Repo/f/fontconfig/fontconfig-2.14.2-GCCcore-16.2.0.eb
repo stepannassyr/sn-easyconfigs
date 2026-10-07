@@ -1,0 +1,32 @@
+# This file is part of JSC's public easybuild repository (https://github.com/easybuilders/jsc)
+easyblock = 'ConfigureMake'
+
+name = 'fontconfig'
+version = '2.14.2'
+
+homepage = 'http://www.freedesktop.org/software/fontconfig'
+description = """Fontconfig is a library designed to provide system-wide font configuration, customization and
+application access.
+"""
+
+
+toolchain = {'name': 'GCCcore', 'version': '16.2.0'}
+
+source_urls = ['http://www.freedesktop.org/software/fontconfig/release/']
+sources = [SOURCE_TAR_GZ]
+checksums = ['3ba2dd92158718acec5caaf1a716043b5aa055c27b081d914af3ccb40dce8a55']
+
+builddependencies = [
+    ('binutils', '2.47'),
+]
+
+dependencies = [
+    ('expat', '2.8.1'),
+    ('freetype', '2.13.2'),
+    ('gperf', '3.1'),
+    ('util-linux', '2.40'),
+]
+
+configopts = '--disable-docs '
+
+moduleclass = 'vis'

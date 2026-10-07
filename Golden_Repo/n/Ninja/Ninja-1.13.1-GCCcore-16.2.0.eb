@@ -1,0 +1,32 @@
+# This file is part of JSC's public easybuild repository (https://github.com/easybuilders/jsc)
+easyblock = 'CmdCp'
+
+name = 'Ninja'
+version = '1.13.1'
+
+homepage = 'https://ninja-build.org/'
+description = "Ninja is a small build system with a focus on speed."
+
+
+toolchain = {'name': 'GCCcore', 'version': '16.2.0'}
+
+source_urls = ['https://github.com/ninja-build/ninja/archive/']
+sources = ['v%(version)s.tar.gz']
+checksums = ['f0055ad0369bf2e372955ba55128d000cfcc21777057806015b45e4accbebf23']
+
+builddependencies = [
+    ('Python', '3.14.8'),
+    ('binutils', '2.47'),
+]
+
+
+cmds_map = [('.*', "./configure.py --bootstrap")]
+
+files_to_copy = [(['ninja'], 'bin')]
+
+sanity_check_paths = {
+    'files': ['bin/ninja'],
+    'dirs': [],
+}
+
+moduleclass = 'tools'

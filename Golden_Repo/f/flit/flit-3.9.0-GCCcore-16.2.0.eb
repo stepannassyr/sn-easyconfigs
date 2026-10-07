@@ -1,0 +1,70 @@
+easyblock = 'PythonBundle'
+
+name = 'flit'
+version = '3.9.0'
+
+homepage = 'https://github.com/pypa/flit'
+description = "A simple packaging tool for simple packages."
+
+toolchain = {'name': 'GCCcore', 'version': '16.2.0'}
+
+builddependencies = [
+    ('binutils', '2.47'),
+    ('hatchling', '1.24.2'),
+]
+
+dependencies = [
+    ('Python', '3.14.8'),
+]
+
+exts_default_options = {
+    'download_dep_fail': True,
+    'sanity_pip_check': True,
+    'use_pip': True,
+}
+
+exts_list = [
+    ('idna', '3.7', {
+        'checksums': ['028ff3aadf0609c1fd278d8ea3089299412a7a8b9bd005dd08b9f8285bcb5cfc'],
+    }),
+    ('certifi', '2024.2.2', {
+        'checksums': ['0569859f95fc761b18b45ef421b1290a0f65f147e92a1e5eb3e635f9a5e4e66f'],
+    }),
+    ('urllib3', '2.2.1', {
+        'checksums': ['d0570876c61ab9e520d776c38acbbb5b05a776d3f9ff98a5c8fd5162a444cf19'],
+    }),
+    ('charset-normalizer', '3.3.2', {
+        'checksums': ['f30c3cb33b24454a82faecaf01b19c18562b1e89558fb6c56de4d9118a032fd5'],
+    }),
+    ('packaging', '24.0', {
+        'checksums': ['eb82c5e3e56209074766e6885bb04b8c38a0c015d0a30036ebe7ece34c9989e9'],
+    }),
+    ('setuptools-scm', '8.0.4', {
+        'checksums': ['b5f43ff6800669595193fd09891564ee9d1d7dcb196cab4b2506d53a2e1c95c7'],
+    }),
+    ('typing_extensions', '4.11.0', {
+        'checksums': ['83f085bd5ca59c80295fc2a82ab5dac679cbe02b9f33f7d83af68e241bea51b0'],
+    }),
+    ('flit_scm', '1.7.0', {
+        'checksums': ['961bd6fb24f31bba75333c234145fff88e6de0a90fc0f7e5e7c79deca69f6bb2'],
+    }),
+    ('requests', '2.31.0', {
+        'checksums': ['942c5a758f98d790eaed1a29cb6eefc7ffb0d1cf7af05c3d2791656dbd6ad1e1'],
+    }),
+    ('docutils', '0.21.2', {
+        'checksums': ['3a6b18732edf182daa3cd12775bbb338cf5691468f91eeeb109deff6ebfa986f'],
+    }),
+    ('tomli_w', '1.0.0', {
+        'checksums': ['f463434305e0336248cac9c2dc8076b707d8a12d019dd349f5c1e382dd1ae1b9'],
+    }),
+    (name, version, {
+        'checksums': ['d75edf5eb324da20d53570a6a6f87f51e606eee8384925cd66a90611140844c7'],
+    }),
+]
+
+sanity_check_paths = {
+    'files': ['bin/%(namelower)s'],
+    'dirs': ['lib/python%(pyshortver)s/site-packages/%(namelower)s'],
+}
+
+moduleclass = 'tools'

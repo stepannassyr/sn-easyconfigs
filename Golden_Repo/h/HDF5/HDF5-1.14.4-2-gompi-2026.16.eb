@@ -1,0 +1,40 @@
+name = 'HDF5'
+# Note: Odd minor releases are only RCs and should not be used.
+version = '1.14.4-2'
+
+homepage = 'https://portal.hdfgroup.org/display/support'
+description = """HDF5 is a data model, library, and file format for storing and managing data.
+ It supports an unlimited variety of datatypes, and is designed for flexible
+ and efficient I/O and for high volume and complex data."""
+
+toolchain = {'name': 'gompi', 'version': '2026.16'}
+
+github_account = 'HDFGroup'
+source_urls = ['https://github.com/HDFGroup/hdf5/releases/download/hdf5_1.14.4.2/']
+patches = [
+    'HDF5-1.14.4-2-fix-stray-minus-l.patch'
+]
+sources = [SOURCELOWER_TAR_GZ]
+checksums = [
+    {SOURCELOWER_TAR_GZ : '618934b9d45e34f328393e1fde73a8a67e973f8e5a6bae8b609d098a84cb0efe'},
+    {'HDF5-1.14.4-2-fix-stray-minus-l.patch':'5ae912a46189298f60b69f4793870e145edd82f81b174a175d54bffe9dc0a2f7'}
+  
+]
+
+preconfigopts = "./autogen.sh && "
+# replace src include path with installation dir for $H5BLD_CPPFLAGS
+_regex = 's, -I[^[:space:]]+H5FDsubfiling , -I%(installdir)s/include ,g'
+postinstallcmds = ['sed -i -r "%s" %%(installdir)s/bin/%s' % (_regex, x) for x in ['h5c++', 'h5pcc']]
+
+builddependencies = [
+    ('binutils', '2.47'),
+    ('Autotools', '20260603'),
+    ('M4', '1.4.20'),
+]
+
+dependencies = [
+    ('zlib', '2.3.3'),
+    ('Szip', '2.1.1'),
+]
+
+moduleclass = 'data'

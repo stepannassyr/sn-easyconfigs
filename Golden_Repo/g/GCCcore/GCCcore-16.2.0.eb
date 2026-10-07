@@ -1,0 +1,63 @@
+easyblock = 'EB_GCC'
+
+name = 'GCCcore'
+version = '16.2.0'
+
+homepage = 'https://gcc.gnu.org/'
+description = """The GNU Compiler Collection includes front ends for C, C++, Objective-C, Fortran, Java, and Ada,
+ as well as libraries for these languages (libstdc++, libgcj,...)."""
+
+toolchain = SYSTEM
+
+source_urls = [
+    'https://ftpmirror.gnu.org/gnu/gcc/gcc-%(version)s',  # GCC auto-resolving HTTP mirror
+    'https://sourceware.org/pub/gcc/releases/gcc-%(version)s',  # fallback URL for GCC
+    'https://ftpmirror.gnu.org/gnu/gmp',  # idem for GMP
+    'https://ftpmirror.gnu.org/gnu/mpfr',  # idem for MPFR
+    'https://ftpmirror.gnu.org/gnu/mpc',  # idem for MPC
+    'ftp://gcc.gnu.org/pub/gcc/infrastructure/',  # GCC dependencies
+    'https://gcc.gnu.org/pub/gcc/infrastructure/',  # HTTPS mirror for GCC dependencies
+    'https://libisl.sourceforge.io/',  # fallback URL for isl
+    'https://sourceware.org/pub/newlib/',  # for newlib
+    'https://github.com/MentorEmbedded/nvptx-tools/archive',  # for nvptx-tools
+]
+sources = [
+    'gcc-%(version)s.tar.xz',
+    'gmp-6.3.0.tar.xz',
+    'mpfr-4.2.2.tar.xz',
+    'mpc-1.4.1.tar.xz',
+    'isl-0.28.tar.xz',
+    'newlib-4.6.0.20260123.tar.gz',
+    {'download_filename': '212da2e.tar.gz', 'filename': 'nvptx-tools-20260402.tar.gz'},
+]
+patches = [
+    'GCCcore-6.2.0-fix-find-isl.patch',
+    'GCCcore-9.3.0_gmp-c99.patch',
+]
+checksums = [
+    {'gcc-16.2.0.tar.xz': 'e6738e29597f733270731aa90600f37ffdc045079dfc27ec7e8192cc81085c3e'},
+    {'gmp-6.3.0.tar.xz': 'a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898'},
+    {'mpfr-4.2.2.tar.xz': 'b67ba0383ef7e8a8563734e2e889ef5ec3c3b898a01d00fa0a6869ad81c6ce01'},
+    {'mpc-1.4.1.tar.xz': '91204cd32f164bd3b7c992d4a6a8ce6519511aadab30f78b6982d0bf8d73e931'},
+    {'isl-0.28.tar.xz': '3dc31b8e1b18329e42d5dfbf84dd55e15c59b61569a2ab246f61497d9592f727'},
+    {'newlib-4.6.0.20260123.tar.gz': '6ff27e3bf022666f43f7802255be680eeff722ac181b1725d21e2e8318604ee3'},
+    {'nvptx-tools-20260402.tar.gz': '5202c52a364afc0b310a2fff71082d37351590f6339f1a42eacb8a974df7a200'},
+    {'GCCcore-6.2.0-fix-find-isl.patch': '5ad909606d17d851c6ad629b4fddb6c1621844218b8d139fed18c502a7696c68'},
+    {'GCCcore-9.3.0_gmp-c99.patch': '0e135e1cc7cec701beea9d7d17a61bab34cfd496b4b555930016b98db99f922e'},
+]
+
+builddependencies = [
+    ('M4', '1.4.20'),
+    ('binutils', '2.47'),
+]
+
+languages = ['c', 'c++', 'fortran']
+
+withisl = True
+withnvptx = True
+
+# Perl is only required when building with NVPTX support
+if withnvptx:
+    osdependencies = ['perl']
+
+moduleclass = 'compiler'
