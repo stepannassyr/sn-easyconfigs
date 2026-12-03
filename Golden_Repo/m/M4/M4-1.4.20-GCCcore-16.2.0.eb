@@ -15,7 +15,11 @@ toolchain = {'name': 'GCCcore', 'version': '16.2.0'}
 
 source_urls = [GNU_SOURCE]
 sources = [SOURCELOWER_TAR_GZ]
-checksums = ['6ac4fc31ce440debe63987c2ebbf9d7b6634e67a7c3279257dc7361de8bdb3ef']
+patches = ['m4-1.4.20-glibc-c23-generic-macros.patch']
+checksums = [
+    {'m4-1.4.20.tar.gz': '6ac4fc31ce440debe63987c2ebbf9d7b6634e67a7c3279257dc7361de8bdb3ef'},
+    {'m4-1.4.20-glibc-c23-generic-macros.patch': 'b96bb1a7c204debc30d02da443fd7e35ba741849836944d17da129c58fe973fc'},
+]
 
 # use same binutils version that was used when building GCC toolchain
 builddependencies = [('binutils', '2.47', '', True)]

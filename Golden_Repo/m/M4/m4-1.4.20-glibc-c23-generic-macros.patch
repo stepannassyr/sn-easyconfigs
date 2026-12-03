@@ -1,0 +1,63 @@
+Fix build against glibc >= 2.43: gnulib's ISO C N3322 declarations collide
+with the C23 type-generic macros for memchr, bsearch and wmemchr
+
+glibc 2.43 implements C23 const-generic dispatch by defining memchr
+(string.h), bsearch (stdlib.h) and wmemchr (wchar.h) as function-like
+macros when __GLIBC_USE (ISOC23) is enabled.  gnulib enables ISOC23
+implicitly because its config.h defines _GNU_SOURCE, and features.h maps
+_GNU_SOURCE to _ISOC23_SOURCE regardless of the -std option, so building
+with -std=gnu17 does not avoid the macros.
+
+m4 1.4.20's bundled gnulib adds its own "Declarations for ISO C N3322"
+for GCC >= 15, and those plain prototypes are then macro-expanded, which
+breaks every translation unit including the gnulib headers:
+
+  ./string.h:777:20: error: expected identifier or '(' before '_Generic'
+  777 | _GL_EXTERN_C void *memchr (const void *__s, int __c, size_t __n)
+      |                    ^~~~~~
+
+Skip the three declarations when the C library already supplies the
+type-generic macro, and keep them otherwise (older glibc / other libcs,
+where the N3322 shim is still needed).
+
+--- a/lib/string.in.h
++++ b/lib/string.in.h
+@@ -237,8 +237,10 @@
+   _GL_ATTRIBUTE_NONNULL_IF_NONZERO (1, 3)
+   _GL_ATTRIBUTE_NONNULL_IF_NONZERO (2, 3);
+ # ifndef __cplusplus
++#  if !defined memchr
+ _GL_EXTERN_C void *memchr (const void *__s, int __c, size_t __n)
+   _GL_ATTRIBUTE_NONNULL_IF_NONZERO (1, 3);
++#  endif
+ _GL_EXTERN_C void *memrchr (const void *__s, int __c, size_t __n)
+   _GL_ATTRIBUTE_NONNULL_IF_NONZERO (1, 3);
+ # endif
+--- a/lib/stdlib.in.h
++++ b/lib/stdlib.in.h
+@@ -237,10 +237,12 @@
+ 
+ /* Declarations for ISO C N3322.  */
+ #if defined __GNUC__ && __GNUC__ >= 15 && !defined __clang__
++# if !defined bsearch
+ _GL_EXTERN_C void *bsearch (const void *__key,
+                             const void *__base, size_t __nmemb, size_t __size,
+                             int (*__compare) (const void *, const void *))
+   _GL_ATTRIBUTE_NONNULL_IF_NONZERO (2, 3) _GL_ARG_NONNULL ((5));
++# endif
+ _GL_EXTERN_C void qsort (void *__base, size_t __nmemb, size_t __size,
+                          int (*__compare) (const void *, const void *))
+   _GL_ATTRIBUTE_NONNULL_IF_NONZERO (1, 2) _GL_ARG_NONNULL ((4));
+--- a/lib/wchar.in.h
++++ b/lib/wchar.in.h
+@@ -298,8 +298,10 @@
+   _GL_ATTRIBUTE_NONNULL_IF_NONZERO (1, 3)
+   _GL_ATTRIBUTE_NONNULL_IF_NONZERO (2, 3);
+ # ifndef __cplusplus
++#  if !defined wmemchr
+ _GL_EXTERN_C wchar_t *wmemchr (const wchar_t *__s, wchar_t __wc, size_t __n)
+   _GL_ATTRIBUTE_NONNULL_IF_NONZERO (1, 3);
++#  endif
+ # endif
+ _GL_EXTERN_C wchar_t *wmemset (wchar_t *__s, wchar_t __wc, size_t __n)
+   _GL_ATTRIBUTE_NONNULL_IF_NONZERO (1, 3);
