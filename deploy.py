@@ -338,7 +338,7 @@ export SOFTWAREROOT={installpath}/$platform
 export MODULEPATH={installpath}/$platform/Stages/$stage/UI/Compilers:{installpath}/$platform/Stages/$stage/UI/Tools:{installpath}/modules/system:{installpath}/modules/custom
 
 if [[ $BASEARCH == "aarch64" ]]; then
-    {arm_tools_call}
+    {arm_tools_call or ":"}
 fi
 
 if [[ -z ${{EASYCONFIGREPO}} ]]; then
