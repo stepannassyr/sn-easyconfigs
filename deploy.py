@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 
-import os
-import sys
-import json
 import argparse
-import tempfile
-import subprocess
+import json
+import os
 import shutil
+import subprocess
+import sys
+import sysconfig
 import tarfile
+import tempfile
 import urllib.request
 from pathlib import Path
 
@@ -474,8 +475,10 @@ fi
         run_cmd(["pip3", "install", "--prefix", tmpdir, "easybuild"])
 
         py_version = f"{sys.version_info.major}.{sys.version_info.minor}"
-        eb_bin_path = os.path.join(tmpdir, "bin")
-        eb_lib_path = os.path.join(tmpdir, "lib", f"python{py_version}", "site-packages")
+        scheme = sysconfig.get_preferred_scheme("prefix")
+        svars = {"base": tmpdir, "platbase": tmpdir}
+        eb_bin_path = sysconfig.get_path("scripts", scheme, svars)
+        eb_lib_path = sysconfig.get_path("purelib", scheme, svars)
 
         env_updates = os.environ.copy()
         env_updates["PATH"] = f"{eb_bin_path}:{env_updates.get('PATH', '')}"
