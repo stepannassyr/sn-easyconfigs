@@ -18,11 +18,12 @@ CURRENT_STAGE = "2026"
 STAGES = ["2026"]
 STAGE_EB_VERSION = {"2026": "5.3.0"}
 
-DEFINED_ARCHS = ["SandyBridge", "Haswell", "Piledriver", "Zen", "Zen2", "Cortex-A72", "Kunpeng920", "ThunderX2"]
+DEFINED_ARCHS = ["SandyBridge", "Haswell", "Piledriver", "Zen", "Zen2", "Cortex-A72", "Kunpeng920", "ThunderX2", "SpacemiTX60", "SpacemiTX100"]
 BASE_ARCHS = {
     "SandyBridge": "x86_64", "Haswell": "x86_64", "Piledriver": "x86_64",
     "Zen": "x86_64", "Zen2": "x86_64",
-    "Cortex-A72": "aarch64", "Kunpeng920": "aarch64", "ThunderX2": "aarch64"
+    "Cortex-A72": "aarch64", "Kunpeng920": "aarch64", "ThunderX2": "aarch64",
+    "SpacemiTX60" : "riscv64", "SpacemiTX100" : "riscv64",
 }
 ARCH_CFLAGS = {
     "SandyBridge": "-march=sandybridge -mtune=sandybridge",
@@ -32,7 +33,9 @@ ARCH_CFLAGS = {
     "Zen2": "-march=znver2 -mtune=znver2",
     "Cortex-A72": "-march=armv8-a+fp+simd+crc -mtune=cortex-a72",
     "Kunpeng920": "-march=armv8.2-a+crypto+dotprod+fp16fml",
-    "ThunderX2": "-march=armv8.1-a+fp+simd+crc -mtune=thunderx2t99"
+    "ThunderX2": "-march=armv8.1-a+fp+simd+crc -mtune=thunderx2t99",
+    "SpacemiTX60": "-march=rv64gcv -mtune=spacemit-x60",
+    "SpacemiTX100": "-march=rv64gcv -mtune=spacemit-x60",
 }
 
 CACHE_FILE = ".deploy_cache.json"
