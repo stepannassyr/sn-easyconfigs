@@ -517,7 +517,7 @@ fi
                 """
 
                 print(f"Loading {stage} modules to build EasyBuild {eb_version}")
-                run_cmd(shell_cmd, shell=True, env=env_updates, cwd=repostagedir)
+                run_cmd(["bash", "-c", ". /etc/profile.d/lmod.sh\n" + shell_cmd], env=env_updates, cwd=repostagedir)
 
         print("Deployment sequence finished successfully.")
 
