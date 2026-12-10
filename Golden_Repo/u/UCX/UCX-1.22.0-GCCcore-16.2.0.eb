@@ -32,11 +32,12 @@ dependencies = [
     ('numactl', '2.0.19'),
 ]
 
-configure_cmd = "contrib/configure-release"
+configure_cmd = "./configure"
 
 preconfigopts='CFLAGS="-Wno-error=deprecated-openmp $CFLAGS" CXXFLAGS="-Wno-error=deprecated-openmp $CXXFLAGS" '
 
-configopts = '--enable-optimizations --enable-cma --enable-mt --with-verbs '
+configopts = '--disable-logging --disable-debug --disable-assertions --disable-params-check '
+configopts += '--enable-optimizations --enable-cma --enable-mt --with-verbs '
 configopts += '--without-java --without-go --disable-doxygen-doc '
 
 buildopts = 'V=1'
