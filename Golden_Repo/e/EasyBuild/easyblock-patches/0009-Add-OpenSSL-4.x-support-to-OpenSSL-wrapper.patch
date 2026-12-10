@@ -1,0 +1,91 @@
+Add OpenSSL 4.x support to the OpenSSL wrapper easyblock
+
+OpenSSL 4.0 reports ABI generation 4 (SHLIB_VERSION=4 -> libssl.so.4,
+libcrypto.so.4) and drops the engines mechanism in favour of providers.
+EB_OpenSSL_wrapper only mapped wrapper versions < 4 to a generation, so an
+easyconfig with version = '4' left self.generation unset and crashed with
+AttributeError in __init__.
+
+Handle versions >= 4 by deriving the generation from the major version,
+add the '4' soname entry, and treat the engines directory as optional
+(OpenSSL 4.x has none) both in the system discovery and in the sanity
+check.
+
+--- a/easybuild/easyblocks/o/openssl_wrapper.py
++++ b/easybuild/easyblocks/o/openssl_wrapper.py
+@@ -80,6 +80,9 @@
+                 raise EasyBuildError(err_msg, self.version)
+         elif LooseVersion(self.version) < LooseVersion('4'):
+             self.generation = "3"
++        else:
++            # OpenSSL 4.x and newer: ABI generation matches the major version
++            self.generation = self.version.split('.')[0]
+ 
+         # Set minimum OpenSSL version
+         self.min_version = self.cfg.get('minimum_openssl_version')
+@@ -123,6 +126,10 @@
+                 LINUX: ('so.3', ),
+                 DARWIN: ('3.dylib', ),
+             },
++            '4': {
++                LINUX: ('so.4', ),
++                DARWIN: ('4.dylib', ),
++            },
+         }
+ 
+         os_type = get_os_type()
+@@ -142,6 +149,8 @@
+             '1.0': 'engines',
+             '1.1': 'engines-1.1',
+             '3': 'engines-3',
++            # OpenSSL 4.0 dropped the engines mechanism in favour of providers
++            '4': None,
+         }
+ 
+         # Define targets for this generation
+@@ -240,20 +249,21 @@
+             self.log.info(log_msg, self.system_ssl['version'])
+             return
+ 
+-        # Directory with engine libraries
+-        lib_dir = os.path.dirname(self.system_ssl['libs'][0])
+-        lib_engines_dir = [
+-            os.path.join(lib_dir, 'openssl', openssl_engines[self.generation]),
+-            os.path.join(lib_dir, openssl_engines[self.generation]),
+-        ]
++        # Directory with engine libraries (none in OpenSSL 4.x, providers only)
++        if openssl_engines[self.generation]:
++            lib_dir = os.path.dirname(self.system_ssl['libs'][0])
++            lib_engines_dir = [
++                os.path.join(lib_dir, 'openssl', openssl_engines[self.generation]),
++                os.path.join(lib_dir, openssl_engines[self.generation]),
++            ]
+ 
+-        for engines_path in lib_engines_dir:
+-            if os.path.isdir(engines_path):
+-                self.system_ssl['engines'] = engines_path
+-                self.log.debug("Found OpenSSL engines in: %s", self.system_ssl['engines'])
+-                break
++            for engines_path in lib_engines_dir:
++                if os.path.isdir(engines_path):
++                    self.system_ssl['engines'] = engines_path
++                    self.log.debug("Found OpenSSL engines in: %s", self.system_ssl['engines'])
++                    break
+ 
+-        if not self.system_ssl['engines']:
++        if openssl_engines[self.generation] and not self.system_ssl['engines']:
+             log_msg = "OpenSSL engines for version %s not found in host system! "
+             log_msg += "Falling back to building OpenSSL from source"
+             self.log.info(log_msg, self.system_ssl['version'])
+@@ -387,9 +397,10 @@
+ 
+         ssl_dirs = [
+             os.path.join('include', self.name.lower()),
+-            os.path.join('lib', self.generation_targets["engines"]),
+             os.path.join('lib', 'pkgconfig'),
+         ]
++        if self.generation_targets["engines"]:
++            ssl_dirs.append(os.path.join('lib', self.generation_targets["engines"]))
+ 
+         custom_paths = {
+             'files': ssl_files,

@@ -35,10 +35,15 @@ sources = [
         'extract_cmd': "tar xfvz %s && mv easybuild_easyconfigs-%(version)s easybuild-easyconfigs-%(version)s",
     },
 ]
+patches = [
+    ('easyblock-patches/0009-Add-OpenSSL-4.x-support-to-OpenSSL-wrapper.patch',
+     '../easybuild-easyblocks-%(version)s'),
+]
 checksums = [
     {'easybuild_framework-5.3.0.tar.gz': 'a39f896037b73c533c96ce4aca5d03ba1adce776b72a8de530c1daca94203aba'},
     {'easybuild_easyblocks-5.3.0.tar.gz': 'baf0790a27ed73bcdf6854bf0a052cb352fb9ad8b65460d5c1d9b8eef417dc93'},
     {'easybuild_easyconfigs-5.3.0.tar.gz': '5f1ca00be3d03f44a1842186ee63328b08b27d7be5932a8872acb00a6a07d424'},
+    {'0009-Add-OpenSSL-4.x-support-to-OpenSSL-wrapper.patch': 'a4b8aff629db075b20da8c32755bd132309bb9d360f23191d1218720d120e3a0'},
 ]
 
 # EasyBuild is a (set of) Python packages, so it depends on Python
