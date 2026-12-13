@@ -2,6 +2,7 @@
 
 import argparse
 import fnmatch
+import importlib.metadata
 import json
 import os
 import shutil
@@ -185,6 +186,28 @@ def host_archs(hostname, platforms):
         if fnmatch.fnmatch(hostname, platform["pattern"]) and platform["arch"] not in archs:
             archs.append(platform["arch"])
     return archs
+
+def unversioned_python_pkgs(candidates=("tqdm", "ubuntu-drivers-common", "xkit")):
+    """Return the system Python packages whose metadata reports version 0.0.0.
+
+    Some distro packages (python3-tqdm, xkit and ubuntu-drivers-common on
+    Bianbu) ship metadata without a version. EasyBuild's Python sanity check
+    reads the whole `pip list` of the system Python, mistakes those for broken
+    installations and fails the build of EasyBuild itself. They belong to the
+    OS rather than to the deployment, so the ones actually present (and really
+    reporting 0.0.0) are passed to --ignore-pip-unversioned-pkgs.
+
+    :param candidates: package names to inspect
+    :return: list of package names that report version 0.0.0
+    """
+    unversioned = []
+    for pkg in candidates:
+        try:
+            if importlib.metadata.version(pkg) == "0.0.0":
+                unversioned.append(pkg)
+        except importlib.metadata.PackageNotFoundError:
+            continue
+    return unversioned
 
 def load_cache():
     if os.path.exists(CACHE_FILE):
@@ -646,13 +669,19 @@ fi
 
                 # Because module commands are shell functions, we need a shell wrapper to source and execute
                 eb_version = STAGE_EB_VERSION[stage]
+                # distro packages with 0.0.0 metadata would fail EB's Python sanity check
+                unversioned = unversioned_python_pkgs()
+                eb_opts = ""
+                if unversioned:
+                    eb_opts = f" --ignore-pip-unversioned-pkgs={','.join(unversioned)}"
+                    print(f"Ignoring unversioned system Python packages: {', '.join(unversioned)}")
                 shell_cmd = f"""
                 . {installpath}/switch_stage.sh -q -s {stage} &&
                 module use {installpath}/modules/system &&
                 module use {installpath}/modules/devel &&
                 export NOEBMODULE=yes &&
                 module load Stages/{stage} Developers/InstallSoftware Architecture/{arch} &&
-                eb e/EasyBuild/EasyBuild-{eb_version}.eb
+                eb e/EasyBuild/EasyBuild-{eb_version}.eb{eb_opts}
                 """
 
                 print(f"Loading {stage} modules to build EasyBuild {eb_version}")
