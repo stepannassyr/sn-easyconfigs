@@ -18,25 +18,99 @@ CURRENT_STAGE = "2026"
 STAGES = ["2026"]
 STAGE_EB_VERSION = {"2026": "5.3.0"}
 
-DEFINED_ARCHS = ["SandyBridge", "Haswell", "Piledriver", "Zen", "Zen2", "Cortex-A72", "Kunpeng920", "ThunderX2", "SpacemiTX60", "SpacemiTX100"]
 BASE_ARCHS = {
     "SandyBridge": "x86_64", "Haswell": "x86_64", "Piledriver": "x86_64",
     "Zen": "x86_64", "Zen2": "x86_64",
     "Cortex-A72": "aarch64", "Kunpeng920": "aarch64", "ThunderX2": "aarch64",
     "SpacemiTX60" : "riscv64", "SpacemiTX100" : "riscv64",
 }
+
+# Optimisation flags per architecture, keyed by the compiler name EasyBuild uses
+# in EASYBUILD_OPTARCH (GCCcore, GCC, Clang, ...). This is the single source of
+# truth for architecture flags: they are rendered into the
+# Developers/InstallSoftware module (see lua_optarch_table) and used for the
+# Arm Optimized Routines build.
 ARCH_CFLAGS = {
-    "SandyBridge": "-march=sandybridge -mtune=sandybridge",
-    "Haswell": "-march=haswell -mtune=haswell",
-    "Piledriver": "-march=bdver2 -mtune=bdver2",
-    "Zen": "-march=znver1 -mtune=znver1",
-    "Zen2": "-march=znver2 -mtune=znver2",
-    "Cortex-A72": "-march=armv8-a+fp+simd+crc -mtune=cortex-a72",
-    "Kunpeng920": "-march=armv8.2-a+crypto+dotprod+fp16fml",
-    "ThunderX2": "-march=armv8.1-a+fp+simd+crc -mtune=thunderx2t99",
-    "SpacemiTX60": "-march=rv64gcv -mtune=spacemit-x60",
-    "SpacemiTX100": "-march=rv64gcv -mtune=spacemit-x60",
+    "SandyBridge": {
+        "GCC": "-march=sandybridge -mtune=sandybridge",
+        "Intel": "xAVX",
+    },
+    "Haswell": {
+        "GCCcore": "-march=haswell -mtune=haswell",
+        "GCC": "-march=haswell -mtune=haswell",
+        "Intel": "xCORE-AVX2",
+        "Clang": "-march=haswell -mtune=haswell",
+    },
+    "Piledriver": {
+        "GCCcore": "-march=bdver2 -mtune=bdver2",
+        "GCC": "-march=bdver2 -mtune=bdver2",
+        "Intel": "xCORE-AVX2",
+        "Clang": "-march=bdver2 -mtune=bdver2",
+    },
+    "Zen": {
+        "GCCcore": "-march=znver1 -mtune=znver1",
+        "GCC": "-march=znver1 -mtune=znver1",
+        "Intel": "xCORE-AVX2",
+        "Clang": "-march=znver1 -mtune=znver1",
+    },
+    "Zen2": {
+        "GCCcore": "-march=znver2 -mtune=znver2",
+        "GCC": "-march=znver2 -mtune=znver2",
+        "Intel": "xCORE-AVX2",
+        "Clang": "-march=znver2 -mtune=znver2",
+    },
+    "Cortex-A72": {
+        "GCCcore": "-march=armv8-a+fp+simd+crc -mtune=cortex-a72",
+        "GCC": "-march=armv8-a+fp+simd+crc -mtune=cortex-a72",
+        "armhpc": "-march=armv8-a+fp+simd+crc -mcpu=cortex-a72 -mtune=cortex-a72",
+        "Clang": "-march=armv8-a+fp+simd+crc -mcpu=cortex-a72 -mtune=cortex-a72",
+        "armlinux": "-march=armv8-a+fp+simd+crc -mcpu=cortex-a72 -mtune=cortex-a72",
+    },
+    "Kunpeng920": {
+        "GCCcore": "-march=armv8.2-a+crypto+dotprod+fp16fml -mcpu=tsv110+dotprod+fp16fml",
+        "GCC": "-march=armv8.2-a+crypto+dotprod+fp16fml -mcpu=tsv110+dotprod+fp16fml",
+        "armhpc": "-march=armv8.2-a+crypto+dotprod+fp16fml -mcpu=tsv110+dotprod+fp16fml",
+        "Clang": "-march=armv8.2-a+crypto+dotprod+fp16fml -mcpu=tsv110+dotprod+fp16fml",
+        "armlinux": "-march=armv8.2-a+crypto+dotprod+fp16fml -mcpu=tsv110+dotprod+fp16fml",
+    },
+    "ThunderX2": {
+        "GCCcore": "-march=armv8.1-a+fp+simd+crc -mtune=thunderx2t99",
+        "GCC": "-march=armv8.1-a+fp+simd+crc -mtune=thunderx2t99",
+        "armhpc": "-march=armv8.1-a+fp+simd+crc -mcpu=thunderx2t99 -mtune=thunderx2t99",
+        "Clang": "-march=armv8.1-a+fp+simd+crc -mcpu=thunderx2t99 -mtune=thunderx2t99",
+        "armlinux": "-march=armv8.1-a+fp+simd+crc -mcpu=thunderx2t99 -mtune=thunderx2t99",
+    },
+    # SpacemiT K1 (X60) and K3 (X100): common RV64GCV baseline so that a stack
+    # built on one board also runs on the other
+    "SpacemiTX60": {
+        "GCCcore": "-march=rv64gcv -mtune=spacemit-x60",
+        "GCC": "-march=rv64gcv -mtune=spacemit-x60",
+        "Clang": "-march=rv64gcv -mtune=spacemit-x60",
+    },
+    "SpacemiTX100": {
+        "GCCcore": "-march=rv64gcv -mtune=spacemit-x60",
+        "GCC": "-march=rv64gcv -mtune=spacemit-x60",
+        "Clang": "-march=rv64gcv -mtune=spacemit-x60",
+    },
+    # Intel Xeon Phi (Booster), not offered as a deployment platform
+    "KNL": {
+        "GCCcore": "-march=haswell -mtune=haswell",
+        "GCC": "-march=knl -mtune=knl -ftree-vectorize",
+        "Intel": "xMIC-AVX512",
+    },
 }
+
+# Additional per-architecture settings rendered into the Developers module:
+#   armoptprefix:  value for $ARMOPTPREFIX; also enables arm-optimized-routines
+#   robot_overlay: subdirectory of the Golden_Repo prepended to EASYBUILD_ROBOT
+ARCH_EXTRAS = {
+    "Cortex-A72": {"armoptprefix": "Cortex-A72"},
+    "Kunpeng920": {"armoptprefix": "Generic-AArch64"},
+    "ThunderX2": {"armoptprefix": "ThunderX2CN99"},
+    "KNL": {"robot_overlay": "knl_overlay"},
+}
+
+DEFINED_ARCHS = [arch for arch in ARCH_CFLAGS if arch in BASE_ARCHS]
 
 CACHE_FILE = ".deploy_cache.json"
 
@@ -62,6 +136,36 @@ def run_cmd(cmd, shell=False, check=True, capture_output=False, env=None, cwd=No
         if capture_output:
             print(e.stderr)
         sys.exit(1)
+
+def arch_gccflags(arch):
+    """Return the GCC optimisation flags configured for an architecture.
+
+    :param arch: architecture name, e.g. 'SpacemiTX60'
+    :return: flags string, or an empty string if the architecture defines none
+    """
+    return ARCH_CFLAGS.get(arch, {}).get("GCC", "")
+
+def lua_optarch_table():
+    """Render ARCH_CFLAGS as a Lua table body mapping architecture to EASYBUILD_OPTARCH.
+
+    :return: one table entry per architecture, newline separated
+    """
+    entries = []
+    for arch, flags in ARCH_CFLAGS.items():
+        optarch = ";".join("%s:%s" % (compiler, value) for compiler, value in flags.items())
+        entries.append('    ["%s"] = "%s",' % (arch, optarch))
+    return "\n".join(entries)
+
+def lua_arch_extras_table():
+    """Render ARCH_EXTRAS as a Lua table body of per-architecture extras.
+
+    :return: one table entry per architecture, newline separated
+    """
+    entries = []
+    for arch, extras in ARCH_EXTRAS.items():
+        fields = ", ".join('%s = "%s"' % (key, value) for key, value in extras.items())
+        entries.append('    ["%s"] = { %s },' % (arch, fields))
+    return "\n".join(entries)
 
 def load_cache():
     if os.path.exists(CACHE_FILE):
@@ -200,6 +304,9 @@ def main():
         if not nextarch:
             print("Can't add platform without an architecture!")
             continue
+        if nextarch not in ARCH_CFLAGS:
+            print(f"Unknown architecture {nextarch}! Known architectures: " + ", ".join(ARCH_CFLAGS))
+            continue
         nextpattern = input(f"Enter the pattern to match $HOSTNAME against for {nextplatform}: ").strip()
         if not nextpattern:
             print("Can't add platform without a pattern!")
@@ -280,6 +387,8 @@ fi
             is_data = f.read()
         is_data = is_data.replace("%SWGROUP%", swgroup)
         is_data = is_data.replace("%SITECONTACT%", sitecontact)
+        is_data = is_data.replace("%OPTARCH%", lua_optarch_table())
+        is_data = is_data.replace("%ARCH_EXTRAS%", lua_arch_extras_table())
 
         with open(os.path.join(develdir, "InstallSoftware.lua"), 'w') as f:
             f.write(is_data)
@@ -422,7 +531,7 @@ fi
                         # Write it back with our custom CFLAGS and SVE disabled
                         with open(config_path, 'w') as f:
                             f.write(config_content)
-                            f.write(f"\nCFLAGS += {ARCH_CFLAGS.get(arch, '')}\n")
+                            f.write(f"\nCFLAGS += {arch_gccflags(arch)}\n")
                             f.write("WANT_SVE_TESTS = 0\n")
 
                         cores = str(os.cpu_count() + 1)
