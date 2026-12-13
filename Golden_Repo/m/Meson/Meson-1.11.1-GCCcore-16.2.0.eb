@@ -8,6 +8,9 @@ description = "Meson is a cross-platform build system designed to be both as fas
 
 toolchain = {'name': 'GCCcore', 'version': '16.2.0'}
 
+# Meson 1.11.1 was published on PyPI as a wheel only (no sdist), so take the
+# release tarball that mesonbuild publishes on GitHub instead
+source_urls = ['https://github.com/mesonbuild/meson/releases/download/%(version)s']
 sources = [SOURCELOWER_TAR_GZ]
 checksums = ['6788ae299979643f8d841bcaf64352558436cae45a0355148a3aeeccf7913866']
 
