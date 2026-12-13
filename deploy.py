@@ -442,7 +442,7 @@ fi
 
         switch_sh_content = f"""#!/bin/bash
 quiet=0
-stage="2024"
+stage="2026"
 
 OPTIND=1
 while getopts "qs:" opt; do
