@@ -21,7 +21,7 @@ builddependencies = [
 dependencies = [
     ('libevent', '2.1.12'),
     ('hwloc', '2.13.0'),
-    ('PMIx', '6.1.0'),
+    ('PMIx', '5.0.12'),
 ]
 
 configopts = ' --with-libevent=$EBROOTLIBEVENT'
