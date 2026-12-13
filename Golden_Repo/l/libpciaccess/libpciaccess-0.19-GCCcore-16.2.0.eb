@@ -10,7 +10,10 @@ toolchain = {'name': 'GCCcore', 'version': '16.2.0'}
 
 source_urls = ['https://www.x.org/releases/individual/lib/']
 sources = [SOURCE_TAR_XZ]
-checksums = ['0fa873170754ffe66c0f0d1bf4648c27c23f243840584b1c5242396e2c5f5bcd']
+# checksum of the official x.org tarball (same source tree as the previously
+# used repacked archive, which carried no PAX headers and a foreign uid/gid);
+# matches the checksum used by upstream easybuild-easyconfigs for 0.19
+checksums = ['3c55aa86c82e54a4e3109786f0463530d53b36b6d1cfd14616454f985dd2aa43']
 
 builddependencies = [
     ('binutils', '2.47'),
