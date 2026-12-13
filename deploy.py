@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import argparse
+import fnmatch
 import json
 import os
 import shutil
@@ -167,6 +168,24 @@ def lua_arch_extras_table():
         entries.append('    ["%s"] = { %s },' % (arch, fields))
     return "\n".join(entries)
 
+def host_archs(hostname, platforms):
+    """Return the architectures that belong to the platform(s) this host matches.
+
+    Each platform tree is populated with the software of its own architecture
+    only, so a K1 node must not install anything into the K3 tree (and vice
+    versa). Platforms are matched against $HOSTNAME with the same glob patterns
+    used by the generated switch_stage.sh.
+
+    :param hostname: hostname of the current node
+    :param platforms: list of platform dicts with 'name', 'arch' and 'pattern'
+    :return: list of architecture names, in platform order, without duplicates
+    """
+    archs = []
+    for platform in platforms:
+        if fnmatch.fnmatch(hostname, platform["pattern"]) and platform["arch"] not in archs:
+            archs.append(platform["arch"])
+    return archs
+
 def load_cache():
     if os.path.exists(CACHE_FILE):
         with open(CACHE_FILE, 'r') as f:
@@ -324,6 +343,13 @@ def main():
     save_cache(cache) # Save progress
 
     archs_to_symlink = list(set([p["arch"] for p in platforms]))
+
+    # The platform tree is selected by $HOSTNAME in switch_stage.sh, so only
+    # build for the architecture(s) of the platform this node belongs to;
+    # building another platform's architecture here would populate the wrong
+    # tree (and overwrite its modules, since module paths carry no arch).
+    hostname = os.uname().nodename
+    archs_here = host_archs(hostname, platforms)
 
     arm_tools_env_scriptpath = ""
     if aarch64_exists:
@@ -600,9 +626,13 @@ fi
             print("eb --version failed. aborting")
             sys.exit(1)
 
-        print("Installing EasyBuild from repo for all stages and architectures")
+        print(f"Installing EasyBuild from repo for stage(s) {', '.join(STAGES)} "
+              f"and architecture(s) {', '.join(archs_here) or 'none'}")
+        if not archs_here:
+            print(f"No platform of this deployment matches hostname {hostname}; nothing to install here.")
+            sys.exit(1)
         for stage in STAGES:
-            for arch in archs_to_symlink:
+            for arch in archs_here:
                 if os.uname().machine != BASE_ARCHS.get(arch):
                     print(f"Skipping Architecture {arch} (node has different basearch)")
                     continue
