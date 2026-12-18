@@ -49,7 +49,6 @@ GCCCORE = 'GCCcore'
 
 # note: names in keys are ordered alphabetically
 COMP_NAME_VERSION_TEMPLATES = {
-    'icc,ifort': ('intel', '%(icc)s'),
     'Clang': ('Clang', '%(Clang)s'),
     'CUDA,GCC': ('GCC-CUDA', '%(GCC)s-%(CUDA)s'),
     'xlc,xlf': ('xlcxlf', '%(xlc)s'),
@@ -63,15 +62,7 @@ class CustomHierarchicalMNS(HierarchicalMNS):
         Default implementation checks via a strict regex pattern, and assumes short module names are of the form:
             <name>/<version>[-<toolchain>]
         """
-        # We rename our iccifort compiler to INTEL and this needs a hard fix because it is a toolchain
-        if name == 'iccifort':
-            modname_regex = re.compile('^%s/\S+$' % re.escape('Intel'))
-        elif name == 'psmpi':
-            modname_regex = re.compile('^%s/\S+$' % re.escape('ParaStationMPI'))
-        elif name == 'impi':
-            modname_regex = re.compile('^%s/\S+$' % re.escape('IntelMPI'))
-        else:
-            modname_regex = re.compile('^%s/\S+$' % re.escape(name))
+        modname_regex = re.compile(r'^%s/\S+$' % re.escape(name))
         res = bool(modname_regex.match(short_modname))
 
         self.log.debug("Checking whether '%s' is a module name for software with name '%s' via regex %s: %s",
@@ -118,7 +109,7 @@ class CustomHierarchicalMNS(HierarchicalMNS):
         tc_comp_info = self.det_toolchain_compilers_name_version(tc_comps)
 
         paths = []
-        if modclass == MODULECLASS_COMPILER or ec['name'] in ['iccifort']:
+        if modclass == MODULECLASS_COMPILER:
             # obtain list of compilers based on that extend $MODULEPATH in some way other than <name>/<version>
             extend_comps = []
             # exclude GCC for which <name>/<version> is used as $MODULEPATH extension
@@ -132,9 +123,6 @@ class CustomHierarchicalMNS(HierarchicalMNS):
                     if ec['name'] in key.split(','):
                         comp_name, comp_ver_tmpl = COMP_NAME_VERSION_TEMPLATES[key]
                         comp_versions = {ec['name']: self.det_full_version(ec)}
-                        if ec['name'] == 'ifort':
-                            # 'icc' key should be provided since it's the only one used in the template
-                            comp_versions.update({'icc': self.det_full_version(ec)})
                         if tc_comp_info is not None:
                             # also provide toolchain version for non-dummy toolchains
                             comp_versions.update({tc_comp_info[0]: tc_comp_info[1]})
@@ -143,16 +131,10 @@ class CustomHierarchicalMNS(HierarchicalMNS):
                         break
             else:
                 comp_name_ver = [ec['name'], self.det_full_version(ec)]
-                # Handle the case where someone only wants iccifort to extend the path
-                # This means icc/ifort are not of the moduleclass compiler but iccifort is
-                if ec['name'] == 'iccifort':
-                    comp_name_ver = ['intel', self.det_full_version(ec)]
-            # Exclude extending the path for icc/ifort, the iccifort special case is handled above
-            if ec['name'] not in ['icc', 'ifort']:
-                paths.append(os.path.join(COMPILER, *comp_name_ver))
-                # Always extend to capture the MPI implementations too (which are in a separate directory)
-                if ec['name'] not in [GCCCORE]:
-                    paths.append(os.path.join(COMPILER, MODULECLASS_MPI, *comp_name_ver))
+            paths.append(os.path.join(COMPILER, *comp_name_ver))
+            # Always extend to capture the MPI implementations too (which are in a separate directory)
+            if ec['name'] not in [GCCCORE]:
+                paths.append(os.path.join(COMPILER, MODULECLASS_MPI, *comp_name_ver))
         elif modclass == MODULECLASS_MPI:
             if tc_comp_info is None:
                 raise EasyBuildError("No compiler available in toolchain %s used to install MPI library %s v%s, "
