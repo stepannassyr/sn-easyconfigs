@@ -293,7 +293,7 @@ end
 local no_eb = os.getenv("NOEBMODULE")
 
 -- If not loaded, load the default EasyBuild module
-if not isloaded("EasyBuild") and not no_eb == "yes" then
+if not isloaded("EasyBuild") and no_eb ~= "yes" then
     if mode()=="load" then
         LmodMessage("  - Loading default (typically latest) EasyBuild module")
     end
