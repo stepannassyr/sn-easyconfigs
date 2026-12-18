@@ -8,8 +8,12 @@ toolchain = {'name': 'GCC', 'version': '16.2.0'}
 
 source_urls = ['https://www.open-mpi.org/software/ompi/v%(version_major_minor)s/downloads']
 sources = [SOURCELOWER_TAR_BZ2]
+patches = [
+    'OpenMPI-5.0.11_fix-opal-fifo-spinlock-fallback.patch',
+]
 checksums = [
     {'openmpi-5.0.11.tar.bz2': 'e668a3c4acd50c41dc204c8a6dd98a611e0f26af89cf677577fa9be8a2698003'},
+    {'OpenMPI-5.0.11_fix-opal-fifo-spinlock-fallback.patch': '2570d1a6550c51e4116ca17a8ec8503b2b22c409f62eee5959246ed4927ce4f6'},
 ]
 
 builddependencies = [

@@ -1,0 +1,153 @@
+--- a/opal/class/opal_fifo.h
++++ b/opal/class/opal_fifo.h
+@@ -178,8 +178,36 @@
+ #else
+ 
+ /* When compare-and-set 128 is not available we avoid the ABA problem by
+- * using a spin-lock on the head (using the head counter). Otherwise
+- * the algorithm is identical to the compare-and-set 128 version. */
++ * using a spin-lock on the head (using the head counter).
++ *
++ * Both push and pop have to hold the lock: push updates the head when it
++ * finds an empty list, and without the lock a concurrent pop can observe
++ * an inconsistent head/tail pair and then wait forever for a next pointer
++ * that was written to a different item. That shows up as a livelock in
++ * test/class/opal_fifo.c on architectures where neither the 128-bit CAS
++ * nor the LL/SC variant below is available (e.g. RISC-V). */
++static inline void opal_fifo_lock_head(opal_fifo_t *fifo)
++{
++    while (opal_atomic_swap_32((opal_atomic_int32_t *) &fifo->opal_fifo_head.data.counter, 1)) {
++        opal_atomic_wmb();
++    }
++
++    opal_atomic_wmb();
++}
++
++static inline void opal_fifo_unlock_head(opal_fifo_t *fifo)
++{
++    opal_atomic_wmb();
++
++    fifo->opal_fifo_head.data.counter = 0;
++}
++
++#    if OPAL_HAVE_ATOMIC_LLSC_PTR
++
++/* Add one element to the FIFO. We will return the last head of the list
++ * to allow the upper level to detect if this element is the first one in the
++ * list (if the list was empty before this operation).
++ */
+ static inline opal_list_item_t *opal_fifo_push_atomic(opal_fifo_t *fifo, opal_list_item_t *item)
+ {
+     const opal_list_item_t *const ghost = &fifo->opal_fifo_ghost;
+@@ -214,8 +242,6 @@
+ static inline opal_list_item_t *opal_fifo_pop_atomic(opal_fifo_t *fifo)
+ {
+     const opal_list_item_t *const ghost = &fifo->opal_fifo_ghost;
+-
+-#    if OPAL_HAVE_ATOMIC_LLSC_PTR
+     register opal_list_item_t *item, *next;
+     int attempt = 0, ret = 0;
+ 
+@@ -243,30 +269,6 @@
+         opal_atomic_sc_ptr(&fifo->opal_fifo_head.data.item, next, ret);
+     } while (!ret);
+ 
+-#    else
+-    opal_list_item_t *item, *next;
+-
+-    /* protect against ABA issues by "locking" the head */
+-    do {
+-        if (!opal_atomic_swap_32((opal_atomic_int32_t *) &fifo->opal_fifo_head.data.counter, 1)) {
+-            break;
+-        }
+-
+-        opal_atomic_wmb();
+-    } while (1);
+-
+-    opal_atomic_wmb();
+-
+-    item = opal_fifo_head(fifo);
+-    if (ghost == item) {
+-        fifo->opal_fifo_head.data.counter = 0;
+-        return NULL;
+-    }
+-
+-    next = (opal_list_item_t *) item->opal_list_next;
+-    fifo->opal_fifo_head.data.item = (uintptr_t) next;
+-#    endif
+-
+     if (ghost == next) {
+         void *tmp = item;
+ 
+@@ -290,6 +292,71 @@
+     return item;
+ }
+ 
++#    else
++
++/* Add one element to the FIFO. We will return the last head of the list
++ * to allow the upper level to detect if this element is the first one in the
++ * list (if the list was empty before this operation).
++ */
++static inline opal_list_item_t *opal_fifo_push_atomic(opal_fifo_t *fifo, opal_list_item_t *item)
++{
++    const opal_list_item_t *const ghost = &fifo->opal_fifo_ghost;
++    opal_list_item_t *tail_item;
++
++    opal_fifo_lock_head(fifo);
++
++    tail_item = (opal_list_item_t *) fifo->opal_fifo_tail.data.item;
++
++    item->opal_list_next = (opal_list_item_t *) ghost;
++
++    fifo->opal_fifo_tail.data.item = (intptr_t) item;
++
++    if (ghost == tail_item) {
++        /* update the head */
++        fifo->opal_fifo_head.data.item = (intptr_t) item;
++    } else {
++        /* update previous item */
++        tail_item->opal_list_next = item;
++    }
++
++    opal_fifo_unlock_head(fifo);
++
++    return tail_item;
++}
++
++/* Retrieve one element from the FIFO. If we reach the ghost element then the FIFO
++ * is empty so we return NULL.
++ */
++static inline opal_list_item_t *opal_fifo_pop_atomic(opal_fifo_t *fifo)
++{
++    const opal_list_item_t *const ghost = &fifo->opal_fifo_ghost;
++    opal_list_item_t *item, *next;
++
++    opal_fifo_lock_head(fifo);
++
++    item = opal_fifo_head(fifo);
++    if (ghost == item) {
++        opal_fifo_unlock_head(fifo);
++        return NULL;
++    }
++
++    next = (opal_list_item_t *) item->opal_list_next;
++
++    fifo->opal_fifo_head.data.item = (intptr_t) next;
++    if (ghost == next) {
++        /* the list is now empty, update the tail as well */
++        fifo->opal_fifo_tail.data.item = (intptr_t) ghost;
++    }
++
++    opal_fifo_unlock_head(fifo);
++
++    item->opal_list_next = NULL;
++
++    return item;
++}
++
++#    endif
++
+ #endif
+ 
+ /* single threaded versions of push/pop */
